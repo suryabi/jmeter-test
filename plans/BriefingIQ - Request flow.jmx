@@ -11,7 +11,7 @@
       <stringProp name="TestPlan.user_define_classpath"></stringProp>
     </TestPlan>
     <hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="BIQ Request flow" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="BriefingIQ - Request flow" enabled="true">
         <stringProp name="ThreadGroup.num_threads">1</stringProp>
         <stringProp name="ThreadGroup.ramp_time">1</stringProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
@@ -173,12 +173,6 @@ log.info(&quot;Daily population target date set to: &quot; + targetDate)</string
               <stringProp name="Argument.name">logisticsFormType</stringProp>
               <stringProp name="Argument.value">/${contextname}/api/formtypes</stringProp>
               <stringProp name="Argument.desc">items=_embedded.formTypes display=formTypeName value=uniqueId depends=categoryType header.x-cloud-categorytypeid=field:categoryType</stringProp>
-              <stringProp name="Argument.metadata">=</stringProp>
-            </elementProp>
-            <elementProp name="excludedRooms" elementType="Argument">
-              <stringProp name="Argument.name">excludedRooms</stringProp>
-              <stringProp name="Argument.value">/${contextname}/api/resourcetypes/${roomResourceTypeId}/resources</stringProp>
-              <stringProp name="Argument.desc">items=_embedded.resources display=metaData.searchDisplayText value=uniqueId depends=roomResourceTypeId,locationResourceUniqueId,category,categoryType header.x-cloud-customerid=field:customerId header.x-cloud-categorytypeid=field:categoryType header.x-cloud-categoryid=field:category header.x-cloud-parentid=field:locationResourceUniqueId multi=true</stringProp>
               <stringProp name="Argument.metadata">=</stringProp>
             </elementProp>
           </collectionProp>
@@ -385,25 +379,25 @@ log.info(&quot;Daily population target date set to: &quot; + targetDate)</string
           <collectionProp name="Arguments.arguments">
             <elementProp name="requestStartDate" elementType="Argument">
               <stringProp name="Argument.name">requestStartDate</stringProp>
-              <stringProp name="Argument.value">2026-12-01</stringProp>
+              <stringProp name="Argument.value">2026-12-14</stringProp>
               <stringProp name="Argument.metadata">=</stringProp>
               <stringProp name="Argument.desc">DATE, REQUIRED, LABEL=creationWindowStart. Select the start date for request creation</stringProp>
             </elementProp>
             <elementProp name="requestEndDate" elementType="Argument">
               <stringProp name="Argument.name">requestEndDate</stringProp>
-              <stringProp name="Argument.value">2026-12-01</stringProp>
+              <stringProp name="Argument.value">2026-12-14</stringProp>
               <stringProp name="Argument.metadata">=</stringProp>
               <stringProp name="Argument.desc">DATE, REQUIRED, LABEL=creationWindowEnd. Select the end date for request creation. Must be on or after the start date</stringProp>
             </elementProp>
             <elementProp name="requestsPerDay" elementType="Argument">
               <stringProp name="Argument.name">requestsPerDay</stringProp>
-              <stringProp name="Argument.value">1</stringProp>
+              <stringProp name="Argument.value">2,3</stringProp>
               <stringProp name="Argument.metadata">=</stringProp>
               <stringProp name="Argument.desc">LABEL=requestsPerDay. The number of requests to create per day (e.g., 1,2,3). One value is selected randomly. Empty = defaults to 1</stringProp>
             </elementProp>
             <elementProp name="requestDays" elementType="Argument">
               <stringProp name="Argument.name">requestDays</stringProp>
-              <stringProp name="Argument.value">1</stringProp>
+              <stringProp name="Argument.value">1,2,3,4,5</stringProp>
               <stringProp name="Argument.metadata">=</stringProp>
               <stringProp name="Argument.desc">LABEL=noOfDaysInRequest. The number of days a request should span (e.g., 1,2,3). One value is selected randomly. Empty = defaults to 1</stringProp>
             </elementProp>
@@ -558,7 +552,7 @@ log.info(&quot;Duplicate customer check window: &quot; + vars.get(&quot;duplicat
             </elementProp>
             <elementProp name="form2Range" elementType="Argument">
               <stringProp name="Argument.name">form2Range</stringProp>
-              <stringProp name="Argument.value">2,3</stringProp>
+              <stringProp name="Argument.value">3</stringProp>
               <stringProp name="Argument.metadata">=</stringProp>
               <stringProp name="Argument.desc">COLS=6, LABEL=form_2_range. Entry count range for Form 2 (e.g. 2,5 = random 2 to 5, 3 = exactly 3). 0 or empty = skip when form2 matches</stringProp>
             </elementProp>
@@ -600,7 +594,7 @@ log.info(&quot;Duplicate customer check window: &quot; + vars.get(&quot;duplicat
             </elementProp>
             <elementProp name="secondaryOpportunities" elementType="Argument">
               <stringProp name="Argument.name">secondaryOpportunities</stringProp>
-              <stringProp name="Argument.value">1,4</stringProp>
+              <stringProp name="Argument.value">2,3</stringProp>
               <stringProp name="Argument.metadata">=</stringProp>
               <stringProp name="Argument.desc">COLS=6. Number of Secondary opportunities to create (e.g. 1,3 = 1 to 3, 1 = exactly 1). 0 or leave blank to use the multiDropDownRange values. negative = error</stringProp>
             </elementProp>
@@ -631,13 +625,7 @@ log.info(&quot;Duplicate customer check window: &quot; + vars.get(&quot;duplicat
               <stringProp name="Argument.name">allowedRooms</stringProp>
               <stringProp name="Argument.value"></stringProp>
               <stringProp name="Argument.metadata">=</stringProp>
-              <stringProp name="Argument.desc">DROPDOWN, API, MULTI, DISABLE_IF=excludedRooms:nonempty. Limit room creation to specific rooms only. Empty = selects from all vacant rooms based on the room count. When specified, only the selected rooms are used. Requires a Location Resource</stringProp>
-            </elementProp>
-            <elementProp name="excludedRooms" elementType="Argument">
-              <stringProp name="Argument.name">excludedRooms</stringProp>
-              <stringProp name="Argument.value"></stringProp>
-              <stringProp name="Argument.metadata">=</stringProp>
-              <stringProp name="Argument.desc">DROPDOWN, API, MULTI, DISABLE_IF=allowedRooms:nonempty. Exclude specific rooms from creation. Ignored if Allowed Rooms is set.</stringProp>
+              <stringProp name="Argument.desc">DROPDOWN, API, MULTI. Limit room creation to specific rooms only. Empty = selects from all vacant rooms based on the room count, excluding any Zoom-linked rooms. When specified, only the selected rooms are used — including Zoom rooms. Requires a Location Resource</stringProp>
             </elementProp>
             <elementProp name="roomBufferMinutes" elementType="Argument">
               <stringProp name="Argument.name">roomBufferMinutes</stringProp>
@@ -675,15 +663,9 @@ log.info(&quot;Duplicate customer check window: &quot; + vars.get(&quot;duplicat
               <stringProp name="Argument.metadata">=</stringProp>
               <stringProp name="Argument.desc">Allowed start times for topics. Enter comma-separated times in HH:mm format (e.g., 10:00,10:30). Empty = any available slot in the room</stringProp>
             </elementProp>
-            <elementProp name="presenters" elementType="Argument">
-              <stringProp name="Argument.name">presenters</stringProp>
-              <stringProp name="Argument.value">5</stringProp>
-              <stringProp name="Argument.desc">Presenters to create per request. Comma-separated values (e.g., 3,5); one value is selected randomly. 0 or empty = none</stringProp>
-              <stringProp name="Argument.metadata">=</stringProp>
-            </elementProp>
             <elementProp name="presentersPerTopic" elementType="Argument">
               <stringProp name="Argument.name">presentersPerTopic</stringProp>
-              <stringProp name="Argument.value">1,2,3</stringProp>
+              <stringProp name="Argument.value">2,3</stringProp>
               <stringProp name="Argument.metadata">=</stringProp>
               <stringProp name="Argument.desc">Presenters to assign per topic. Enter comma-separated values (e.g., 1,2,3); one value is selected randomly. 0 or empty = skip</stringProp>
             </elementProp>
@@ -834,54 +816,89 @@ log.info(&quot;Duplicate customer check window: &quot; + vars.get(&quot;duplicat
           <stringProp name="script">SampleResult.setIgnore()
 
 // Fake company names. Used to populate customer/account name fields with realistic values.
-props.put(&quot;fn_allCustomers&quot;, [
-    &quot;Airbus&quot;, &quot;American Airlines&quot;, &quot;Boeing&quot;, &quot;British Airways&quot;, &quot;Cathay Pacific&quot;, &quot;Delta Air Lines&quot;, &quot;Emirates&quot;, &quot;Etihad Airways&quot;,
-    &quot;IndiGo&quot;, &quot;Japan Airlines&quot;, &quot;Lufthansa&quot;, &quot;Qantas Airways&quot;, &quot;Singapore Airlines&quot;, &quot;Southwest Airlines&quot;, &quot;Turkish Airlines&quot;,
-    &quot;United Airlines&quot;, &quot;Korean Air&quot;, &quot;Air Canada&quot;, &quot;Air France&quot;, &quot;Alaska Airlines&quot;, &quot;JetBlue&quot;, &quot;Vistara&quot;, &quot;SpiceJet&quot;, &quot;Air India&quot;,
-    &quot;Thai Airways&quot;, &quot;Aston Martin&quot;, &quot;Audi&quot;, &quot;BMW&quot;, &quot;BYD&quot;, &quot;Bentley&quot;, &quot;Bugatti&quot;, &quot;Cadillac&quot;, &quot;Chevrolet&quot;, &quot;Dodge&quot;, &quot;Ferrari&quot;, &quot;Ford Motor&quot;,
-    &quot;GMC&quot;, &quot;General Motors&quot;, &quot;Genesis&quot;, &quot;Harley-Davidson&quot;, &quot;Honda Motor&quot;, &quot;Hyundai Motor&quot;, &quot;Jaguar Land Rover&quot;, &quot;Jeep&quot;, &quot;Kia Corporation&quot;,
-    &quot;Lamborghini&quot;, &quot;Lexus&quot;, &quot;Maserati&quot;, &quot;Mazda&quot;, &quot;Mercedes-Benz&quot;, &quot;Nissan Motor&quot;, &quot;Porsche&quot;, &quot;Renault&quot;, &quot;Rolls-Royce&quot;, &quot;Subaru Corporation&quot;,
-    &quot;Suzuki&quot;, &quot;Tata Motors&quot;, &quot;Tesla&quot;, &quot;Toyota Motor&quot;, &quot;Volkswagen&quot;, &quot;Volvo&quot;, &quot;Ducati&quot;, &quot;Fiat&quot;, &quot;Alfa Romeo&quot;, &quot;SEAT&quot;, &quot;Skoda&quot;, &quot;Peugeot&quot;,
-    &quot;Mitsubishi Motors&quot;, &quot;Yamaha Motor&quot;, &quot;Royal Enfield&quot;, &quot;Zurich Insurance&quot;, &quot;American Express&quot;, &quot;Allianz&quot;, &quot;Aviva&quot;, &quot;Bank of America&quot;,
-    &quot;Bank of China&quot;, &quot;Barclays&quot;, &quot;Morgan Stanley&quot;, &quot;PNC Financial Services&quot;, &quot;PayPal&quot;, &quot;Paytm&quot;, &quot;PhonePe&quot;, &quot;Razorpay&quot;, &quot;Royal Bank of Canada&quot;,
-    &quot;Berkshire Hathaway&quot;, &quot;BlackRock&quot;, &quot;BNP Paribas&quot;, &quot;Capital One&quot;, &quot;Citigroup&quot;, &quot;Commonwealth Bank of Australia&quot;, &quot;Deutsche Bank&quot;,
-    &quot;Goldman Sachs&quot;, &quot;HDFC Bank&quot;, &quot;HSBC&quot;, &quot;ICICI Bank&quot;, &quot;ING Group&quot;, &quot;JPMorgan Chase&quot;, &quot;Kotak Mahindra Bank&quot;, &quot;Mastercard&quot;, &quot;MetLife&quot;,
-    &quot;Standard Chartered&quot;, &quot;State Bank of India&quot;, &quot;State Farm&quot;, &quot;Sun Life Financial&quot;, &quot;Visa&quot;, &quot;Wells Fargo&quot;, &quot;Cigna&quot;, &quot;Humana&quot;,
-    &quot;Kaiser Permanente&quot;, &quot;Axis Bank&quot;, &quot;Yes Bank&quot;, &quot;Bank of Baroda&quot;, &quot;Canara Bank&quot;, &quot;DBS Bank&quot;, &quot;Union Bank of India&quot;,
-    &quot;Alstom&quot;, &quot;Caterpillar&quot;, &quot;Chevron&quot;, &quot;Ecolab&quot;, &quot;ExxonMobil&quot;, &quot;General Dynamics&quot;, &quot;General Electric&quot;,
-    &quot;Kansai Electric Power&quot;, &quot;L3Harris Technologies&quot;, &quot;Larsen &amp; Toubro&quot;, &quot;NTPC Limited&quot;, &quot;National Grid&quot;, &quot;Reliance Industries&quot;, &quot;Siemens Energy&quot;,
-    &quot;ONGC&quot;, &quot;Adani Energy&quot;, &quot;Shell&quot;, &quot;Vedanta Limited&quot;, &quot;NextEra Energy&quot;, &quot;Torrent Power&quot;, &quot;Tata Power&quot;, &quot;Indian Oil&quot;, &quot;Bharat Petroleum&quot;,
-    &quot;GAIL&quot;, &quot;First Solar&quot;, &quot;Power Grid Corporation&quot;, &quot;Amgen&quot;, &quot;Biogen&quot;, &quot;CVS Health&quot;, &quot;Cardinal Health&quot;, &quot;Cencora&quot;, &quot;Divis Laboratories&quot;,      
-    &quot;HCA Healthcare&quot;, &quot;Johnson &amp; Johnson&quot;, &quot;Novartis&quot;, &quot;Pfizer&quot;, &quot;Stryker&quot;, &quot;Takeda Pharmaceutical&quot;, &quot;McKesson&quot;, &quot;Lupin&quot;, &quot;Sun Pharma&quot;, &quot;Cipla&quot;,  
-    &quot;Torrent Pharmaceuticals&quot;, &quot;Blue Dart&quot;, &quot;FedEx&quot;, &quot;Hyatt&quot;, &quot;Japan Post Holdings&quot;, &quot;Marriott International&quot;, &quot;Marubeni Corporation&quot;,
-    &quot;Mitsubishi Corporation&quot;, &quot;Uber&quot;, &quot;DTDC&quot;, &quot;UPS&quot;, &quot;USPS&quot;, &quot;XPO Logistics&quot;, &quot;Nippon Express&quot;, &quot;Ecom Express&quot;,
-    &quot;Warner Bros&quot;, &quot;Universal Music&quot;, &quot;HBO&quot;, &quot;Paramount&quot;, &quot;Amazon Prime Video&quot;, &quot;EA Sports&quot;, &quot;Netflix&quot;, &quot;Sony&quot;,
-    &quot;Spotify&quot;, &quot;Walt Disney&quot;, &quot;Zee Entertainment&quot;, &quot;Sony Pictures&quot;, &quot;BBC Studios&quot;, &quot;SonyLIV&quot;, &quot;MX Player&quot;, &quot;Hotstar&quot;,
-    &quot;Adidas&quot;, &quot;Airbnb&quot;, &quot;Aldi&quot;, &quot;Amazon&quot;, &quot;Asian Paints&quot;, &quot;ASICS&quot;, &quot;ASUS&quot;, &quot;Best Buy&quot;, &quot;Bose&quot;, &quot;Bridgestone&quot;, &quot;Bulgari&quot;,
-    &quot;Burberry&quot;, &quot;Burger King&quot;, &quot;Canon&quot;, &quot;Chanel&quot;, &quot;Coca-Cola&quot;, &quot;Costco&quot;, &quot;Dabur&quot;, &quot;Dior&quot;, &quot;Domino&apos;s&quot;, &quot;Dyson&quot;, &quot;Gap&quot;, &quot;Gillette&quot;,
-    &quot;Gucci&quot;, &quot;Hindustan Unilever&quot;, &quot;Home Depot&quot;, &quot;IKEA&quot;, &quot;ITC Limited&quot;, &quot;JBL&quot;, &quot;KFC&quot;, &quot;Kering&quot;, &quot;Kroger&quot;, &quot;L&apos;Oréal&quot;, &quot;Lacoste&quot;, &quot;Levi&apos;s&quot;,
-    &quot;Marshall&quot;, &quot;McDonald&apos;s&quot;, &quot;Montblanc&quot;, &quot;Nestle&quot;, &quot;New Balance&quot;, &quot;Nike&quot;, &quot;Nikon&quot;, &quot;Oakley&quot;, &quot;Omega&quot;, &quot;PACCAR&quot;, &quot;PepsiCo&quot;, &quot;Pizza Hut&quot;,
-    &quot;Prada&quot;, &quot;Procter &amp; Gamble&quot;, &quot;Puma&quot;, &quot;Reebok&quot;, &quot;Rolex&quot;, &quot;Starbucks&quot;, &quot;Subway&quot;, &quot;Taco Bell&quot;, &quot;Target&quot;, &quot;Tyson Foods&quot;, &quot;Under Armour&quot;,
-    &quot;Unilever&quot;, &quot;Decathlon&quot;, &quot;Nykaa&quot;, &quot;BigBasket&quot;, &quot;Blinkit&quot;, &quot;Zepto&quot;, &quot;Whole Foods&quot;, &quot;Meesho&quot;, &quot;Tesco&quot;, &quot;Flipkart&quot;, &quot;Sephora&quot;,
-    &quot;Walmart&quot;, &quot;Zara&quot;, &quot;eBay&quot;, &quot;Daikin&quot;, &quot;Alibaba&quot;, &quot;7-Eleven&quot;, &quot;Uniqlo&quot;, &quot;Westside&quot;, &quot;Woodland&quot;,
-    &quot;Accenture&quot;, &quot;Ericsson&quot;, &quot;ADP&quot;, &quot;Adobe&quot;, &quot;Akamai Technologies&quot;, &quot;Alphabet&quot;, &quot;AppDynamics&quot;, &quot;Apple&quot;, &quot;Nokia&quot;, &quot;HubSpot&quot;,
-    &quot;Micron Technology&quot;, &quot;Mindtree&quot;, &quot;Toshiba&quot;, &quot;Hexaware&quot;, &quot;Applied Materials&quot;, &quot;Autodesk&quot;, &quot;BlackBerry&quot;, &quot;Broadcom&quot;, &quot;Terraform&quot;,
-    &quot;CGI Group&quot;, &quot;Capgemini&quot;, &quot;Cisco&quot;, &quot;Cloudflare&quot;, &quot;Coforge&quot;, &quot;Cognizant&quot;, &quot;CrowdStrike&quot;, &quot;Databricks&quot;, &quot;Datadog&quot;,
-    &quot;Dell Technologies&quot;, &quot;Deloitte&quot;, &quot;DocuSign&quot;, &quot;Dropbox&quot;, &quot;Dynatrace&quot;, &quot;EPAM Systems&quot;, &quot;F5 Networks&quot;, &quot;Foxconn&quot;, &quot;Freshworks&quot;,
-    &quot;GitHub&quot;, &quot;GitLab&quot;, &quot;GoDaddy&quot;, &quot;Google&quot;, &quot;Grafana Labs&quot;, &quot;HCLTech&quot;, &quot;HP&quot;, &quot;Hexagon&quot;, &quot;Hitachi&quot;, &quot;Honeywell&quot;, &quot;Huawei&quot;, &quot;IBM&quot;, &quot;Infosys&quot;,
-    &quot;Intel&quot;, &quot;Jira&quot;, &quot;KPMG International&quot;, &quot;Lenovo&quot;, &quot;LinkedIn&quot;, &quot;MediaTek&quot;, &quot;Meta Platforms&quot;, &quot;Microsoft&quot;, &quot;MongoDB&quot;, &quot;Motorola&quot;, &quot;NVIDIA&quot;,
-    &quot;NetApp&quot;, &quot;NetSuite&quot;, &quot;Nutanix&quot;, &quot;OpenText&quot;, &quot;Oracle&quot;, &quot;Palo Alto Networks&quot;, &quot;Panasonic&quot;, &quot;Persistent Systems&quot;, &quot;Qualcomm&quot;, &quot;Rackspace&quot;,
-    &quot;SAP&quot;, &quot;Salesforce&quot;, &quot;Samsung&quot;, &quot;ServiceNow&quot;, &quot;Shopify&quot;, &quot;Siemens&quot;, &quot;Slack&quot;, &quot;Snowflake&quot;, &quot;Synopsys&quot;, &quot;Tata Consultancy Services&quot;,
-    &quot;Tech Mahindra&quot;, &quot;Teradata&quot;, &quot;TikTok&quot;, &quot;Virtusa&quot;, &quot;Wipro&quot;, &quot;Workday&quot;, &quot;Xbox&quot;, &quot;YouTube&quot;, &quot;Zoho Corporation&quot;, &quot;Zoom&quot;, &quot;Instagram&quot;,
-    &quot;Snapchat&quot;, &quot;Pinterest&quot;, &quot;WhatsApp&quot;, &quot;Genesys&quot;, &quot;LG Electronics&quot;, &quot;Philips&quot;, &quot;Bosch&quot;, &quot;Palantir&quot;, &quot;Okta&quot;, &quot;Mphasis&quot;, &quot;Red Hat&quot;,
-    &quot;Logitech&quot;, &quot;Paytm Payments Bank&quot;, &quot;Smartsheet&quot;, &quot;Netgear&quot;, &quot;PayPal Technologies&quot;, &quot;McAfee&quot;,
-    &quot;AT&amp;T&quot;, &quot;Bharti Airtel&quot;, &quot;SoftBank&quot;, &quot;Telenor&quot;, &quot;Rogers Communications&quot;, &quot;Deutsche Telekom&quot;, &quot;KDDI Corporation&quot;,
-    &quot;T-Mobile US&quot;, &quot;Verizon&quot;, &quot;Vodafone&quot;, &quot;Jio&quot;, &quot;BSNL&quot;, &quot;Globe Telecom&quot;
+props.put(&quot;data_allCustomers&quot;, [
+	&quot;Airbus&quot;, &quot;American Airlines&quot;, &quot;Boeing&quot;, &quot;British Airways&quot;, &quot;Cathay Pacific&quot;,
+	&quot;Delta Air Lines&quot;, &quot;Emirates&quot;, &quot;Etihad Airways&quot;, &quot;IndiGo&quot;, &quot;Japan Airlines&quot;,
+	&quot;Lufthansa&quot;, &quot;Qantas Airways&quot;, &quot;Singapore Airlines&quot;, &quot;Southwest Airlines&quot;, &quot;Turkish Airlines&quot;,
+	&quot;United Airlines&quot;, &quot;Korean Air&quot;, &quot;Air Canada&quot;, &quot;Air France&quot;, &quot;Alaska Airlines&quot;,
+	&quot;JetBlue&quot;, &quot;Vistara&quot;, &quot;SpiceJet&quot;, &quot;Air India&quot;, &quot;Thai Airways&quot;,
+	&quot;Aston Martin&quot;, &quot;Audi&quot;, &quot;BMW&quot;, &quot;BYD&quot;, &quot;Bentley&quot;,
+	&quot;Bugatti&quot;, &quot;Cadillac&quot;, &quot;Chevrolet&quot;, &quot;Dodge&quot;, &quot;Ferrari&quot;,
+	&quot;Ford Motor&quot;, &quot;GMC&quot;, &quot;General Motors&quot;, &quot;Genesis&quot;, &quot;Harley-Davidson&quot;,
+	&quot;Honda Motor&quot;, &quot;Hyundai Motor&quot;, &quot;Jaguar Land Rover&quot;, &quot;Jeep&quot;, &quot;Kia Corporation&quot;,
+	&quot;Lamborghini&quot;, &quot;Lexus&quot;, &quot;Maserati&quot;, &quot;Mazda&quot;, &quot;Mercedes-Benz&quot;,
+	&quot;Nissan Motor&quot;, &quot;Porsche&quot;, &quot;Renault&quot;, &quot;Rolls-Royce&quot;, &quot;Subaru Corporation&quot;,
+	&quot;Suzuki&quot;, &quot;Tata Motors&quot;, &quot;Tesla&quot;, &quot;Toyota Motor&quot;, &quot;Volkswagen&quot;,
+	&quot;Volvo&quot;, &quot;Ducati&quot;, &quot;Fiat&quot;, &quot;Alfa Romeo&quot;, &quot;SEAT&quot;,
+	&quot;Skoda&quot;, &quot;Peugeot&quot;, &quot;Mitsubishi Motors&quot;, &quot;Yamaha Motor&quot;, &quot;Royal Enfield&quot;,
+	&quot;Zurich Insurance&quot;, &quot;American Express&quot;, &quot;Allianz&quot;, &quot;Aviva&quot;, &quot;Bank of America&quot;,
+	&quot;Bank of China&quot;, &quot;Barclays&quot;, &quot;Morgan Stanley&quot;, &quot;PNC Financial Services&quot;, &quot;PayPal&quot;,
+	&quot;Paytm&quot;, &quot;PhonePe&quot;, &quot;Razorpay&quot;, &quot;Royal Bank of Canada&quot;, &quot;Berkshire Hathaway&quot;,
+	&quot;BlackRock&quot;, &quot;BNP Paribas&quot;, &quot;Capital One&quot;, &quot;Citigroup&quot;, &quot;Commonwealth Bank of Australia&quot;,
+	&quot;Deutsche Bank&quot;, &quot;Goldman Sachs&quot;, &quot;HDFC Bank&quot;, &quot;HSBC&quot;, &quot;ICICI Bank&quot;,
+	&quot;ING Group&quot;, &quot;JPMorgan Chase&quot;, &quot;Kotak Mahindra Bank&quot;, &quot;Mastercard&quot;, &quot;MetLife&quot;,
+	&quot;Standard Chartered&quot;, &quot;State Bank of India&quot;, &quot;State Farm&quot;, &quot;Sun Life Financial&quot;, &quot;Visa&quot;,
+	&quot;Wells Fargo&quot;, &quot;Cigna&quot;, &quot;Humana&quot;, &quot;Kaiser Permanente&quot;, &quot;Axis Bank&quot;,
+	&quot;Yes Bank&quot;, &quot;Bank of Baroda&quot;, &quot;Canara Bank&quot;, &quot;DBS Bank&quot;, &quot;Union Bank of India&quot;,
+	&quot;Alstom&quot;, &quot;Caterpillar&quot;, &quot;Chevron&quot;, &quot;Ecolab&quot;, &quot;ExxonMobil&quot;,
+	&quot;General Dynamics&quot;, &quot;General Electric&quot;, &quot;Kansai Electric Power&quot;, &quot;L3Harris Technologies&quot;, &quot;Larsen &amp; Toubro&quot;,
+	&quot;NTPC Limited&quot;, &quot;National Grid&quot;, &quot;Reliance Industries&quot;, &quot;Siemens Energy&quot;, &quot;ONGC&quot;,
+	&quot;Adani Energy&quot;, &quot;Shell&quot;, &quot;Vedanta Limited&quot;, &quot;NextEra Energy&quot;, &quot;Torrent Power&quot;,
+	&quot;Tata Power&quot;, &quot;Indian Oil&quot;, &quot;Bharat Petroleum&quot;, &quot;GAIL&quot;, &quot;First Solar&quot;,
+	&quot;Power Grid Corporation&quot;, &quot;Amgen&quot;, &quot;Biogen&quot;, &quot;CVS Health&quot;, &quot;Cardinal Health&quot;,
+	&quot;Cencora&quot;, &quot;Divis Laboratories&quot;, &quot;HCA Healthcare&quot;, &quot;Johnson &amp; Johnson&quot;, &quot;Novartis&quot;,
+	&quot;Pfizer&quot;, &quot;Stryker&quot;, &quot;Takeda Pharmaceutical&quot;, &quot;McKesson&quot;, &quot;Lupin&quot;,
+	&quot;Sun Pharma&quot;, &quot;Cipla&quot;, &quot;Torrent Pharmaceuticals&quot;, &quot;Blue Dart&quot;, &quot;FedEx&quot;,
+	&quot;Hyatt&quot;, &quot;Japan Post Holdings&quot;, &quot;Marriott International&quot;, &quot;Marubeni Corporation&quot;, &quot;Mitsubishi Corporation&quot;,
+	&quot;Uber&quot;, &quot;DTDC&quot;, &quot;UPS&quot;, &quot;USPS&quot;, &quot;XPO Logistics&quot;,
+	&quot;Nippon Express&quot;, &quot;Ecom Express&quot;, &quot;Warner Bros&quot;, &quot;Universal Music&quot;, &quot;HBO&quot;,
+	&quot;Paramount&quot;, &quot;Amazon Prime Video&quot;, &quot;EA Sports&quot;, &quot;Netflix&quot;, &quot;Sony&quot;,
+	&quot;Spotify&quot;, &quot;Walt Disney&quot;, &quot;Zee Entertainment&quot;, &quot;Sony Pictures&quot;, &quot;BBC Studios&quot;,
+	&quot;SonyLIV&quot;, &quot;MX Player&quot;, &quot;Hotstar&quot;, &quot;Adidas&quot;, &quot;Airbnb&quot;,
+	&quot;Aldi&quot;, &quot;Amazon&quot;, &quot;Asian Paints&quot;, &quot;ASICS&quot;, &quot;ASUS&quot;,
+	&quot;Best Buy&quot;, &quot;Bose&quot;, &quot;Bridgestone&quot;, &quot;Bulgari&quot;, &quot;Burberry&quot;,
+	&quot;Burger King&quot;, &quot;Canon&quot;, &quot;Chanel&quot;, &quot;Coca-Cola&quot;, &quot;Costco&quot;,
+	&quot;Dabur&quot;, &quot;Dior&quot;, &quot;Domino&apos;s&quot;, &quot;Dyson&quot;, &quot;Gap&quot;,
+	&quot;Gillette&quot;, &quot;Gucci&quot;, &quot;Hindustan Unilever&quot;, &quot;Home Depot&quot;, &quot;IKEA&quot;,
+	&quot;ITC Limited&quot;, &quot;JBL&quot;, &quot;KFC&quot;, &quot;Kering&quot;, &quot;Kroger&quot;,
+	&quot;L&apos;Oréal&quot;, &quot;Lacoste&quot;, &quot;Levi&apos;s&quot;, &quot;Marshall&quot;, &quot;McDonald&apos;s&quot;,
+	&quot;Montblanc&quot;, &quot;Nestle&quot;, &quot;New Balance&quot;, &quot;Nike&quot;, &quot;Nikon&quot;,
+	&quot;Oakley&quot;, &quot;Omega&quot;, &quot;PACCAR&quot;, &quot;PepsiCo&quot;, &quot;Pizza Hut&quot;,
+	&quot;Prada&quot;, &quot;Procter &amp; Gamble&quot;, &quot;Puma&quot;, &quot;Reebok&quot;, &quot;Rolex&quot;,
+	&quot;Starbucks&quot;, &quot;Subway&quot;, &quot;Taco Bell&quot;, &quot;Target&quot;, &quot;Tyson Foods&quot;,
+	&quot;Under Armour&quot;, &quot;Unilever&quot;, &quot;Decathlon&quot;, &quot;Nykaa&quot;, &quot;BigBasket&quot;,
+	&quot;Blinkit&quot;, &quot;Zepto&quot;, &quot;Whole Foods&quot;, &quot;Meesho&quot;, &quot;Tesco&quot;,
+	&quot;Flipkart&quot;, &quot;Sephora&quot;, &quot;Walmart&quot;, &quot;Zara&quot;, &quot;eBay&quot;,
+	&quot;Daikin&quot;, &quot;Alibaba&quot;, &quot;7-Eleven&quot;, &quot;Uniqlo&quot;, &quot;Westside&quot;,
+	&quot;Woodland&quot;, &quot;Accenture&quot;, &quot;Ericsson&quot;, &quot;ADP&quot;, &quot;Adobe&quot;,
+	&quot;Akamai Technologies&quot;, &quot;Alphabet&quot;, &quot;AppDynamics&quot;, &quot;Apple&quot;, &quot;Nokia&quot;,
+	&quot;HubSpot&quot;, &quot;Micron Technology&quot;, &quot;Mindtree&quot;, &quot;Toshiba&quot;, &quot;Hexaware&quot;,
+	&quot;Applied Materials&quot;, &quot;Autodesk&quot;, &quot;BlackBerry&quot;, &quot;Broadcom&quot;, &quot;Terraform&quot;,
+	&quot;CGI Group&quot;, &quot;Capgemini&quot;, &quot;Cisco&quot;, &quot;Cloudflare&quot;, &quot;Coforge&quot;,
+	&quot;Cognizant&quot;, &quot;CrowdStrike&quot;, &quot;Databricks&quot;, &quot;Datadog&quot;, &quot;Dell Technologies&quot;,
+	&quot;Deloitte&quot;, &quot;DocuSign&quot;, &quot;Dropbox&quot;, &quot;Dynatrace&quot;, &quot;EPAM Systems&quot;,
+	&quot;F5 Networks&quot;, &quot;Foxconn&quot;, &quot;Freshworks&quot;, &quot;GitHub&quot;, &quot;GitLab&quot;,
+	&quot;GoDaddy&quot;, &quot;Google&quot;, &quot;Grafana Labs&quot;, &quot;HCLTech&quot;, &quot;HP&quot;,
+	&quot;Hexagon&quot;, &quot;Hitachi&quot;, &quot;Honeywell&quot;, &quot;Huawei&quot;, &quot;IBM&quot;,
+	&quot;Infosys&quot;, &quot;Intel&quot;, &quot;Jira&quot;, &quot;KPMG International&quot;, &quot;Lenovo&quot;,
+	&quot;LinkedIn&quot;, &quot;MediaTek&quot;, &quot;Meta Platforms&quot;, &quot;Microsoft&quot;, &quot;MongoDB&quot;,
+	&quot;Motorola&quot;, &quot;NVIDIA&quot;, &quot;NetApp&quot;, &quot;NetSuite&quot;, &quot;Nutanix&quot;,
+	&quot;OpenText&quot;, &quot;Oracle&quot;, &quot;Palo Alto Networks&quot;, &quot;Panasonic&quot;, &quot;Persistent Systems&quot;,
+	&quot;Qualcomm&quot;, &quot;Rackspace&quot;, &quot;SAP&quot;, &quot;Salesforce&quot;, &quot;Samsung&quot;,
+	&quot;ServiceNow&quot;, &quot;Shopify&quot;, &quot;Siemens&quot;, &quot;Slack&quot;, &quot;Snowflake&quot;,
+	&quot;Synopsys&quot;, &quot;Tata Consultancy Services&quot;, &quot;Tech Mahindra&quot;, &quot;Teradata&quot;, &quot;TikTok&quot;,
+	&quot;Virtusa&quot;, &quot;Wipro&quot;, &quot;Workday&quot;, &quot;Xbox&quot;, &quot;YouTube&quot;,
+	&quot;Zoho Corporation&quot;, &quot;Zoom&quot;, &quot;Instagram&quot;, &quot;Snapchat&quot;, &quot;Pinterest&quot;,
+	&quot;WhatsApp&quot;, &quot;Genesys&quot;, &quot;LG Electronics&quot;, &quot;Philips&quot;, &quot;Bosch&quot;,
+	&quot;Palantir&quot;, &quot;Okta&quot;, &quot;Mphasis&quot;, &quot;Red Hat&quot;, &quot;Logitech&quot;,
+	&quot;Paytm Payments Bank&quot;, &quot;Smartsheet&quot;, &quot;Netgear&quot;, &quot;PayPal Technologies&quot;, &quot;McAfee&quot;,
+	&quot;AT&amp;T&quot;, &quot;Bharti Airtel&quot;, &quot;SoftBank&quot;, &quot;Telenor&quot;, &quot;Rogers Communications&quot;,
+	&quot;Deutsche Telekom&quot;, &quot;KDDI Corporation&quot;, &quot;T-Mobile US&quot;, &quot;Verizon&quot;, &quot;Vodafone&quot;,
+	&quot;Jio&quot;, &quot;BSNL&quot;, &quot;Globe Telecom&quot;
 ] as String[])
 
 
-// Returns a random future date (1-30 days ahead) as a formatted string, for CLOUD_DATE fields.
-// Anchors to the &quot;startDate&quot; var if present, otherwise anchors to today.
+// Generate random future date: 1-30 days from startDate (or today)
 def _fn_generateFutureDate = { varsRef -&gt;
     def rand = java.util.concurrent.ThreadLocalRandom.current()
     def startDateStr = varsRef.get(&quot;startDate&quot;) ?: &quot;&quot;
@@ -931,7 +948,7 @@ props.put(&quot;fn_resetFutureTimeDayOffset&quot;, _fn_resetFutureTimeDayOffset)
 
 
 // Returns a random integer between min and max, inclusive.
-// Generic helper used wherever a bounded random number is needed (not date/time specific).
+// Generate random number between min and max (inclusive)
 def _fn_generateRandomNumber = { int min, int max -&gt;
     def rand = java.util.concurrent.ThreadLocalRandom.current()
     return rand.nextInt(max - min + 1) + min
@@ -940,7 +957,7 @@ props.put(&quot;fn_generateRandomNumber&quot;, _fn_generateRandomNumber)
 
 
 // Used to fill empty TEXT-type form fields with realistic placeholder values.
-props.put(&quot;fn_defaultTextFields&quot;, [
+props.put(&quot;data_defaultTextFields&quot;, [
     &quot;Innovation Workshop&quot;, &quot;Executive Briefing&quot;, &quot;Product Roadmap Discussion&quot;, 
     &quot;Solution Architecture Review&quot;, &quot;Strategic Planning Session&quot;, &quot;Requirements Gathering&quot;, 
     &quot;Revenue Growth Strategy&quot;, &quot;Workforce Planning Session&quot;, &quot;Cloud Migration Strategy&quot;,
@@ -953,7 +970,7 @@ props.put(&quot;fn_defaultTextFields&quot;, [
 
 
 // Used to fill empty TEXTAREA-type form fields with realistic placeholder values.
-props.put(&quot;fn_defaultTextAreas&quot;, [
+props.put(&quot;data_defaultTextAreas&quot;, [
     &quot;Provide overview of enterprise solutions and demonstrate alignment with strategic goals&quot;,
     &quot;Explore partnership opportunities and discuss how combined expertise can drive innovation&quot;,
     &quot;Technical deep dive covering architecture design, security considerations, and integration patterns&quot;,
@@ -977,11 +994,7 @@ props.put(&quot;fn_defaultTextAreas&quot;, [
 
 
 // Picks one value from a comma-separated string by 1-based position (entryIdx).
-// FIX: previously fell back to vals[0] whenever entryIdx exceeded the pool size, which
-// silently collapsed every entry beyond the pool onto the SAME (primary) value - this was
-// the root cause of duplicate Opportunity IDs (textField1) across multiple entries.
-// Now wraps around the pool (modulo) so every entry still gets a distinct-looking, valid
-// value from the pool instead of converging on one repeated value.
+// FIX: Use modulo to wrap around pool values instead of repeating vals[0] (prevented duplicate Opportunity IDs)
 def _fn_getIndexedValue = { String csv, int entryIdx -&gt;
     if (!csv) return null
     if (csv.contains(&quot;,&quot;)) {
@@ -1007,7 +1020,7 @@ props.put(&quot;fn_parseModuleTypeTokens&quot;, _fn_parseModuleTypeTokens)
 
 // Checks whether the current module&apos;s type ID or name matches any token in a configured UDV list (case-insensitive).
 // Generic helper underlying all the fn_matchesXType functions below.
-def _fn_moduleTypeMatches = { varsRef, udvKey, currentTypeId, currentTypeName = null -&gt;
+def _fn_matchesModuleType = { varsRef, udvKey, currentTypeId, currentTypeName = null -&gt;
     def configured = props.get(&quot;fn_parseModuleTypeTokens&quot;)(varsRef.get(udvKey) ?: &quot;&quot;)
     if (!configured) return false
     def typeId = (currentTypeId ?: &quot;&quot;).trim()
@@ -1016,73 +1029,73 @@ def _fn_moduleTypeMatches = { varsRef, udvKey, currentTypeId, currentTypeName = 
         token.equalsIgnoreCase(typeId) || (typeName &amp;&amp; token.equalsIgnoreCase(typeName))
     }
 }
-props.put(&quot;fn_moduleTypeMatches&quot;, _fn_moduleTypeMatches)
+props.put(&quot;fn_matchesModuleType&quot;, _fn_matchesModuleType)
 
 
 // Returns true if the current module is a Journey-type module, by checking its ID/name against the journeyModuleType UDV.
-// Thin wrapper around fn_moduleTypeMatches.
+// Thin wrapper around fn_matchesModuleType.
 def _fn_matchesJourneyType = { varsRef -&gt;
-    props.get(&quot;fn_moduleTypeMatches&quot;)(varsRef, &quot;journeyModuleType&quot;, varsRef.get(&quot;currentModuleTypeId&quot;) ?: &quot;&quot;, varsRef.get(&quot;currentModuleTypeName&quot;) ?: &quot;&quot;)
+    props.get(&quot;fn_matchesModuleType&quot;)(varsRef, &quot;journeyModuleType&quot;, varsRef.get(&quot;currentModuleTypeId&quot;) ?: &quot;&quot;, varsRef.get(&quot;currentModuleTypeName&quot;) ?: &quot;&quot;)
 }
 props.put(&quot;fn_matchesJourneyType&quot;, _fn_matchesJourneyType)
 
 
 // Returns true if the current module is a Logistics-type module, by checking its ID/name against the logisticsModuleType UDV.
-// Thin wrapper around fn_moduleTypeMatches.
+// Thin wrapper around fn_matchesModuleType.
 def _fn_matchesLogisticsType = { varsRef -&gt;
-    props.get(&quot;fn_moduleTypeMatches&quot;)(varsRef, &quot;logisticsModuleType&quot;, varsRef.get(&quot;currentModuleTypeId&quot;) ?: &quot;&quot;, varsRef.get(&quot;currentModuleTypeName&quot;) ?: &quot;&quot;)
+    props.get(&quot;fn_matchesModuleType&quot;)(varsRef, &quot;logisticsModuleType&quot;, varsRef.get(&quot;currentModuleTypeId&quot;) ?: &quot;&quot;, varsRef.get(&quot;currentModuleTypeName&quot;) ?: &quot;&quot;)
 }
 props.put(&quot;fn_matchesLogisticsType&quot;, _fn_matchesLogisticsType)
 
 
 // Returns true if the current FORM (not module) is the new field-only Logistics form, by checking
 // its type ID/name against the logisticsFormType UDV (value: LOGISTICS_FORM, the form type&apos;s uniqueId).
-// Reuses the same generic fn_moduleTypeMatches helper since it already compares by ID or by Name.
+// Reuses the same generic fn_matchesModuleType helper since it already compares by ID or by Name.
 def _fn_matchesLogisticsFormType = { varsRef -&gt;
-    props.get(&quot;fn_moduleTypeMatches&quot;)(varsRef, &quot;logisticsFormType&quot;, varsRef.get(&quot;currentFormTypeId&quot;) ?: &quot;&quot;, varsRef.get(&quot;currentFormTypeName&quot;) ?: &quot;&quot;)
+    props.get(&quot;fn_matchesModuleType&quot;)(varsRef, &quot;logisticsFormType&quot;, varsRef.get(&quot;currentFormTypeId&quot;) ?: &quot;&quot;, varsRef.get(&quot;currentFormTypeName&quot;) ?: &quot;&quot;)
 }
 props.put(&quot;fn_matchesLogisticsFormType&quot;, _fn_matchesLogisticsFormType)
 
 
 // Returns true if the current module is an Agenda-type module, by checking its ID/name against the agendaModuleType UDV.
-// Thin wrapper around fn_moduleTypeMatches.
+// Thin wrapper around fn_matchesModuleType.
 def _fn_matchesAgendaType = { varsRef -&gt;
-    props.get(&quot;fn_moduleTypeMatches&quot;)(varsRef, &quot;agendaModuleType&quot;, varsRef.get(&quot;currentModuleTypeId&quot;) ?: &quot;&quot;, varsRef.get(&quot;currentModuleTypeName&quot;) ?: &quot;&quot;)
+    props.get(&quot;fn_matchesModuleType&quot;)(varsRef, &quot;agendaModuleType&quot;, varsRef.get(&quot;currentModuleTypeId&quot;) ?: &quot;&quot;, varsRef.get(&quot;currentModuleTypeName&quot;) ?: &quot;&quot;)
 }
 props.put(&quot;fn_matchesAgendaType&quot;, _fn_matchesAgendaType)
 
 // Returns true if the current module is a Virtual-Connection-type module, by checking its ID/name against the virtualConnectionModuleType UDV.
-// Thin wrapper around fn_moduleTypeMatches.
+// Thin wrapper around fn_matchesModuleType.
 def _fn_matchesVirtualConnectionType = { varsRef -&gt;
-    props.get(&quot;fn_moduleTypeMatches&quot;)(varsRef, &quot;virtualConnectionModuleType&quot;, varsRef.get(&quot;currentModuleTypeId&quot;) ?: &quot;&quot;, varsRef.get(&quot;currentModuleTypeName&quot;) ?: &quot;&quot;)
+    props.get(&quot;fn_matchesModuleType&quot;)(varsRef, &quot;virtualConnectionModuleType&quot;, varsRef.get(&quot;currentModuleTypeId&quot;) ?: &quot;&quot;, varsRef.get(&quot;currentModuleTypeName&quot;) ?: &quot;&quot;)
 }
 props.put(&quot;fn_matchesVirtualConnectionType&quot;, _fn_matchesVirtualConnectionType)
 
 
 // Used to fill fake job titles
-props.put(&quot;fn_businessTitles&quot;, [
+props.put(&quot;data_businessTitles&quot;, [
     &quot;Event Manager&quot;, &quot;Senior Event Manager&quot;, &quot;Event Coordinator&quot;, &quot;Project Manager&quot;, &quot;Operations Manager&quot;, &quot;Marketing Manager&quot;, 
     &quot;Director of Events&quot;, &quot;Business Analyst&quot;,&quot;Account Executive&quot;, &quot;Sales Representative&quot;, &quot;Financial Analyst&quot;, 
     &quot;Product Manager&quot;, &quot;Logistics Coordinator&quot;
 ] as String[])
 
 
-// Picks one random title from fn_businessTitles
+// Picks one random title from data_businessTitles
 def _fn_getRandomBusinessTitle = {
-    def titles = props.get(&quot;fn_businessTitles&quot;)
+    def titles = props.get(&quot;data_businessTitles&quot;)
     return titles[java.util.concurrent.ThreadLocalRandom.current().nextInt(titles.length)]
 }
 props.put(&quot;fn_getRandomBusinessTitle&quot;, _fn_getRandomBusinessTitle)
 
 
 // Random number 1-5, default filler for NUMBER/CURRENCY fields
-def _fn_randomNumber1to5 = { -&gt; java.util.concurrent.ThreadLocalRandom.current().nextInt(1, 6) }
-props.put(&quot;fn_randomNumber1to5&quot;, _fn_randomNumber1to5)
+def _fn_randomIntSmallCount = { -&gt; java.util.concurrent.ThreadLocalRandom.current().nextInt(1, 6) }
+props.put(&quot;fn_randomIntSmallCount&quot;, _fn_randomIntSmallCount)
 
 
 // Reads MIN/MAX validators off a NUMBER/CURRENCY field (e.g. &quot;MIN:0&quot;,&quot;MAX:7&quot;) and returns
 // a random value within that exact range. Falls back to 1-5 if no validators are present,
-// so it is a drop-in replacement for fn_randomNumber1to5 everywhere a field object is available.
+// so it is a drop-in replacement for fn_randomIntSmallCount everywhere a field object is available.
 def _fn_numberFieldValue = { field -&gt;
     def min = 1
     def max = 5
@@ -1501,18 +1514,7 @@ def _fn_filterLookupRowsByMode = { rows, lookupMode, parentFieldValues = null, p
 props.put(&quot;fn_filterLookupRowsByMode&quot;, _fn_filterLookupRowsByMode)
 
 
-// Recursively computes, for a field, the subset of its own row IDs that have at least one valid
-// descendant all the way down the required field chain. Returns null (&quot;no restriction&quot;) when a child
-// field shares the same dataset as its parent, since parentId-based filtering would be meaningless there.
-// FIX: A field can be correctly linked to its parent (lookupParentFieldMap now resolves this even
-// without dependentControls — see fn_buildLookupParentFieldMap above) and still end up empty if the
-// VALUE picked for it has zero rows underneath it for a deeper required field. e.g. Topic and Sub-Topic
-// both legitimately exist named &quot;Private Cloud Appliance&quot;, the picker correctly lands on that exact
-// Sub-Topic row, but that particular Sub-Topic row happens to have no Micro Topic rows under it — so
-// Micro Topic is left required/empty no matter how many times the run is repeated, even though every
-// linkage is now correct. This computes, for a given field, the set of its own row IDs that have at
-// least one valid descendant all the way down the chain (recursively) — so the picker can avoid
-// dead-end branches instead of discovering the dead end one level too late.
+// FIX: Recursively compute valid lookup IDs with descendants down the chain (avoids picking dead-end branches like Sub-Topic with no Micro Topics)
 def _fn_computeValidLookupIdsForField = { varsRef, fieldName, lookupChildFieldsMap, fieldLookupInfo -&gt;
     def myInfo = fieldLookupInfo?.get(fieldName)
     if (!myInfo?.lookupName) return null
@@ -1619,11 +1621,7 @@ def _fn_pickLookupValue = { varsRef, lookupName, lookupContext, isMultiple, sele
     def candidates = lookupMode
         ? props.get(&quot;fn_filterLookupRowsByMode&quot;)(allRows, lookupMode, parentFieldValues, parentRowId)
         : allRows
-    // FIX: avoid picking a row that has zero rows underneath it for a deeper required field
-    // (e.g. a Sub-Topic with no Micro Topic options) — restrict to rows with a valid descendant
-    // path when that info is available, but never let this filter zero-out every candidate;
-    // fall back to the unrestricted set and warn, so a genuine data gap still surfaces clearly
-    // rather than silently failing the whole field.
+    // FIX: Restrict to rows with valid descendants when available, fallback to unrestricted set if zero candidates (prevents silent field failures)
     if (pickOptions?.restrictToIds != null &amp;&amp; candidates) {
         def restricted = candidates.findAll { it?.id &amp;&amp; pickOptions.restrictToIds.contains(it.id.toString()) }
         if (restricted) {
@@ -1699,18 +1697,18 @@ props.put(&quot;fn_pickLookupValue&quot;, _fn_pickLookupValue)
 
 
 // Generates a 4-digit random number (1000–9999) — used for short ID or reference fields.
-def _fn_random4 = { java.util.concurrent.ThreadLocalRandom.current().nextInt(1000, 10000) }
-props.put(&quot;fn_random4&quot;, _fn_random4)
+def _fn_randomInt4Digit = { java.util.concurrent.ThreadLocalRandom.current().nextInt(1000, 10000) }
+props.put(&quot;fn_randomInt4Digit&quot;, _fn_randomInt4Digit)
 
 
 // Generates a 5-digit random number (10000–99999) — used for medium-length ID or numeric fields.
-def _fn_random5 = { java.util.concurrent.ThreadLocalRandom.current().nextInt(10000, 100000) }
-props.put(&quot;fn_random5&quot;, _fn_random5)
+def _fn_randomInt5Digit = { java.util.concurrent.ThreadLocalRandom.current().nextInt(10000, 100000) }
+props.put(&quot;fn_randomInt5Digit&quot;, _fn_randomInt5Digit)
 
 
 // Generates a 6-digit random number (100000–999999) — used for longer ID or code fields.
-def _fn_random6 = { java.util.concurrent.ThreadLocalRandom.current().nextInt(100000, 1000000) }
-props.put(&quot;fn_random6&quot;, _fn_random6)
+def _fn_randomInt6Digit = { java.util.concurrent.ThreadLocalRandom.current().nextInt(100000, 1000000) }
+props.put(&quot;fn_randomInt6Digit&quot;, _fn_randomInt6Digit)
 
 
 // Generates a realistic 10-digit phone number starting with 7, 8, or 9.
@@ -1752,9 +1750,9 @@ def _fn_extractEmailDomain = { varsRef -&gt;
 props.put(&quot;fn_extractEmailDomain&quot;, _fn_extractEmailDomain)
 
 
-// Returns the full flat list of all customer names from fn_allCustomers.
+// Returns the full flat list of all customer names from data_allCustomers.
 def _fn_getCustomers = { varsRef -&gt;
-    return props.get(&quot;fn_allCustomers&quot;)
+    return props.get(&quot;data_allCustomers&quot;)
 }
 props.put(&quot;fn_getCustomers&quot;, _fn_getCustomers)
 
@@ -2000,20 +1998,40 @@ def _fn_parseSecondaryOpportunities = { v -&gt;
 props.put(&quot;fn_parseSecondaryOpportunities&quot;, _fn_parseSecondaryOpportunities)
 
 
-// Keeps isActive and have at least one mime type in acceptedFormats
-def _fn_filterUploadTypesByFormat = { responseText, acceptedFormats, logRef -&gt;
+// Keeps isActive, have at least one mime type in acceptedFormats, and (if roles is present) include the logged-in user&apos;s role
+def _fn_filterUploadTypesByFormat = { responseText, acceptedFormats, logRef, varsRef -&gt;
     def json = new groovy.json.JsonSlurper().parseText(responseText)
     def uploadTypes = json._embedded?.moduleUploadTypes ?: []
 
+    // Logged-in user&apos;s role, captured by &quot;Role PostProcessor&quot; from /api/currentuser.
+    // Representation (uniqueId code vs numeric id vs name) isn&apos;t guaranteed, so match defensively against all three.
+    def userRoleId   = (varsRef?.get(&quot;roleId&quot;) ?: &quot;&quot;).toString().trim()
+    def userRoleName = (varsRef?.get(&quot;roleName&quot;) ?: &quot;&quot;).toString().trim()
+
     def filteredTypes = uploadTypes.findAll { type -&gt;
         def isActive = type.isActive ?: false
-        def mimeTypes = type.uploadType?.uploadMimeTypes ?: []
+        def mimeTypes = type.uploadMimeTypes ?: []
         def matched = mimeTypes.findAll { acceptedFormats.contains((it.fileFormat ?: &quot;&quot;).toLowerCase()) }
-        isActive &amp;&amp; matched.size() &gt; 0
+
+        // Role check: only applies when this upload type actually declares a roles list.
+        // No roles list on the type = no restriction = kept.
+        def roles = type.roles ?: []
+        def roleAllowed = true
+        if (roles.size() &gt; 0) {
+            roleAllowed = roles.any { r -&gt;
+                (userRoleId &amp;&amp; (r.uniqueId?.toString() == userRoleId || r.id?.toString() == userRoleId)) ||
+                (userRoleName &amp;&amp; r.name?.toString()?.equalsIgnoreCase(userRoleName))
+            }
+            if (!roleAllowed &amp;&amp; logRef != null) {
+                logRef.info(&quot;[fn_filterUploadTypesByFormat] Skipping upload type &apos;${type.uploadType?.uploadType}&apos; - user role (id=${userRoleId}, name=${userRoleName}) not in roles: ${roles.collect { it.uniqueId }}&quot;)
+            }
+        }
+
+        isActive &amp;&amp; matched.size() &gt; 0 &amp;&amp; roleAllowed
     }
 
     if (logRef != null) {
-        logRef.info(&quot;[fn_filterUploadTypesByFormat] ${filteredTypes.size()} of ${uploadTypes.size()} upload types matched accepted formats&quot;)
+        logRef.info(&quot;[fn_filterUploadTypesByFormat] ${filteredTypes.size()} of ${uploadTypes.size()} upload types matched accepted formats + role&quot;)
     }
     return filteredTypes
 }
@@ -2036,7 +2054,7 @@ def _fn_storeDocTypeVars = { filteredTypes, acceptedFormats, varsRef, logRef -&g
         varsRef.put(&quot;documentTypeCount&quot;, filteredTypes.size().toString())
         filteredTypes.eachWithIndex { type, idx -&gt;
             def typeNum = idx + 1
-            def mimeTypes = type.uploadType?.uploadMimeTypes ?: []
+            def mimeTypes = type.uploadMimeTypes ?: []
             def matched = mimeTypes.findAll { acceptedFormats.contains((it.fileFormat ?: &quot;&quot;).toLowerCase()) }
             def chosen = matched.size() &gt; 0 ? matched[rand.nextInt(matched.size())] : null
             def formatOptions = matched.collect { &quot;${(it.fileFormat ?: &apos;&apos;).toLowerCase()}:${it.mimeType ?: &apos;application/pdf&apos;}&quot; }.join(&quot;|&quot;)
@@ -2063,7 +2081,7 @@ props.put(&quot;fn_storeDocTypeVars&quot;, _fn_storeDocTypeVars)
 def _fn_documentTypeExtractor = { prevRef, varsRef, logRef -&gt;
     def acceptedFormats = [&quot;.pdf&quot;, &quot;.docx&quot;, &quot;.doc&quot;, &quot;.pptx&quot;, &quot;.ppt&quot;, &quot;.xlsx&quot;, &quot;.xls&quot;, &quot;.jpg&quot;, &quot;.jpeg&quot;]
     try {
-        def filteredTypes = props.get(&quot;fn_filterUploadTypesByFormat&quot;)(prevRef.getResponseDataAsString(), acceptedFormats, logRef)
+        def filteredTypes = props.get(&quot;fn_filterUploadTypesByFormat&quot;)(prevRef.getResponseDataAsString(), acceptedFormats, logRef, varsRef)
         props.get(&quot;fn_storeDocTypeVars&quot;)(filteredTypes, acceptedFormats, varsRef, logRef)
     } catch (Exception e) {
         logRef.error(&quot;Document Type Extractor error: ${e.message}&quot;)
@@ -2253,6 +2271,11 @@ def _fn_setCurrentFormVariables = { varsRef -&gt;
     varsRef.put(&quot;entryCount&quot;, entryCount.toString())
     varsRef.put(&quot;entryIndex&quot;, &quot;0&quot;)
     varsRef.put(&quot;totalEntryCount&quot;, entryCount.toString())
+    // FIX: preserve the desired entry count under its own name — downstream (Get Form Data /
+    // fn_setIsPrimaryAndFormDataId) overwrites totalEntryCount with the count of EXISTING
+    // records, which previously made the desired count unrecoverable once any record
+    // pre-existed (e.g. an internal attendee auto-created by the Visit Information API).
+    varsRef.put(&quot;desiredEntryCount&quot;, entryCount.toString())
     varsRef.put(&quot;currentEntryIndex&quot;, &quot;0&quot;)
 }
 props.put(&quot;fn_setCurrentFormVariables&quot;, _fn_setCurrentFormVariables)
@@ -2391,8 +2414,11 @@ def _fn_setIsPrimaryAndFormDataId = { varsRef, logRef -&gt;
     }
 
     // Set Counter Variables for Sampler Name Display - Format: (1/3), (2/3), (3/3)
+    // FIX: this used to overwrite totalEntryCount (the DESIRED count) with recordCount (the
+    // EXISTING count), which silently discarded the desired count once any record pre-existed.
+    // Renamed to existingEntryCount — used only for the Update loop&apos;s own display label.
     varsRef.put(&quot;currentEntryIndex&quot;, String.valueOf(currentIndex))
-    varsRef.put(&quot;totalEntryCount&quot;,   String.valueOf(recordCount))
+    varsRef.put(&quot;existingEntryCount&quot;, String.valueOf(recordCount))
 
     // Set isPrimary Flag - first record (index 1) = PRIMARY, rest are not
     boolean isPrimary = (currentIndex == 1)
@@ -2436,6 +2462,18 @@ def _fn_formPostProcessor = { varsRef, prevRef, logRef -&gt;
 
     // Store count for conditional logic (0 = CREATE, &gt;0 = UPDATE)
     varsRef.put(&quot;formCount&quot;, formDataCount.toString())
+
+    // FIX: how many MORE records still need to be created to reach the desired total,
+    // regardless of how many already exist. Covers the case where a record was already
+    // created as a side effect elsewhere (e.g. an internal attendee auto-created by the
+    // Visit Information API) — those pre-existing records get updated (see UPDATE branch
+    // below), and this makes up the rest via the CREATE loop instead of the desired count
+    // being silently dropped. Falls back to 1 if desiredEntryCount was never set (single-entry
+    // forms), so behavior for non-multi-entry forms is unchanged.
+    def desiredEntryCount = (varsRef.get(&quot;desiredEntryCount&quot;) ?: &quot;1&quot;).toInteger()
+    def remainingCreateCount = Math.max(desiredEntryCount - formDataCount, 0)
+    varsRef.put(&quot;remainingCreateCount&quot;, remainingCreateCount.toString())
+    logRef.info(&quot;desiredEntryCount=${desiredEntryCount}, existing formDataCount=${formDataCount}, remainingCreateCount=${remainingCreateCount}&quot;)
 
     if (formDataCount &gt; 0) {
         // Clear Previous Multi-Entry Variables
@@ -2765,7 +2803,7 @@ def _fn_virtualConnection = { varsRef, logRef -&gt;
     def rand = java.util.concurrent.ThreadLocalRandom.current()
 
     // 10-digit random number generator
-    def random10 = { -&gt; java.util.concurrent.ThreadLocalRandom.current().nextLong(1000000000L, 10000000000L) }
+    def randomInt10Digit = { -&gt; java.util.concurrent.ThreadLocalRandom.current().nextLong(1000000000L, 10000000000L) }
 
     // ============ Point Of Contact ============
     varsRef.put(&quot;poc&quot;, varsRef.get(&quot;cloudUser&quot;))
@@ -2789,9 +2827,9 @@ def _fn_virtualConnection = { varsRef, logRef -&gt;
     varsRef.put(&quot;webinarPlatform&quot;, platforms[rand.nextInt(platforms.length)] + &quot; Webinar&quot;)
 
     // ============ Meeting Details ============
-    varsRef.put(&quot;meetingId&quot;, String.valueOf(random10()))
+    varsRef.put(&quot;meetingId&quot;, String.valueOf(randomInt10Digit()))
     varsRef.put(&quot;link&quot;, &quot;https://zoom.us/j/&quot; + varsRef.get(&quot;meetingId&quot;))
-    varsRef.put(&quot;password&quot;, String.valueOf(random10()))
+    varsRef.put(&quot;password&quot;, String.valueOf(randomInt10Digit()))
 
     // ============ Technical Requirements ============
     String[] technicalRequests = [
@@ -2845,9 +2883,9 @@ def _fn_virtualConnection = { varsRef, logRef -&gt;
     // ============ Breakout Rooms &amp; Attendees Count (numberField1, numberField2) ============
     // Only set when isVirtualMeeting = Yes (dependent fields)
     if (isVirtualMeeting == &quot;Yes&quot;) {
-        // Use common fn_randomNumber1to5 for consistent 1-5 range
-        def breakoutRooms = props.get(&quot;fn_randomNumber1to5&quot;)()
-        def attendeesCount = props.get(&quot;fn_randomNumber1to5&quot;)()
+        // Use common fn_randomIntSmallCount for consistent 1-5 range
+        def breakoutRooms = props.get(&quot;fn_randomIntSmallCount&quot;)()
+        def attendeesCount = props.get(&quot;fn_randomIntSmallCount&quot;)()
         varsRef.put(&quot;breakoutRooms&quot;, String.valueOf(breakoutRooms))
         varsRef.put(&quot;attendeesCount&quot;, String.valueOf(attendeesCount))
         logRef.info(&quot;isVirtualMeeting: Yes — breakoutRooms: &quot; + breakoutRooms + &quot;, attendeesCount: &quot; + attendeesCount)
@@ -2878,7 +2916,7 @@ def _fn_visitInfoPreProcessor = { varsRef, logRef -&gt;
     def rand = java.util.concurrent.ThreadLocalRandom.current()
 
     // ============ Random Number Generators - using shared functions ============
-    def random5 = props.get(&quot;fn_random5&quot;)()
+    def randomInt5Digit = props.get(&quot;fn_randomInt5Digit&quot;)()
 
     // Helper: Generate phone - using shared function
     def generatePhone = { props.get(&quot;fn_generatePhone&quot;)() }
@@ -2897,7 +2935,7 @@ def _fn_visitInfoPreProcessor = { varsRef, logRef -&gt;
     varsRef.put(&quot;lastDateMetWithES&quot;, varsRef.get(&quot;lastDateMetWithES&quot;))
 
     // ============ Cost Center ============
-    varsRef.put(&quot;costCenter&quot;, String.valueOf(random5))
+    varsRef.put(&quot;costCenter&quot;, String.valueOf(randomInt5Digit))
 
     // ============ Special Request ============
     String[] specialRequests = [
@@ -3006,15 +3044,15 @@ def _fn_opportunityPreProcessor = { varsRef, logRef -&gt;
     def currentEntryIndex = (varsRef.get(&quot;currentEntryIndex&quot;) ?: &quot;1&quot;).toInteger()
 
     // ============ Random Number Generators (FRESH per entry) - using shared functions ============
-    def random4 = props.get(&quot;fn_random4&quot;)()
-    def random5 = props.get(&quot;fn_random5&quot;)()
-    def random6 = props.get(&quot;fn_random6&quot;)()
+    def randomInt4Digit = props.get(&quot;fn_randomInt4Digit&quot;)()
+    def randomInt5Digit = props.get(&quot;fn_randomInt5Digit&quot;)()
+    def randomInt6Digit = props.get(&quot;fn_randomInt6Digit&quot;)()
 
     // ============ Revenue Fields (unique per entry) ============
-    varsRef.put(&quot;opportunityId&quot;, String.valueOf(random4))
-    varsRef.put(&quot;initialOpportunityRevenue&quot;, String.valueOf(props.get(&quot;fn_random4&quot;)()))
-    varsRef.put(&quot;opportunityRevenue&quot;, String.valueOf(props.get(&quot;fn_random5&quot;)()))
-    varsRef.put(&quot;closedOpportunityRevenue&quot;, String.valueOf(props.get(&quot;fn_random6&quot;)()))
+    varsRef.put(&quot;opportunityId&quot;, String.valueOf(randomInt4Digit))
+    varsRef.put(&quot;initialOpportunityRevenue&quot;, String.valueOf(props.get(&quot;fn_randomInt4Digit&quot;)()))
+    varsRef.put(&quot;opportunityRevenue&quot;, String.valueOf(props.get(&quot;fn_randomInt5Digit&quot;)()))
+    varsRef.put(&quot;closedOpportunityRevenue&quot;, String.valueOf(props.get(&quot;fn_randomInt6Digit&quot;)()))
 
     // ============ Date Fields ============
     def startDateStr = varsRef.get(&quot;startDate&quot;) ?: &quot;&quot;
@@ -3071,13 +3109,13 @@ def _fn_visitSummaryPreProcessor = { varsRef, logRef -&gt;
     def rand = java.util.concurrent.ThreadLocalRandom.current()
 
     // ============ RANDOM NUMBER GENERATOR - using shared function ============
-    def random5 = { -&gt; props.get(&quot;fn_random5&quot;)() }
-    def randomNumber1to5 = { -&gt; props.get(&quot;fn_randomNumber1to5&quot;)() }
+    def randomInt5Digit = { -&gt; props.get(&quot;fn_randomInt5Digit&quot;)() }
+    def randomIntSmallCount = { -&gt; props.get(&quot;fn_randomIntSmallCount&quot;)() }
 
     // ============ OPPORTUNITY DATA ============
-    varsRef.put(&quot;oppRevenue&quot;, String.valueOf(random5()))
-    varsRef.put(&quot;primaryOppId&quot;, String.valueOf(random5()))
-    varsRef.put(&quot;secondaryOppId&quot;, String.valueOf(random5()))
+    varsRef.put(&quot;oppRevenue&quot;, String.valueOf(randomInt5Digit()))
+    varsRef.put(&quot;primaryOpportunity&quot;, String.valueOf(randomInt5Digit()))
+    varsRef.put(&quot;secondaryOpportunity&quot;, String.valueOf(randomInt5Digit()))
 
     // ============ CUSTOMER VISIT OBJECTIVES ============
     String[] visitObjectives = [
@@ -3161,7 +3199,7 @@ def _fn_visitSummaryPreProcessor = { varsRef, logRef -&gt;
     varsRef.put(&quot;anySensitiveIssues&quot;, sensitiveIssues[rand.nextInt(sensitiveIssues.length)])
 
     // ============ CLOSED REVENUE ============
-    varsRef.put(&quot;closedRevenue&quot;, String.valueOf(random5()))
+    varsRef.put(&quot;closedRevenue&quot;, String.valueOf(randomInt5Digit()))
 
     // ============ BUSINESS CASE ============
     String[] businessCases = [
@@ -3196,7 +3234,7 @@ def _fn_visitSummaryPreProcessor = { varsRef, logRef -&gt;
     varsRef.put(&quot;summary&quot;, summaries[rand.nextInt(summaries.length)])
 
     // ============ NUMBER FIELDS (1-5 range) ============
-    varsRef.put(&quot;visitSummaryNumberField1&quot;, String.valueOf(randomNumber1to5()))
+    varsRef.put(&quot;visitSummaryNumberField1&quot;, String.valueOf(randomIntSmallCount()))
 
     logRef.info(&quot;----- Terminated: Visit Summary Form PostProcessor -----&quot;)
 }
@@ -3212,39 +3250,51 @@ def _fn_attendeePreProcessor = { varsRef, logRef -&gt;
 
     def totalUsers = (varsRef.get(&quot;randomUserCount&quot;) ?: &quot;50&quot;).toInteger()
 
-    // ============ userIndex for picking attendee name ============
-    def userIndex = (varsRef.get(&quot;randomUserIndex&quot;) ?: &quot;1&quot;).toInteger()
-    if (userIndex &gt; totalUsers) {
-        userIndex = ((userIndex - 1) % totalUsers) + 1
+    // ============ Pick TWO distinct users: one for internal attendee, one for external ============
+    // FIX: previously both internal and external read the same randomUserIndex, so they always
+    // resolved to the identical person — same name, same email, same everything. Now each gets
+    // its own distinct index.
+    def baseUserIndex = (varsRef.get(&quot;randomUserIndex&quot;) ?: &quot;1&quot;).toInteger()
+    if (baseUserIndex &gt; totalUsers) {
+        baseUserIndex = ((baseUserIndex - 1) % totalUsers) + 1
     }
+    def internalUserIndex = baseUserIndex
+    def externalUserIndex = (baseUserIndex % totalUsers) + 1  // guaranteed different from internalUserIndex when totalUsers &gt; 1
 
     def rand = java.util.concurrent.ThreadLocalRandom.current()
 
     // ============ Company ============
     varsRef.put(&quot;company&quot;, varsRef.get(&quot;customerName&quot;))
 
-    // ============ Attendee Information ============
-    def attendeeFirstName = varsRef.get(&quot;randomUser_${userIndex}_firstName&quot;) ?: &quot;John&quot;
-    def attendeeLastName  = varsRef.get(&quot;randomUser_${userIndex}_lastName&quot;)  ?: &quot;Doe&quot;
-    def rawGender         = varsRef.get(&quot;randomUser_${userIndex}_gender&quot;)    ?: &quot;male&quot;
+    // ============ Attendee Information (internal vs external — distinct people) ============
+    def internalAttendeeFirstName = varsRef.get(&quot;randomUser_${internalUserIndex}_firstName&quot;) ?: &quot;John&quot;
+    def internalAttendeeLastName  = varsRef.get(&quot;randomUser_${internalUserIndex}_lastName&quot;)  ?: &quot;Doe&quot;
+    def internalRawGender         = varsRef.get(&quot;randomUser_${internalUserIndex}_gender&quot;)    ?: &quot;male&quot;
 
-    // ============ Map gender to proper salutation prefix ============
-    def attendeePrefix
-    switch (rawGender.toLowerCase().trim()) {
-        case &quot;female&quot;:
-            attendeePrefix = [&quot;Ms&quot;, &quot;Mrs&quot;][rand.nextInt(2)]
-            break
-        default:
-            attendeePrefix = &quot;Mr&quot;
-            break
+    def externalAttendeeFirstName = varsRef.get(&quot;randomUser_${externalUserIndex}_firstName&quot;) ?: &quot;Alex&quot;
+    def externalAttendeeLastName  = varsRef.get(&quot;randomUser_${externalUserIndex}_lastName&quot;)  ?: &quot;Smith&quot;
+    def externalRawGender         = varsRef.get(&quot;randomUser_${externalUserIndex}_gender&quot;)    ?: &quot;male&quot;
+
+    // ============ Map gender to proper salutation prefix (per attendee) ============
+    def genderToPrefix = { String rawGender -&gt;
+        switch (rawGender.toLowerCase().trim()) {
+            case &quot;female&quot;:
+                return [&quot;Ms&quot;, &quot;Mrs&quot;][rand.nextInt(2)]
+            default:
+                return &quot;Mr&quot;
+        }
     }
+    def internalAttendeePrefix = genderToPrefix(internalRawGender)
+    def externalAttendeePrefix = genderToPrefix(externalRawGender)
 
     // ============ Email - using shared function ============
     def emailDomain = props.get(&quot;fn_extractEmailDomain&quot;)(varsRef)
-    varsRef.put(&quot;email&quot;, attendeeFirstName.toLowerCase() + &quot;.&quot; + attendeeLastName.toLowerCase() + &quot;@&quot; + emailDomain)
+    varsRef.put(&quot;internalAttendeeEmail&quot;, internalAttendeeFirstName.toLowerCase() + &quot;.&quot; + internalAttendeeLastName.toLowerCase() + &quot;@&quot; + emailDomain)
+    varsRef.put(&quot;externalAttendeeEmail&quot;, externalAttendeeFirstName.toLowerCase() + &quot;.&quot; + externalAttendeeLastName.toLowerCase() + &quot;@&quot; + emailDomain)
 
-    // ============ Business Title ============
-    varsRef.put(&quot;businessTitle&quot;, props.get(&quot;fn_getRandomBusinessTitle&quot;)())
+    // ============ Business Title (independently randomized per attendee) ============
+    varsRef.put(&quot;internalAttendeeBusinessTitle&quot;, props.get(&quot;fn_getRandomBusinessTitle&quot;)())
+    varsRef.put(&quot;externalAttendeeBusinessTitle&quot;, props.get(&quot;fn_getRandomBusinessTitle&quot;)())
 
     // ============ Gift Type ============
     String[] giftTypes = [
@@ -3261,29 +3311,37 @@ def _fn_attendeePreProcessor = { varsRef, logRef -&gt;
     varsRef.put(&quot;translator&quot;,    rand.nextBoolean().toString())
 
     // ============ NUMBER Fields (1-5 range) — using shared function ============
-    def randomNumber1to5 = { -&gt; props.get(&quot;fn_randomNumber1to5&quot;)() }
-    varsRef.put(&quot;attendeeNumberField1&quot;, String.valueOf(randomNumber1to5()))
-    varsRef.put(&quot;attendeeNumberField2&quot;, String.valueOf(randomNumber1to5()))
-    varsRef.put(&quot;attendeeNumberField3&quot;, String.valueOf(randomNumber1to5()))
+    def randomIntSmallCount = { -&gt; props.get(&quot;fn_randomIntSmallCount&quot;)() }
+    varsRef.put(&quot;attendeeNumberField1&quot;, String.valueOf(randomIntSmallCount()))
+    varsRef.put(&quot;attendeeNumberField2&quot;, String.valueOf(randomIntSmallCount()))
+    varsRef.put(&quot;attendeeNumberField3&quot;, String.valueOf(randomIntSmallCount()))
 
-    varsRef.put(&quot;firstName&quot;, attendeeFirstName)
-    varsRef.put(&quot;lastName&quot;,  attendeeLastName)
-    varsRef.put(&quot;prefix&quot;,    attendeePrefix)
+    // ============ Generic fallback fields (kept for any field still aliased to the old
+    // generic names) — defaults to the internal attendee&apos;s values ============
+    varsRef.put(&quot;internalAttendeePrefix&quot;, internalAttendeePrefix)
+    varsRef.put(&quot;externalAttendeePrefix&quot;, externalAttendeePrefix)
+    varsRef.put(&quot;internalAttendeeFirstName&quot;, internalAttendeeFirstName)
+    varsRef.put(&quot;internalAttendeeLastName&quot;,  internalAttendeeLastName)
+    varsRef.put(&quot;externalAttendeeFirstName&quot;, externalAttendeeFirstName)
+    varsRef.put(&quot;externalAttendeeLastName&quot;,  externalAttendeeLastName)
 
     // ============ Increment randomUserIndex for next iteration ============
-    def nextIndex = userIndex + 1
+    // FIX: advance past BOTH indices consumed this entry (internal + external) so the next
+    // attendee entry in the loop doesn&apos;t immediately re-collide with either of them.
+    def nextIndex = Math.max(internalUserIndex, externalUserIndex) + 1
     varsRef.put(&quot;randomUserIndex&quot;, nextIndex.toString())
 
     logRef.info(&quot;========== Attendee PreProcessor ==========&quot;)
-    logRef.info(&quot;userIndex:      &quot; + userIndex + &quot; / &quot; + totalUsers)
-    logRef.info(&quot;nextUserIndex:  &quot; + nextIndex)
+    logRef.info(&quot;internalUserIndex: &quot; + internalUserIndex + &quot; / &quot; + totalUsers + &quot;  (&quot; + internalAttendeeFirstName + &quot; &quot; + internalAttendeeLastName + &quot;)&quot;)
+    logRef.info(&quot;externalUserIndex: &quot; + externalUserIndex + &quot; / &quot; + totalUsers + &quot;  (&quot; + externalAttendeeFirstName + &quot; &quot; + externalAttendeeLastName + &quot;)&quot;)
+    logRef.info(&quot;nextUserIndex:     &quot; + nextIndex)
     logRef.info(&quot;===========================================&quot;)
 }
 props.put(&quot;fn_attendeePreProcessor&quot;, _fn_attendeePreProcessor)
 
 // Reads the activity day regex match count and stores TotalActivityDays + ActivityDayCount=1 to drive the day-level ForEach loop.
 def _fn_activityDayCounterExtractor = { varsRef, logRef -&gt;
-    def totalDays = varsRef.get(&quot;activityid_matchNr&quot;)?.toInteger() ?: 0
+    def totalDays = varsRef.get(&quot;activityDayId_matchNr&quot;)?.toInteger() ?: 0
 
     // Store Total Days for Day Loop
     varsRef.put(&quot;TotalActivityDays&quot;, totalDays.toString())
@@ -3419,10 +3477,10 @@ def allFields = props.get(&quot;fn_extractAllFields&quot;)(formUIConfigStr)
 def formData = [:]
 
 // Default text values for auto-generation
-def defaultTexts = props.get(&quot;fn_defaultTextFields&quot;)
+def defaultTexts = props.get(&quot;data_defaultTextFields&quot;)
 
 // Default textarea values for auto-generation
-def textareaValues = props.get(&quot;fn_defaultTextAreas&quot;)
+def textareaValues = props.get(&quot;data_defaultTextAreas&quot;)
 
 // STEP 4.5: Build Dependent Controls Map
 def _depResult = props.get(&quot;fn_buildDependentControlsMap&quot;)(allFields)
@@ -3446,9 +3504,7 @@ allFields.each { f -&gt;
     }
 }
 
-// FIX: Two-pass ordering — process parent/standalone fields first, dependent fields second.
-// This ensures the parent field value is already in formData when shouldShowDependentField
-// is called for dependent children, preventing false-positive inclusion when textField20=&quot;No&quot;.
+// FIX: Two-pass ordering: parent/standalone fields first, then dependent fields (ensures parent values exist for shouldShowDependentField checks)
 def nonDependentFields = allFields.findAll { f -&gt; !dependentFieldsSet.contains(f.dataMapping ?: f.formControlName) }
 def dependentFields    = allFields.findAll { f -&gt;  dependentFieldsSet.contains(f.dataMapping ?: f.formControlName) }
 def orderedFields = nonDependentFields + dependentFields
@@ -3460,15 +3516,14 @@ def shouldShowDependentField = { String depFieldName, Map formDataSoFar -&gt;
 }
 
 // Get existing form data (stored from Get Form API)
-// FIX: Use props snapshot (existingFormData_snapshot) to protect against PreProcessors clearing existingFormData
-// FIX: Prefer the entry-scoped snapshot (keyed by formDataId) so each record in a multi-entry
-// form reads its OWN previously-existing data. The old requestId+formId-only key was shared by
-// every entry in the ForEach loop, so entry 2+ silently inherited entry 1&apos;s snapshot (e.g. its
-// Opportunity ID) instead of their own — falling back to it here only for single-entry forms
-// that never wrote an entry-scoped snapshot.
-def existingFormDataStr = props.get(&quot;existingFormData_snapshot_&quot; + (varsRef.get(&quot;requestId&quot;) ?: &quot;unknown&quot;) + &quot;_&quot; + (varsRef.get(&quot;currentFormId&quot;) ?: varsRef.get(&quot;formId&quot;) ?: &quot;unknown&quot;) + &quot;_&quot; + (varsRef.get(&quot;formDataId&quot;) ?: &quot;none&quot;))
-if (!existingFormDataStr) {
-    existingFormDataStr = props.get(&quot;existingFormData_snapshot_&quot; + (varsRef.get(&quot;requestId&quot;) ?: &quot;unknown&quot;) + &quot;_&quot; + (varsRef.get(&quot;currentFormId&quot;) ?: varsRef.get(&quot;formId&quot;) ?: &quot;unknown&quot;))
+// FIX: Use entry-scoped snapshot (keyed by formDataId) so multi-entry forms read their OWN data. Only consult snapshot for existing records (formDataId != &quot;&quot;).
+def _currentFormDataIdForSnapshot = varsRef.get(&quot;formDataId&quot;)
+def existingFormDataStr = null
+if (_currentFormDataIdForSnapshot) {
+    existingFormDataStr = props.get(&quot;existingFormData_snapshot_&quot; + (varsRef.get(&quot;requestId&quot;) ?: &quot;unknown&quot;) + &quot;_&quot; + (varsRef.get(&quot;currentFormId&quot;) ?: varsRef.get(&quot;formId&quot;) ?: &quot;unknown&quot;) + &quot;_&quot; + _currentFormDataIdForSnapshot)
+    if (!existingFormDataStr) {
+        existingFormDataStr = props.get(&quot;existingFormData_snapshot_&quot; + (varsRef.get(&quot;requestId&quot;) ?: &quot;unknown&quot;) + &quot;_&quot; + (varsRef.get(&quot;currentFormId&quot;) ?: varsRef.get(&quot;formId&quot;) ?: &quot;unknown&quot;))
+    }
 }
 if (!existingFormDataStr) {
     existingFormDataStr = varsRef.get(&quot;existingFormData&quot;)
@@ -3720,7 +3775,7 @@ orderedFields.each { field -&gt;
                         def oppCsv = varsRef.get(&quot;opportunity&quot;)
                         if (oppCsv) value = getIndexedValue(oppCsv)
                     }
-                    if (!value) value = String.valueOf(props.get(&quot;fn_random4&quot;)())
+                    if (!value) value = String.valueOf(props.get(&quot;fn_randomInt4Digit&quot;)())
                 } else if (isNameField) {
                     value = varsRef.get(&quot;meetingName&quot;) ?: defaultTexts[rand.nextInt(defaultTexts.length)]
                 } else if (isDescField) {
@@ -7018,7 +7073,7 @@ if (totalRequestCount == 0) {
                 <stringProp name="CounterConfig.start">1</stringProp>
                 <stringProp name="CounterConfig.end"></stringProp>
                 <stringProp name="CounterConfig.incr">1</stringProp>
-                <stringProp name="CounterConfig.name">RequestCount</stringProp>
+                <stringProp name="CounterConfig.name">requestCount</stringProp>
                 <stringProp name="CounterConfig.format"></stringProp>
                 <boolProp name="CounterConfig.per_user">true</boolProp>
               </CounterConfig>
@@ -7046,12 +7101,12 @@ if (totalRequestCount == 0) {
                   <stringProp name="script">import java.time.format.TextStyle
 import java.util.Locale
 
-def RequestCount = vars.get(&quot;RequestCount&quot;)
+def requestCount = vars.get(&quot;requestCount&quot;)
 def isFirstUser = vars.get(&quot;isFirstUser&quot;) ?: &quot;true&quot;
 def requestsPerDay = (vars.get(&quot;requestsPerDay&quot;) ?: &quot;1&quot;).toInteger()
 def totalValidDays = (vars.get(&quot;totalValidDays&quot;) ?: &quot;1&quot;).toInteger()
 def totalRequestCount = vars.get(&quot;totalRequestCount&quot;) ?: &quot;1&quot;
-def rc = RequestCount.toInteger()
+def rc = requestCount.toInteger()
 
 // Calculate day index and request-in-day
 int dayIndex = ((rc - 1) / requestsPerDay).intValue() + 1
@@ -7068,10 +7123,10 @@ try {
 }
 
 // Set readable sampler label for View Results Tree
-prev.setSampleLabel(&quot;✦─── Request (&quot; + RequestCount + &quot;/&quot; + totalRequestCount + &quot;) | &quot; + dateForDay + &quot; (&quot; + dayName + &quot;) | Per Day (&quot; + requestInDay + &quot;/&quot; + requestsPerDay + &quot;) ───✦&quot;)
+prev.setSampleLabel(&quot;✦─── Request (&quot; + requestCount + &quot;/&quot; + totalRequestCount + &quot;) | &quot; + dateForDay + &quot; (&quot; + dayName + &quot;) | Per Day (&quot; + requestInDay + &quot;/&quot; + requestsPerDay + &quot;) ───✦&quot;)
 
 log.info(&quot;═══════════════════════════════════════════════════&quot;)
-log.info(&quot;Request &quot; + RequestCount + &quot;/&quot; + totalRequestCount + &quot; Creation Started&quot;)
+log.info(&quot;Request &quot; + requestCount + &quot;/&quot; + totalRequestCount + &quot; Creation Started&quot;)
 log.info(&quot;Day: &quot; + dayIndex + &quot;/&quot; + totalValidDays + &quot; (&quot; + dateForDay + &quot; - &quot; + dayName + &quot;)&quot;)
 log.info(&quot;Request for this day: &quot; + requestInDay + &quot;/&quot; + requestsPerDay)
 log.info(&quot;Is First User: &quot; + isFirstUser)
@@ -7147,7 +7202,7 @@ DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&q
 DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern(&quot;HH:mm&quot;)
 
 // ===================== READ VARIABLES =====================
-int requestCount = (vars.get(&quot;RequestCount&quot;) ?: &quot;1&quot;).toInteger()
+int requestCount = (vars.get(&quot;requestCount&quot;) ?: &quot;1&quot;).toInteger()
 int requestsPerDay = (vars.get(&quot;requestsPerDay&quot;) ?: &quot;1&quot;).toInteger()
 int totalValidDays = (vars.get(&quot;totalValidDays&quot;) ?: &quot;1&quot;).toInteger()
 def locationName = vars.get(&quot;locationResourceName&quot;) ?: vars.get(&quot;locationResourceId&quot;)
@@ -7315,13 +7370,42 @@ if (!isWorkingDay) {
             break
         }
     }
+
+    // FALLBACK: none of the configured requestDurations fit this day&apos;s Location Hours
+    // window (e.g. all durations are 420+ min but a weekend location is only open 6hrs).
+    // Instead of skipping the request outright, fall back to a random WHOLE-HOUR duration
+    // (1hr, 2hr, 3hr, ...) that DOES fit within the available window, snapped to :00/:30
+    // same as the normal path above.
+    if (chosenStart == null) {
+        int availableMins = closeMin - openMin
+        int maxWholeHours = (int) (availableMins / 60)
+        if (maxWholeHours &gt;= 1) {
+            def fallbackDurations = (1..maxWholeHours).collect { it * 60 }
+            Collections.shuffle(fallbackDurations)
+            for (d in fallbackDurations) {
+                int latestStartMin = closeMin - d
+                if (latestStartMin &lt; openMin) continue
+                def candidates = alignedSlots(openTime, LocalTime.of((int) (latestStartMin / 60), (int) (latestStartMin % 60)))
+                    .findAll { !overlapsHoliday(toMinuteOfDay(it), toMinuteOfDay(it) + d) }
+                if (!candidates.isEmpty()) {
+                    chosenStart = candidates[rand.nextInt(candidates.size())]
+                    chosenDuration = d
+                    log.warn(&quot;${selectedDate} (${selectedDate.dayOfWeek}): none of the configured requestDurations &quot; +
+                        &quot;(${durations.join(&apos;,&apos;)} min) fit Location Hours ${openTime}-${closeTime} for ${locationName} &quot; +
+                        &quot;— falling back to a random ${d}min (${(int)(d/60)}hr) duration instead of skipping.&quot;)
+                    break
+                }
+            }
+        }
+    }
+
     if (chosenStart == null) {
         skipIsHoliday = !holidayWindows.isEmpty()
         if (skipIsHoliday) {
             def holidayNameStr = vars.get(&quot;holidayName_&quot; + selectedDate.format(dateFormatter))
             skipReason = &quot;${selectedDate.dayOfWeek} (${selectedDate}) is a public holiday${holidayNameStr ? &apos; (&apos; + holidayNameStr + &apos;)&apos; : &apos;&apos;} for ${locationName}.&quot;
         } else {
-            skipReason = &quot;no :00/:30-aligned start time for the configured requestDurations (${durations.join(&apos;,&apos;)} min) fits within Location Hours &quot; +
+            skipReason = &quot;no :00/:30-aligned start time for the configured requestDurations (${durations.join(&apos;,&apos;)} min), nor any whole-hour fallback duration, fits within Location Hours &quot; +
                 &quot;${openTime}-${closeTime} for ${locationName} on ${selectedDate.dayOfWeek} (${selectedDate}).&quot;
         }
     }
@@ -8013,7 +8097,7 @@ log.info(&quot;----- Terminated: Timezone PostProcessor -----&quot;)</stringProp
                       <stringProp name="script">def rand = java.util.concurrent.ThreadLocalRandom.current()
 
 // Helper Function: Generate 4-digit random number (1000-9999) - using shared function
-def random4 = { -&gt; props.get(&quot;fn_random4&quot;)() }
+def randomInt4Digit = { -&gt; props.get(&quot;fn_randomInt4Digit&quot;)() }
 
 // Multi-select configuration from User Defined Variables
 def minSelection = props.get(&quot;fn_parseMultiDropDownRange&quot;)(vars, null).min
@@ -8039,13 +8123,7 @@ def oppMin = oppRange.min
 def oppMax = oppRange.max
 def oppSource = oppRange.source
 
-// FIX: oppMax (from secondaryOpportunities) is a DIFFERENT setting than the actual number
-// of Opportunity entries the multi-entry loop will create (minEntries_X/maxEntries_X, which
-// itself falls back to the global multiFormRange UDV and isn&apos;t known yet at this point in
-// the flow). If the real entry count ends up bigger than this ID pool, fn_getIndexedValue
-// has to wrap around and reuse IDs. To make that as rare as possible, also floor the pool
-// size against the global multiFormRange max (the same fallback multi-entry forms use),
-// so the pool is sized for the realistic worst case, not just secondaryOpportunities.
+// FIX: Size Opportunity ID pool to match multiFormRange max (larger than secondaryOpportunities) to minimize ID reuse via fn_getIndexedValue
 def (globalRangeMin, globalRangeMax) = props.get(&quot;fn_parseMultiFormRange&quot;)(vars)
 if (globalRangeMax &gt; oppMax) {
     log.info(&quot;Opportunity ID pool: raising secondary count ceiling from oppMax=${oppMax} (source=${oppSource}) to multiFormRange max=${globalRangeMax} so the pool covers the largest possible entry count&quot;)
@@ -8060,12 +8138,12 @@ if (oppMax &gt; 0) {
     int maxAttempts = opportunityCount * 10
     int attempts = 0
     while (opportunityIds.size() &lt; opportunityCount &amp;&amp; attempts &lt; maxAttempts) {
-        opportunityIds.add(String.valueOf(random4()))
+        opportunityIds.add(String.valueOf(randomInt4Digit()))
         attempts++
     }
     log.info(&quot;Secondary Opportunity IDs (count=${opportunityIds.size()}, min=${oppMin}, max=${oppMax}, source=${oppSource}): &quot; + opportunityIds.join(&quot;, &quot;))
 } else {
-    opportunityIds.add(String.valueOf(random4()))
+    opportunityIds.add(String.valueOf(randomInt4Digit()))
     log.info(&quot;Secondary Opportunity ID (oppMax=0, single fallback): &quot; + opportunityIds[0])
 }
 
@@ -8074,7 +8152,7 @@ vars.put(&quot;secondaryOpportunity&quot;, opportunityIds.join(&quot;,&quot;))
 // Primary Opportunity - unique, not in secondary list
 def primaryOpportunityId
 do {
-    primaryOpportunityId = String.valueOf(random4())
+    primaryOpportunityId = String.valueOf(randomInt4Digit())
 } while (opportunityIds.contains(primaryOpportunityId))
 
 vars.put(&quot;primaryOpportunity&quot;, primaryOpportunityId)
@@ -8135,18 +8213,7 @@ log.info(&quot;----- Terminated: New Request PreProcessor -----&quot;)</stringPr
             <hashTree>
               <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Clear Stale Room State (New Request)" enabled="true">
                 <stringProp name="script">SampleResult.setIgnore()
-// BUGFIX: room/day bookkeeping (jmeter.room.DayN_*, jmeter.roomCount.DayN, jmeter.roomBuffer.DayN_*,
-// jmeter.roomTime[Only].DayN_*) is stored in JVM-global System properties keyed ONLY by day index
-// (Day1, Day2, ...), never by requestId. &quot;Reset Room Counter (Day Level)&quot; only clears slot/buffer
-// usage data, it does NOT clear the room id/name/count properties themselves.
-// Because &quot;ActivityDayCount&quot; restarts at 1 for every request, Request 2&apos;s &quot;Day 1&quot; reuses the exact
-// same property keys as Request 1&apos;s &quot;Day 1&quot;. If Request 2&apos;s own room creation for that day doesn&apos;t
-// run/complete (e.g. different Location Hours, no vacant rooms that date, a slow/failed Logistics
-// call, etc.), the stale count/ids left over from Request 1 can be read back — or, in cases where the
-// stale data doesn&apos;t match reality, downstream Agenda/Catering activity creation silently no-ops
-// instead of erroring, which looks exactly like &quot;agendas and caterings are simply skipping&quot; on the
-// 2nd+ request. Wipe all of it clean the moment we start iterating modules for a brand-new request,
-// so each request starts from a guaranteed-fresh room/day state.
+// BUGFIX: Clear stale room/day properties (keyed by day index, not requestId) to prevent Request 2+ from reading Request 1&apos;s data
 def maxDaySafety = Math.max((vars.get(&quot;TotalActivityDays&quot;)?.toInteger() ?: 0),
                              (vars.get(&quot;totalValidDays&quot;)?.toInteger() ?: 0)) + 5
 if (maxDaySafety &lt; 10) maxDaySafety = 10
@@ -9105,7 +9172,7 @@ log.info(&quot;----- Terminated: Dynamic Master PostProcessor -----&quot;)</stri
                         <stringProp name="HTTPSampler.port"></stringProp>
                         <stringProp name="HTTPSampler.protocol"></stringProp>
                         <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-                        <stringProp name="HTTPSampler.path">/${contextname}/api/modules/${moduleId}/uploadtypes</stringProp>
+                        <stringProp name="HTTPSampler.path">/${contextname}/api/modules/${moduleId}/eventuploadtypes</stringProp>
                         <stringProp name="HTTPSampler.method">GET</stringProp>
                         <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
                         <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
@@ -9141,6 +9208,10 @@ log.info(&quot;----- Terminated: Dynamic Master PostProcessor -----&quot;)</stri
                             <elementProp name="" elementType="Header">
                               <stringProp name="Header.name">X-Cloud-Context-Timezone</stringProp>
                               <stringProp name="Header.value">${baseTimezone}</stringProp>
+                            </elementProp>
+                            <elementProp name="x-cloud-eventid" elementType="Header">
+                              <stringProp name="Header.name">x-cloud-eventid</stringProp>
+                              <stringProp name="Header.value">${requestId}</stringProp>
                             </elementProp>
                           </collectionProp>
                         </HeaderManager>
@@ -9533,9 +9604,9 @@ sampler.getArguments().clear()
 def dataMap = new LinkedHashMap()
 
 // ============ Default text values (same as Journey) ============
-def defaultTexts = props.get(&quot;fn_defaultTextFields&quot;)
+def defaultTexts = props.get(&quot;data_defaultTextFields&quot;)
 
-def textareaValues = props.get(&quot;fn_defaultTextAreas&quot;)
+def textareaValues = props.get(&quot;data_defaultTextAreas&quot;)
 
 // Load shared function: generateRandomNumber
 def generateRandomNumber = { int min, int max -&gt; props.get(&quot;fn_generateRandomNumber&quot;)(min, max) }
@@ -9648,7 +9719,7 @@ docOrderedFields.each { field -&gt;
 
         // ========== NUMBER / CURRENCY ==========
         } else if (fieldType == &quot;NUMBER&quot; || fieldType == &quot;CURRENCY&quot;) {
-            value = props.get(&quot;fn_randomNumber1to5&quot;)().toString()
+            value = props.get(&quot;fn_randomIntSmallCount&quot;)().toString()
 
         // ========== CLOUD_DATE ==========
         } else if (fieldType == &quot;CLOUD_DATE&quot;) {
@@ -9939,7 +10010,7 @@ if (existingFormDataStr &amp;&amp; existingFormDataStr.trim() != &quot;{}&quot; 
                             <stringProp name="script">props.get(&quot;fn_visitSummaryPreProcessor&quot;)(vars, log)</stringProp>
                           </JSR223PreProcessor>
                           <hashTree/>
-                          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Update (${currentEntryIndex}/${totalEntryCount})" enabled="true">
+                          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Update (${currentEntryIndex}/${existingEntryCount})" enabled="true">
                             <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
                             <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
                               <collectionProp name="Arguments.arguments">
@@ -10018,14 +10089,24 @@ if (existingFormDataStr &amp;&amp; existingFormDataStr.trim() != &quot;{}&quot; 
                         <hashTree/>
                       </hashTree>
                       <IfController guiclass="IfControllerPanel" testclass="IfController" testname="If (Form Empty - CREATE)" enabled="true">
-                        <stringProp name="IfController.condition">${__groovy(vars.get(&quot;formDataId&quot;) == null || vars.get(&quot;formDataId&quot;).trim() == &quot;&quot;)}</stringProp>
+                        <stringProp name="IfController.condition">${__groovy(vars.get(&quot;remainingCreateCount&quot;) != null &amp;&amp; vars.get(&quot;remainingCreateCount&quot;).toInteger() &gt; 0)}</stringProp>
                         <boolProp name="IfController.evaluateAll">false</boolProp>
                         <boolProp name="IfController.useExpression">true</boolProp>
                       </IfController>
                       <hashTree>
-                        <LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="◉ Entry Loop (${totalEntryCount} entries)" enabled="true">
+                        <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Clear existingFormData Before Create" enabled="true">
+                          <stringProp name="scriptLanguage">groovy</stringProp>
+                          <stringProp name="parameters"></stringProp>
+                          <stringProp name="filename"></stringProp>
+                          <stringProp name="cacheKey">true</stringProp>
+                          <stringProp name="script">// FIX: Clear existingFormData and formDataId so Create entries don&apos;t inherit Update ForEach&apos;s last record (prevents duplicate/invalid data)
+vars.put(&quot;formDataId&quot;, &quot;&quot;)
+log.info(&quot;Cleared existingFormData before starting Create loop for ${vars.get(&apos;remainingCreateCount&apos;)} new entr${vars.get(&apos;remainingCreateCount&apos;) == &apos;1&apos; ? &apos;y&apos; : &apos;ies&apos;}&quot;)</stringProp>
+                        </JSR223PreProcessor>
+                        <hashTree/>
+                        <LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="◉ Entry Loop (${remainingCreateCount} entries)" enabled="true">
                           <boolProp name="LoopController.continue_forever">true</boolProp>
-                          <stringProp name="LoopController.loops">${totalEntryCount}</stringProp>
+                          <stringProp name="LoopController.loops">${remainingCreateCount}</stringProp>
                         </LoopController>
                         <hashTree>
                           <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Opportunity PreProcessor" enabled="true">
@@ -10420,7 +10501,7 @@ vars.put(&quot;currentEntryIndex&quot;, currentEntryIndex.toString())</stringPro
                           <stringProp name="cacheKey">true</stringProp>
                         </JSR223PreProcessor>
                         <hashTree/>
-                        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Update (${currentEntryIndex}/${totalEntryCount})" enabled="true">
+                        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Update (${currentEntryIndex}/${existingEntryCount})" enabled="true">
                           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
                           <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
                             <collectionProp name="Arguments.arguments">
@@ -10705,7 +10786,7 @@ vars.put(&quot;currentEntryIndex&quot;, currentEntryIndex.toString())</stringPro
                         </HeaderManager>
                         <hashTree/>
                         <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Activity Id Extractor" enabled="true">
-                          <stringProp name="JSONPostProcessor.referenceNames">activityid</stringProp>
+                          <stringProp name="JSONPostProcessor.referenceNames">activityDayId</stringProp>
                           <stringProp name="JSONPostProcessor.jsonPathExprs">$._embedded.eventDates[*].eventDateId</stringProp>
                           <stringProp name="JSONPostProcessor.match_numbers">-1</stringProp>
                         </JSONPostProcessor>
@@ -10990,7 +11071,7 @@ log.info(&quot;End Time: ${endTime}&quot;)</stringProp>
 def dayIndex = vars.get(&quot;ActivityDayCount&quot;) ?: &quot;1&quot;
 def totalDays = vars.get(&quot;RequestTotalActivityDays&quot;) ?: &quot;1&quot;
 
-vars.put(&quot;activityid&quot;, vars.get(&quot;activityid_&quot; + dayIndex) ?: &quot;&quot;)
+vars.put(&quot;activityDayId&quot;, vars.get(&quot;activityDayId_&quot; + dayIndex) ?: &quot;&quot;)
 vars.put(&quot;activityDate&quot;, vars.get(&quot;activityDate_&quot; + dayIndex) ?: &quot;&quot;)
 vars.put(&quot;activityStartTime&quot;, vars.get(&quot;activityStartTime_&quot; + dayIndex) ?: &quot;&quot;)
 vars.put(&quot;activityEndTime&quot;, vars.get(&quot;activityEndTime_&quot; + dayIndex) ?: &quot;&quot;)
@@ -11182,10 +11263,6 @@ log.info(&quot;Processing Room ${roomIndex}/${totalRooms}&quot;)</stringProp>
                                         <stringProp name="Header.value">${requestId}</stringProp>
                                       </elementProp>
                                       <elementProp name="" elementType="Header">
-                                        <stringProp name="Header.name">x-cloud-activityday-resource</stringProp>
-                                        <stringProp name="Header.value">${activityDayResourceId}</stringProp>
-                                      </elementProp>
-                                      <elementProp name="" elementType="Header">
                                         <stringProp name="Header.name">X_cloud_user</stringProp>
                                         <stringProp name="Header.value">${currentUser}</stringProp>
                                       </elementProp>
@@ -11302,50 +11379,61 @@ if (allowedRoomsRaw) {
 
 } else {
     // ============================================================
-    // excludedRooms FILTER (only applies when allowedRooms is not set)
+    // ZOOM ROOM FILTER (only applies when allowedRooms is not set)
+    // Rooms whose data.zoomRoomId is present in the vacant slots
+    // response are never auto-selected. Driven directly off the API
+    // response, so newly added Zoom rooms are excluded automatically
+    // with no list to maintain.
     // ============================================================
-    def excludedRoomsRaw = vars.get(&quot;excludedRooms&quot;)?.trim() ?: &quot;&quot;
     def poolIndices = (1..extractedRoomCount).collect { it }
 
-    if (excludedRoomsRaw) {
-        def excludedEntries = excludedRoomsRaw.split(&quot;,&quot;).collect { it.trim() }.findAll { it }
-        def excludedUUIDs   = excludedEntries.findAll { isUUID(it) }.collect { it.toUpperCase() }
-        def excludedNames   = excludedEntries.findAll { !isUUID(it) }.collect { it.toLowerCase() }
+    def zoomRoomUUIDs = [] as Set
+    try {
+        def vacantSlotsJson = new groovy.json.JsonSlurper().parseText(prev.getResponseDataAsString())
+        vacantSlotsJson?._embedded?.resourceTimeSlots?.each { slot -&gt;
+            slot?.resources?.each { res -&gt;
+                def zoomRoomId = res?.data?.zoomRoomId
+                if (zoomRoomId?.toString()?.trim()) {
+                    zoomRoomUUIDs.add(res?.uniqueId?.toString()?.toUpperCase())
+                }
+            }
+        }
+    } catch (Exception e) {
+        log.warn(&quot;Day ${dayIndex}: Failed to parse vacant slots response for zoomRoomId filter — ${e.message}&quot;)
+    }
 
-        log.info(&quot;Day ${dayIndex}: excludedRooms filter active — UUIDs: ${excludedUUIDs}, Names: ${excludedNames}&quot;)
+    if (zoomRoomUUIDs) {
+        log.info(&quot;Day ${dayIndex}: Zoom room filter active — excluding UUIDs: ${zoomRoomUUIDs}&quot;)
 
         poolIndices = poolIndices.findAll { i -&gt;
             def roomId   = vars.get(&quot;roomId_&quot; + i)   ?: &quot;&quot;
             def roomName = vars.get(&quot;roomName_&quot; + i) ?: &quot;&quot;
 
-            boolean matchById   = excludedUUIDs &amp;&amp; excludedUUIDs.contains(roomId.toUpperCase())
-            boolean matchByName = excludedNames &amp;&amp; excludedNames.contains(roomName.trim().toLowerCase())
-            boolean isExcluded  = matchById || matchByName
+            boolean isZoomRoom = zoomRoomUUIDs.contains(roomId.toUpperCase())
 
-            if (isExcluded) {
-                log.info(&quot;  ⛔ EXCLUDED Room [${i}]: ${roomName} (${roomId})&quot;)
+            if (isZoomRoom) {
+                log.info(&quot;  ⛔ EXCLUDED (Zoom) Room [${i}]: ${roomName} (${roomId})&quot;)
             }
-            !isExcluded
+            !isZoomRoom
         }
 
         if (poolIndices.isEmpty()) {
             def availableRoomNames = (1..extractedRoomCount).collect { i -&gt; vars.get(&quot;roomName_&quot; + i) ?: &quot;Room ${i}&quot; }.join(&quot;, &quot;)
             log.warn(&quot;========================================&quot;)
-            log.warn(&quot;SKIPPING ROOMS: excludedRooms removed all vacant rooms for Day ${dayIndex}.&quot;)
-            log.warn(&quot;excludedRooms requested: ${excludedRoomsRaw}&quot;)
+            log.warn(&quot;SKIPPING ROOMS: all vacant rooms for Day ${dayIndex} are Zoom rooms.&quot;)
             log.warn(&quot;Vacant rooms available: ${availableRoomNames}&quot;)
             log.warn(&quot;Room creation skipped — test will continue with remaining steps.&quot;)
             log.warn(&quot;========================================&quot;)
             vars.put(&quot;TotalRoomsToCreate&quot;, &quot;0&quot;)
             vars.put(&quot;shuffledRoomIndices_Day${dayIndex}&quot;, &quot;&quot;)
-            vars.put(&quot;_skipRoomReason&quot;, &quot;excludedRooms &apos;${excludedRoomsRaw}&apos; removed all vacant rooms. Available: ${availableRoomNames}&quot;)
+            vars.put(&quot;_skipRoomReason&quot;, &quot;All vacant rooms for Day ${dayIndex} are Zoom rooms (data.zoomRoomId present). Available: ${availableRoomNames}&quot;)
             return
         }
     }
 
     // ============================================================
     // ORIGINAL BEHAVIOR — rooms UDV controls count, now against the
-    // (possibly excludedRooms-filtered) pool
+    // (possibly Zoom-filtered) pool
     // ============================================================
     def requestedRooms = roomsPickedCount
     def finalCount = requestedRooms
@@ -11362,7 +11450,7 @@ if (allowedRoomsRaw) {
     Collections.shuffle(availableIndices, rand)
     vars.put(&quot;shuffledRoomIndices_Day${dayIndex}&quot;, availableIndices.join(&quot;,&quot;))
 
-    log.info(&quot;Day ${dayIndex}: No allowedRooms filter — creating ${finalCount} room(s) from ${poolIndices.size()} vacant (after excludedRooms)&quot;)
+    log.info(&quot;Day ${dayIndex}: No allowedRooms filter — creating ${finalCount} room(s) from ${poolIndices.size()} vacant (after Zoom room filter)&quot;)
 }</stringProp>
                                     <stringProp name="scriptLanguage">groovy</stringProp>
                                     <stringProp name="parameters"></stringProp>
@@ -11394,7 +11482,12 @@ def extractedRoomCount = vars.get(&quot;roomId_matchNr&quot;)?.toInteger() ?: 0
 
 // Get room type from lookup values - NO hardcoded values
 def rand = java.util.concurrent.ThreadLocalRandom.current()
-def roomTypeCount = vars.get(&quot;roomType_count&quot;)?.toInteger() ?: 0
+// CHANGED: ROOM_TYPE is a category-scoped lookup on this form (lookupContext: &quot;category&quot;),
+// so it&apos;s cached as category_roomType_*, not the bare tenant-legacy roomType_*.
+// Check category first, fall back to tenant in case another customer&apos;s form configures
+// ROOM_TYPE at the tenant level instead.
+def roomTypePrefix = (vars.get(&quot;category_roomType_count&quot;)?.toInteger() ?: 0) &gt; 0 ? &quot;category_roomType&quot; : &quot;roomType&quot;  // CHANGED
+def roomTypeCount = vars.get(&quot;${roomTypePrefix}_count&quot;)?.toInteger() ?: 0  // CHANGED
 def roomType = &quot;&quot;
 
 // Skip room creation if no ROOM_TYPE lookup values found
@@ -11408,7 +11501,7 @@ if (roomTypeCount &gt; 0) {
     if (roomIndex == 1) {
         // First room: Must be Main Room (find from lookup)
         for (int i = 1; i &lt;= roomTypeCount; i++) {
-            def lookupValue = vars.get(&quot;roomType_&quot; + i)
+            def lookupValue = vars.get(&quot;${roomTypePrefix}_&quot; + i)  // CHANGED
             if (lookupValue?.toLowerCase()?.contains(&quot;main&quot;)) {
                 roomType = lookupValue
                 break
@@ -11416,13 +11509,13 @@ if (roomTypeCount &gt; 0) {
         }
         // If no Main Room found in lookup, use first available
         if (!roomType) {
-            roomType = vars.get(&quot;roomType_1&quot;) ?: &quot;&quot;
+            roomType = vars.get(&quot;${roomTypePrefix}_1&quot;) ?: &quot;&quot;  // CHANGED
         }
     } else {
         // Other rooms: Pick randomly from non-Main Room types
         def otherTypes = []
         for (int i = 1; i &lt;= roomTypeCount; i++) {
-            def lookupValue = vars.get(&quot;roomType_&quot; + i)
+            def lookupValue = vars.get(&quot;${roomTypePrefix}_&quot; + i)  // CHANGED
             if (lookupValue &amp;&amp; !lookupValue.toLowerCase().contains(&quot;main&quot;)) {
                 otherTypes.add(lookupValue)
             }
@@ -11432,7 +11525,7 @@ if (roomTypeCount &gt; 0) {
         } else {
             // If only Main Room exists in lookup, pick randomly from all
             def randomIdx = rand.nextInt(roomTypeCount) + 1
-            roomType = vars.get(&quot;roomType_&quot; + randomIdx) ?: &quot;&quot;
+            roomType = vars.get(&quot;${roomTypePrefix}_&quot; + randomIdx) ?: &quot;&quot;  // CHANGED
         }
     }
 }
@@ -11775,7 +11868,7 @@ if (newRanges) {
     &quot;resource&quot;: {&#xd;
         &quot;uniqueId&quot;: &quot;${roomId}&quot;&#xd;
     },&#xd;
-    &quot;activityDayId&quot;: &quot;${activityid}&quot;,&#xd;
+    &quot;activityDayId&quot;: &quot;${activityDayId}&quot;,&#xd;
     &quot;requestDate&quot;: {&#xd;
         &quot;isoDate&quot;: &quot;${activityDate}&quot;&#xd;
     },&#xd;
@@ -11987,10 +12080,10 @@ def allFields = props.get(&quot;fn_extractAllFields&quot;)(formUIConfigStr)
 def formData = [:]
 
 // Default text values for auto-generation
-def defaultTexts = props.get(&quot;fn_defaultTextFields&quot;)
+def defaultTexts = props.get(&quot;data_defaultTextFields&quot;)
 
 // Default textarea values for auto-generation
-def textareaValues = props.get(&quot;fn_defaultTextAreas&quot;)
+def textareaValues = props.get(&quot;data_defaultTextAreas&quot;)
 // STEP 4.5: Build Dependent Controls Map
 def _depResult = props.get(&quot;fn_buildDependentControlsMap&quot;)(allFields)
 def dependentControlsMap = _depResult.map
@@ -12001,10 +12094,7 @@ def dependentFieldsSet = _depResult.fieldSet
 // instead of a random row from the entire (unfiltered) lookup dataset.
 def lookupParentFieldMap = props.get(&quot;fn_buildLookupParentFieldMap&quot;)(allFields)
 
-// FIX: reverse map (parent field -&gt; its dependent child fields) plus each field&apos;s own
-// lookupName/context — used to detect and avoid dead-end branches, e.g. picking a Leader
-// row that has zero Direct Report rows under it, BEFORE it gets picked, not after the
-// deeper required field has already failed and been skipped.
+// FIX: Build reverse map (parent -&gt; child fields) to detect dead-end branches (e.g. Leader with no Direct Reports) before picking
 def lookupChildFieldsMap = [:]
 lookupParentFieldMap.each { childFN, parentFN -&gt;
     if (!lookupChildFieldsMap.containsKey(parentFN)) lookupChildFieldsMap[parentFN] = []
@@ -12488,14 +12578,14 @@ if (trackedRooms == null) {
 def roomId = vars.get(&quot;roomId&quot;) ?: &quot;&quot;
 def activityDayResourceId = vars.get(&quot;activityDayResourceId&quot;) ?: &quot;&quot;
 def currentRoomName = vars.get(&quot;currentRoomName&quot;) ?: &quot;&quot;
-def activityid = vars.get(&quot;activityid&quot;) ?: &quot;&quot;
+def activityDayId = vars.get(&quot;activityDayId&quot;) ?: &quot;&quot;
 
 if (roomId &amp;&amp; activityDayResourceId) {
     def entry = [:]
     entry.put(&quot;roomId&quot;, roomId)
     entry.put(&quot;activityDayResourceId&quot;, activityDayResourceId)
     entry.put(&quot;roomName&quot;, currentRoomName)
-    entry.put(&quot;activityid&quot;, activityid)
+    entry.put(&quot;activityDayId&quot;, activityDayId)
     trackedRooms.add(entry)
     log.info(&quot;[Track Room] Queued ${currentRoomName} for batch zoom check (tracked so far: ${trackedRooms.size()})&quot;)
 } else {
@@ -12619,7 +12709,7 @@ try {
 
     for (def room : trackedRooms) {
         def currentRoomId = room.roomId ?: &quot;&quot;
-        def currentDayId  = room.activityid ?: &quot;&quot;
+        def currentDayId  = room.activityDayId ?: &quot;&quot;
         if (!currentRoomId || !currentDayId) continue
 
         def matchedResource = null
@@ -12802,8 +12892,8 @@ if (!formUIConfigStr) {
     def allFields = props.get(&quot;fn_extractAllFields&quot;)(formUIConfigStr)
 
     def rand = java.util.concurrent.ThreadLocalRandom.current()
-    def textareaValues = props.get(&quot;fn_defaultTextAreas&quot;)
-    def defaultTexts = props.get(&quot;fn_defaultTextFields&quot;)
+    def textareaValues = props.get(&quot;data_defaultTextAreas&quot;)
+    def defaultTexts = props.get(&quot;data_defaultTextFields&quot;)
 
     def _depResult = props.get(&quot;fn_buildDependentControlsMap&quot;)(allFields)
     def dependentControlsMap = _depResult.map
@@ -14894,12 +14984,7 @@ if (presenterRtId &amp;&amp; presenterRtId == rtId) {
 //   - Set presentersAddedToRequest=true  → skips the request-level POST
 //   - Populate selectedPresenterId_N / selectedPresenterCount from GET response
 //     so topic-level Prepare Participant Payloads still has presenters to assign
-// FIX: previously filtered to only @allianceit.com emails before counting/loading -
-// every real presenter on this environment&apos;s request was e.g. @briefingiq.com, so
-// 100% got discarded here even though they were valid, already-assigned presenters.
-// That left 0 usable for topic assignment (&quot;Prepare Participant Payloads&quot; early-exited
-// with &quot;No presenters available&quot;) even though presenters WERE on the request.
-// Domain no longer gates eligibility - any presenter with a uniqueId is usable.
+// FIX: Accept all presenters with uniqueId (not just @allianceit.com) to prevent 0 usable presenters for topic assignment
 def alreadyHasPresenters = false
 try {
     def response = prev.getResponseDataAsString()
@@ -14921,7 +15006,7 @@ try {
                     vars.put(&quot;selectedPresenterId_&quot; + count, uid)
                     vars.put(&quot;selectedPresenterName_&quot; + count, name)
                     vars.put(&quot;selectedPresenterData_&quot; + count, groovy.json.JsonOutput.toJson(dataMap))
-                    log.info(&quot;Loaded existing presenter ${count}: ${uid} (${name})&quot;)
+                    // log.info(&quot;Loaded existing presenter ${count}: ${uid} (${name})&quot;)  // Removed: creates 500+ junk log lines
                 }
             }
             vars.put(&quot;selectedPresenterCount&quot;, count.toString())
@@ -15778,7 +15863,7 @@ if (vars.get(_vacantCacheKey)) {
                                         <collectionProp name="Arguments.arguments">
                                           <elementProp name="activityid" elementType="HTTPArgument">
                                             <boolProp name="HTTPArgument.always_encode">true</boolProp>
-                                            <stringProp name="Argument.value">${__V(activityid_${ActivityDayCount})}</stringProp>
+                                            <stringProp name="Argument.value">${__V(activityDayId_${ActivityDayCount})}</stringProp>
                                             <stringProp name="Argument.metadata">=</stringProp>
                                             <boolProp name="HTTPArgument.use_equals">true</boolProp>
                                             <stringProp name="Argument.name">activityid</stringProp>
@@ -17059,9 +17144,11 @@ if (payload?.trim()) {
     }
 }
 
+// Increment counter on EVERY attempt (success or fail) so naming shows correct attempt number
+def currentCount = (vars.get(&quot;activityLoopCounter&quot;)?.toInteger() ?: 0) + 1
+vars.put(&quot;activityLoopCounter&quot;, currentCount.toString())
+
 if (responseCode == &quot;200&quot; &amp;&amp; activityId) {
-    def currentCount = (vars.get(&quot;activityLoopCounter&quot;)?.toInteger() ?: 0) + 1
-    vars.put(&quot;activityLoopCounter&quot;, currentCount.toString())
     vars.put(&quot;activityAttemptCounter&quot;, &quot;0&quot;)  // reset per successful activity
 
     // If all planned activities are done, signal the WhileController to stop
@@ -17107,75 +17194,81 @@ if (responseCode == &quot;200&quot; &amp;&amp; activityId) {
                                       </JSONPostProcessor>
                                       <hashTree/>
                                     </hashTree>
-                                    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Add - ${activityType}" enabled="true">
-                                      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
-                                      <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
-                                        <collectionProp name="Arguments.arguments">
-                                          <elementProp name="" elementType="HTTPArgument">
-                                            <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                                            <stringProp name="Argument.value">${dynamicFormPayload}</stringProp>
-                                            <stringProp name="Argument.metadata">=</stringProp>
-                                          </elementProp>
-                                        </collectionProp>
-                                      </elementProp>
-                                      <stringProp name="HTTPSampler.domain"></stringProp>
-                                      <stringProp name="HTTPSampler.port"></stringProp>
-                                      <stringProp name="HTTPSampler.protocol"></stringProp>
-                                      <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-                                      <stringProp name="HTTPSampler.path">/${contextname}/api/forms/${formId}/data</stringProp>
-                                      <stringProp name="HTTPSampler.method">POST</stringProp>
-                                      <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-                                      <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-                                      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-                                      <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-                                      <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
-                                      <stringProp name="HTTPSampler.connect_timeout">50000</stringProp>
-                                      <stringProp name="HTTPSampler.response_timeout">50000</stringProp>
-                                    </HTTPSamplerProxy>
+                                    <IfController guiclass="IfControllerPanel" testclass="IfController" testname="◉ If (Activity Created)" enabled="true">
+                                      <stringProp name="IfController.condition">${__groovy(vars.get(&quot;activityId&quot;) != null &amp;&amp; vars.get(&quot;activityId&quot;).trim() != &quot;&quot;)}</stringProp>
+                                      <boolProp name="IfController.useExpression">true</boolProp>
+                                      <boolProp name="IfController.evaluateAll">false</boolProp>
+                                    </IfController>
                                     <hashTree>
-                                      <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-                                        <collectionProp name="HeaderManager.headers">
-                                          <elementProp name="" elementType="Header">
-                                            <stringProp name="Header.name">x-cloud-customerid</stringProp>
-                                            <stringProp name="Header.value">${customerId}</stringProp>
-                                          </elementProp>
-                                          <elementProp name="" elementType="Header">
-                                            <stringProp name="Header.name">x-cloud-categorytypeid</stringProp>
-                                            <stringProp name="Header.value">${categoryTypeId}</stringProp>
-                                          </elementProp>
-                                          <elementProp name="" elementType="Header">
-                                            <stringProp name="Header.name">x-cloud-categoryid</stringProp>
-                                            <stringProp name="Header.value">${categoryId}</stringProp>
-                                          </elementProp>
-                                          <elementProp name="" elementType="Header">
-                                            <stringProp name="Header.name">X-Cloud-Requested-Timezone</stringProp>
-                                            <stringProp name="Header.value">${baseTimezone}</stringProp>
-                                          </elementProp>
-                                          <elementProp name="" elementType="Header">
-                                            <stringProp name="Header.name">X-Cloud-Client-Timezone</stringProp>
-                                            <stringProp name="Header.value">${clientTimeZone}</stringProp>
-                                          </elementProp>
-                                          <elementProp name="" elementType="Header">
-                                            <stringProp name="Header.name">X-Cloud-Context-Timezone</stringProp>
-                                            <stringProp name="Header.value">${baseTimezone}</stringProp>
-                                          </elementProp>
-                                          <elementProp name="" elementType="Header">
-                                            <stringProp name="Header.name">x-cloud-eventid</stringProp>
-                                            <stringProp name="Header.value">${requestId}</stringProp>
-                                          </elementProp>
-                                          <elementProp name="" elementType="Header">
-                                            <stringProp name="Header.name">x-cloud-activityid</stringProp>
-                                            <stringProp name="Header.value">${activityId}</stringProp>
-                                          </elementProp>
-                                          <elementProp name="" elementType="Header">
-                                            <stringProp name="Header.name">X_cloud_user</stringProp>
-                                            <stringProp name="Header.value">${currentUser}</stringProp>
-                                          </elementProp>
-                                        </collectionProp>
-                                      </HeaderManager>
-                                      <hashTree/>
-                                      <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Dynamic Payload Builder PreProcessor" enabled="true">
-                                        <stringProp name="script">import java.time.LocalDateTime
+                                      <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Add - ${activityType}" enabled="true">
+                                        <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+                                        <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                                          <collectionProp name="Arguments.arguments">
+                                            <elementProp name="" elementType="HTTPArgument">
+                                              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                                              <stringProp name="Argument.value">${dynamicFormPayload}</stringProp>
+                                              <stringProp name="Argument.metadata">=</stringProp>
+                                            </elementProp>
+                                          </collectionProp>
+                                        </elementProp>
+                                        <stringProp name="HTTPSampler.domain"></stringProp>
+                                        <stringProp name="HTTPSampler.port"></stringProp>
+                                        <stringProp name="HTTPSampler.protocol"></stringProp>
+                                        <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+                                        <stringProp name="HTTPSampler.path">/${contextname}/api/forms/${formId}/data</stringProp>
+                                        <stringProp name="HTTPSampler.method">POST</stringProp>
+                                        <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                                        <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                                        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                                        <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                                        <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+                                        <stringProp name="HTTPSampler.connect_timeout">50000</stringProp>
+                                        <stringProp name="HTTPSampler.response_timeout">50000</stringProp>
+                                      </HTTPSamplerProxy>
+                                      <hashTree>
+                                        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+                                          <collectionProp name="HeaderManager.headers">
+                                            <elementProp name="" elementType="Header">
+                                              <stringProp name="Header.name">x-cloud-customerid</stringProp>
+                                              <stringProp name="Header.value">${customerId}</stringProp>
+                                            </elementProp>
+                                            <elementProp name="" elementType="Header">
+                                              <stringProp name="Header.name">x-cloud-categorytypeid</stringProp>
+                                              <stringProp name="Header.value">${categoryTypeId}</stringProp>
+                                            </elementProp>
+                                            <elementProp name="" elementType="Header">
+                                              <stringProp name="Header.name">x-cloud-categoryid</stringProp>
+                                              <stringProp name="Header.value">${categoryId}</stringProp>
+                                            </elementProp>
+                                            <elementProp name="" elementType="Header">
+                                              <stringProp name="Header.name">X-Cloud-Requested-Timezone</stringProp>
+                                              <stringProp name="Header.value">${baseTimezone}</stringProp>
+                                            </elementProp>
+                                            <elementProp name="" elementType="Header">
+                                              <stringProp name="Header.name">X-Cloud-Client-Timezone</stringProp>
+                                              <stringProp name="Header.value">${clientTimeZone}</stringProp>
+                                            </elementProp>
+                                            <elementProp name="" elementType="Header">
+                                              <stringProp name="Header.name">X-Cloud-Context-Timezone</stringProp>
+                                              <stringProp name="Header.value">${baseTimezone}</stringProp>
+                                            </elementProp>
+                                            <elementProp name="" elementType="Header">
+                                              <stringProp name="Header.name">x-cloud-eventid</stringProp>
+                                              <stringProp name="Header.value">${requestId}</stringProp>
+                                            </elementProp>
+                                            <elementProp name="" elementType="Header">
+                                              <stringProp name="Header.name">x-cloud-activityid</stringProp>
+                                              <stringProp name="Header.value">${activityId}</stringProp>
+                                            </elementProp>
+                                            <elementProp name="" elementType="Header">
+                                              <stringProp name="Header.name">X_cloud_user</stringProp>
+                                              <stringProp name="Header.value">${currentUser}</stringProp>
+                                            </elementProp>
+                                          </collectionProp>
+                                        </HeaderManager>
+                                        <hashTree/>
+                                        <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Dynamic Payload Builder PreProcessor" enabled="true">
+                                          <stringProp name="script">import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 def formName = vars.get(&quot;currentFormName&quot;)
@@ -17299,23 +17392,24 @@ if (currentActivityType == cateringTypeName) {
 // of random flat-list selection.
 props.get(&quot;fn_dynamicPayloadBuilder&quot;)(vars, log)
 log.info(&quot;[Activity DPB] completed via fn_dynamicPayloadBuilder&quot;)</stringProp>
-                                        <stringProp name="scriptLanguage">groovy</stringProp>
-                                        <stringProp name="parameters"></stringProp>
-                                        <stringProp name="filename"></stringProp>
-                                        <stringProp name="cacheKey">true</stringProp>
-                                      </JSR223PreProcessor>
-                                      <hashTree/>
-                                      <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Activity Data Id Extractor" enabled="true">
-                                        <stringProp name="JSONPostProcessor.referenceNames">activityDataId</stringProp>
-                                        <stringProp name="JSONPostProcessor.jsonPathExprs">$.id</stringProp>
-                                        <stringProp name="JSONPostProcessor.match_numbers"></stringProp>
-                                      </JSONPostProcessor>
-                                      <hashTree/>
-                                      <com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.gui.JSONFormatterGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter" testname="jp@gc - JSON Format Post Processor" enabled="true"/>
-                                      <hashTree/>
+                                          <stringProp name="scriptLanguage">groovy</stringProp>
+                                          <stringProp name="parameters"></stringProp>
+                                          <stringProp name="filename"></stringProp>
+                                          <stringProp name="cacheKey">true</stringProp>
+                                        </JSR223PreProcessor>
+                                        <hashTree/>
+                                        <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Activity Data Id Extractor" enabled="true">
+                                          <stringProp name="JSONPostProcessor.referenceNames">activityDataId</stringProp>
+                                          <stringProp name="JSONPostProcessor.jsonPathExprs">$.id</stringProp>
+                                          <stringProp name="JSONPostProcessor.match_numbers"></stringProp>
+                                        </JSONPostProcessor>
+                                        <hashTree/>
+                                        <com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.gui.JSONFormatterGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter" testname="jp@gc - JSON Format Post Processor" enabled="true"/>
+                                        <hashTree/>
+                                      </hashTree>
                                     </hashTree>
                                     <IfController guiclass="IfControllerPanel" testclass="IfController" testname="◉ If (Topic Document Form Exists)" enabled="true">
-                                      <stringProp name="IfController.condition">${__groovy(def docFormId = vars.get(&quot;activityDocumentFormId&quot;)?.trim(); docFormId != null &amp;&amp; docFormId != &quot;&quot;)}</stringProp>
+                                      <stringProp name="IfController.condition">${__groovy(def docFormId = vars.get(&quot;activityDocumentFormId&quot;)?.trim(); def actId = vars.get(&quot;activityId&quot;)?.trim(); docFormId != null &amp;&amp; docFormId != &quot;&quot; &amp;&amp; actId != null &amp;&amp; actId != &quot;&quot;)}</stringProp>
                                       <boolProp name="IfController.useExpression">true</boolProp>
                                       <boolProp name="IfController.evaluateAll">false</boolProp>
                                     </IfController>
@@ -17693,7 +17787,7 @@ if (alreadyShown == &quot;true&quot;) {
                                           <stringProp name="HTTPSampler.port"></stringProp>
                                           <stringProp name="HTTPSampler.protocol"></stringProp>
                                           <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-                                          <stringProp name="HTTPSampler.path">/${contextname}/api/modules/${currentActivityModuleId}/uploadtypes</stringProp>
+                                          <stringProp name="HTTPSampler.path">/${contextname}/api/modules/${currentActivityModuleId}/eventuploadtypes</stringProp>
                                           <stringProp name="HTTPSampler.method">GET</stringProp>
                                           <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
                                           <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
@@ -17729,6 +17823,10 @@ if (alreadyShown == &quot;true&quot;) {
                                               <elementProp name="" elementType="Header">
                                                 <stringProp name="Header.name">X-Cloud-Context-Timezone</stringProp>
                                                 <stringProp name="Header.value">${baseTimezone}</stringProp>
+                                              </elementProp>
+                                              <elementProp name="x-cloud-eventid" elementType="Header">
+                                                <stringProp name="Header.name">x-cloud-eventid</stringProp>
+                                                <stringProp name="Header.value">${requestId}</stringProp>
                                               </elementProp>
                                             </collectionProp>
                                           </HeaderManager>
@@ -18130,9 +18228,9 @@ sampler.getArguments().clear()
 
 def dataMap = new LinkedHashMap()
 
-def defaultTexts = props.get(&quot;fn_defaultTextFields&quot;)
+def defaultTexts = props.get(&quot;data_defaultTextFields&quot;)
 
-def textareaValues = props.get(&quot;fn_defaultTextAreas&quot;)
+def textareaValues = props.get(&quot;data_defaultTextAreas&quot;)
 
 def generateRandomNumber = { int min, int max -&gt; props.get(&quot;fn_generateRandomNumber&quot;)(min, max) }
 
@@ -18223,7 +18321,7 @@ allFields.each { field -&gt;
             value = textareaValues[rand.nextInt(textareaValues.length)]
 
         } else if (fieldType == &quot;NUMBER&quot; || fieldType == &quot;CURRENCY&quot;) {
-            value = props.get(&quot;fn_randomNumber1to5&quot;)().toString()
+            value = props.get(&quot;fn_randomIntSmallCount&quot;)().toString()
 
         } else if (fieldType == &quot;CLOUD_DATE&quot;) {
             value = generateFutureDate()
@@ -18369,11 +18467,15 @@ if (savedFormId) {
                                       </JSR223Sampler>
                                       <hashTree/>
                                     </hashTree>
-                                    <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Resolve Participant Config Index" enabled="true">
-                                      <stringProp name="script">SampleResult.setIgnore()
-// FIX: participant form is not always the first secondary config (activityConfig_1_).
-// Scan ALL secondary configs (1..activitySecondaryConfigCount) and use whichever
-// index actually has isParticipantForm == true, instead of assuming index 1.
+                                    <IfController guiclass="IfControllerPanel" testclass="IfController" testname="◉ If (Activity Created - For Participants)" enabled="true">
+                                      <stringProp name="IfController.condition">${__groovy(vars.get(&quot;activityId&quot;) != null &amp;&amp; vars.get(&quot;activityId&quot;).trim() != &quot;&quot;)}</stringProp>
+                                      <boolProp name="IfController.useExpression">true</boolProp>
+                                      <boolProp name="IfController.evaluateAll">false</boolProp>
+                                    </IfController>
+                                    <hashTree>
+                                      <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Resolve Participant Config Index" enabled="true">
+                                        <stringProp name="script">SampleResult.setIgnore()
+// FIX: Scan all secondary configs to find isParticipantForm=true (not always index 1)
 try {
     def secondaryCount = (vars.get(&quot;activitySecondaryConfigCount&quot;) ?: &quot;0&quot;).toInteger()
     def foundIndex = null
@@ -18397,90 +18499,90 @@ try {
     vars.put(&quot;participantConfigIndex&quot;, &quot;&quot;)
     vars.put(&quot;hasParticipantForm&quot;, &quot;false&quot;)
 }</stringProp>
-                                      <stringProp name="scriptLanguage">groovy</stringProp>
-                                      <stringProp name="parameters"></stringProp>
-                                      <stringProp name="filename"></stringProp>
-                                      <stringProp name="cacheKey">true</stringProp>
-                                    </JSR223Sampler>
-                                    <hashTree/>
-                                    <IfController guiclass="IfControllerPanel" testclass="IfController" testname="If (Has Participants)" enabled="true">
-                                      <stringProp name="IfController.condition">${__groovy(vars.get(&quot;hasParticipantForm&quot;) == &quot;true&quot;)}</stringProp>
-                                      <boolProp name="IfController.useExpression">true</boolProp>
-                                      <boolProp name="IfController.evaluateAll">false</boolProp>
-                                    </IfController>
-                                    <hashTree>
-                                      <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Get Existing Participants" enabled="true">
-                                        <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
-                                          <collectionProp name="Arguments.arguments"/>
-                                        </elementProp>
-                                        <stringProp name="HTTPSampler.domain"></stringProp>
-                                        <stringProp name="HTTPSampler.port"></stringProp>
-                                        <stringProp name="HTTPSampler.protocol"></stringProp>
-                                        <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-                                        <stringProp name="HTTPSampler.path">/${contextname}/api/forms/${__V(activityConfig_${participantConfigIndex}_formId)}/data</stringProp>
-                                        <stringProp name="HTTPSampler.method">GET</stringProp>
-                                        <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-                                        <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-                                        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-                                        <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-                                        <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
-                                        <stringProp name="HTTPSampler.connect_timeout">30000</stringProp>
-                                        <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
-                                      </HTTPSamplerProxy>
+                                        <stringProp name="scriptLanguage">groovy</stringProp>
+                                        <stringProp name="parameters"></stringProp>
+                                        <stringProp name="filename"></stringProp>
+                                        <stringProp name="cacheKey">true</stringProp>
+                                      </JSR223Sampler>
+                                      <hashTree/>
+                                      <IfController guiclass="IfControllerPanel" testclass="IfController" testname="If (Has Participants)" enabled="true">
+                                        <stringProp name="IfController.condition">${__groovy(vars.get(&quot;hasParticipantForm&quot;) == &quot;true&quot;)}</stringProp>
+                                        <boolProp name="IfController.useExpression">true</boolProp>
+                                        <boolProp name="IfController.evaluateAll">false</boolProp>
+                                      </IfController>
                                       <hashTree>
-                                        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-                                          <collectionProp name="HeaderManager.headers">
-                                            <elementProp name="" elementType="Header">
-                                              <stringProp name="Header.name">x-cloud-customerid</stringProp>
-                                              <stringProp name="Header.value">${customerId}</stringProp>
-                                            </elementProp>
-                                            <elementProp name="" elementType="Header">
-                                              <stringProp name="Header.name">x-cloud-categorytypeid</stringProp>
-                                              <stringProp name="Header.value">${categoryTypeId}</stringProp>
-                                            </elementProp>
-                                            <elementProp name="" elementType="Header">
-                                              <stringProp name="Header.name">x-cloud-categoryid</stringProp>
-                                              <stringProp name="Header.value">${categoryId}</stringProp>
-                                            </elementProp>
-                                            <elementProp name="" elementType="Header">
-                                              <stringProp name="Header.name">X-Cloud-Requested-Timezone</stringProp>
-                                              <stringProp name="Header.value">${baseTimezone}</stringProp>
-                                            </elementProp>
-                                            <elementProp name="" elementType="Header">
-                                              <stringProp name="Header.name">X-Cloud-Client-Timezone</stringProp>
-                                              <stringProp name="Header.value">${clientTimeZone}</stringProp>
-                                            </elementProp>
-                                            <elementProp name="" elementType="Header">
-                                              <stringProp name="Header.name">X-Cloud-Context-Timezone</stringProp>
-                                              <stringProp name="Header.value">${baseTimezone}</stringProp>
-                                            </elementProp>
-                                            <elementProp name="" elementType="Header">
-                                              <stringProp name="Header.name">x-cloud-eventid</stringProp>
-                                              <stringProp name="Header.value">${requestId}</stringProp>
-                                            </elementProp>
-                                            <elementProp name="" elementType="Header">
-                                              <stringProp name="Header.name">x-cloud-activityid</stringProp>
-                                              <stringProp name="Header.value">${activityId}</stringProp>
-                                            </elementProp>
-                                            <elementProp name="" elementType="Header">
-                                              <stringProp name="Header.name">X_cloud_user</stringProp>
-                                              <stringProp name="Header.value">${currentUser}</stringProp>
-                                            </elementProp>
-                                          </collectionProp>
-                                        </HeaderManager>
-                                        <hashTree/>
-                                        <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Get Existing Participants Response Assertion" enabled="true">
-                                          <collectionProp name="Asserion.test_strings">
-                                            <stringProp name="49586">200</stringProp>
-                                          </collectionProp>
-                                          <stringProp name="Assertion.custom_message"></stringProp>
-                                          <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-                                          <intProp name="Assertion.test_type">16</intProp>
-                                          <boolProp name="Assertion.assume_success">true</boolProp>
-                                        </ResponseAssertion>
-                                        <hashTree/>
-                                        <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Extract Existing Participant IDs" enabled="true">
-                                          <stringProp name="script">// FIX 2: Extract uniqueIds of presenters already submitted for this activity via API
+                                        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Get Existing Participants" enabled="true">
+                                          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+                                            <collectionProp name="Arguments.arguments"/>
+                                          </elementProp>
+                                          <stringProp name="HTTPSampler.domain"></stringProp>
+                                          <stringProp name="HTTPSampler.port"></stringProp>
+                                          <stringProp name="HTTPSampler.protocol"></stringProp>
+                                          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+                                          <stringProp name="HTTPSampler.path">/${contextname}/api/forms/${__V(activityConfig_${participantConfigIndex}_formId)}/data</stringProp>
+                                          <stringProp name="HTTPSampler.method">GET</stringProp>
+                                          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                                          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                                          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                                          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                                          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+                                          <stringProp name="HTTPSampler.connect_timeout">30000</stringProp>
+                                          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+                                        </HTTPSamplerProxy>
+                                        <hashTree>
+                                          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+                                            <collectionProp name="HeaderManager.headers">
+                                              <elementProp name="" elementType="Header">
+                                                <stringProp name="Header.name">x-cloud-customerid</stringProp>
+                                                <stringProp name="Header.value">${customerId}</stringProp>
+                                              </elementProp>
+                                              <elementProp name="" elementType="Header">
+                                                <stringProp name="Header.name">x-cloud-categorytypeid</stringProp>
+                                                <stringProp name="Header.value">${categoryTypeId}</stringProp>
+                                              </elementProp>
+                                              <elementProp name="" elementType="Header">
+                                                <stringProp name="Header.name">x-cloud-categoryid</stringProp>
+                                                <stringProp name="Header.value">${categoryId}</stringProp>
+                                              </elementProp>
+                                              <elementProp name="" elementType="Header">
+                                                <stringProp name="Header.name">X-Cloud-Requested-Timezone</stringProp>
+                                                <stringProp name="Header.value">${baseTimezone}</stringProp>
+                                              </elementProp>
+                                              <elementProp name="" elementType="Header">
+                                                <stringProp name="Header.name">X-Cloud-Client-Timezone</stringProp>
+                                                <stringProp name="Header.value">${clientTimeZone}</stringProp>
+                                              </elementProp>
+                                              <elementProp name="" elementType="Header">
+                                                <stringProp name="Header.name">X-Cloud-Context-Timezone</stringProp>
+                                                <stringProp name="Header.value">${baseTimezone}</stringProp>
+                                              </elementProp>
+                                              <elementProp name="" elementType="Header">
+                                                <stringProp name="Header.name">x-cloud-eventid</stringProp>
+                                                <stringProp name="Header.value">${requestId}</stringProp>
+                                              </elementProp>
+                                              <elementProp name="" elementType="Header">
+                                                <stringProp name="Header.name">x-cloud-activityid</stringProp>
+                                                <stringProp name="Header.value">${activityId}</stringProp>
+                                              </elementProp>
+                                              <elementProp name="" elementType="Header">
+                                                <stringProp name="Header.name">X_cloud_user</stringProp>
+                                                <stringProp name="Header.value">${currentUser}</stringProp>
+                                              </elementProp>
+                                            </collectionProp>
+                                          </HeaderManager>
+                                          <hashTree/>
+                                          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Get Existing Participants Response Assertion" enabled="true">
+                                            <collectionProp name="Asserion.test_strings">
+                                              <stringProp name="49586">200</stringProp>
+                                            </collectionProp>
+                                            <stringProp name="Assertion.custom_message"></stringProp>
+                                            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+                                            <intProp name="Assertion.test_type">16</intProp>
+                                            <boolProp name="Assertion.assume_success">true</boolProp>
+                                          </ResponseAssertion>
+                                          <hashTree/>
+                                          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Extract Existing Participant IDs" enabled="true">
+                                            <stringProp name="script">// FIX 2: Extract uniqueIds of presenters already submitted for this activity via API
 // Stores into existingParticipantIds so Prepare Participant Payloads can exclude them
 
 def alreadyAddedIds = [] as Set
@@ -18506,17 +18608,17 @@ try {
 vars.put(&quot;existingParticipantIds&quot;, alreadyAddedIds.join(&quot;,&quot;))
 log.info(&quot;Existing participants already in activity &apos;${vars.get(&apos;activityId&apos;)}&apos;: ${alreadyAddedIds.size()} — ${alreadyAddedIds}&quot;)
 </stringProp>
-                                          <stringProp name="scriptLanguage">groovy</stringProp>
-                                          <stringProp name="parameters"></stringProp>
-                                          <stringProp name="filename"></stringProp>
-                                          <stringProp name="cacheKey">true</stringProp>
-                                        </JSR223PostProcessor>
-                                        <hashTree/>
-                                        <com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.gui.JSONFormatterGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter" testname="jp@gc - JSON Format Post Processor" enabled="true"/>
-                                        <hashTree/>
-                                      </hashTree>
-                                      <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Prepare Participant Payloads" enabled="true">
-                                        <stringProp name="script">SampleResult.setIgnore()
+                                            <stringProp name="scriptLanguage">groovy</stringProp>
+                                            <stringProp name="parameters"></stringProp>
+                                            <stringProp name="filename"></stringProp>
+                                            <stringProp name="cacheKey">true</stringProp>
+                                          </JSR223PostProcessor>
+                                          <hashTree/>
+                                          <com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.gui.JSONFormatterGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter" testname="jp@gc - JSON Format Post Processor" enabled="true"/>
+                                          <hashTree/>
+                                        </hashTree>
+                                        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Prepare Participant Payloads" enabled="true">
+                                          <stringProp name="script">SampleResult.setIgnore()
 
 try {
 
@@ -18828,18 +18930,18 @@ SampleResult.setResponseMessage(&quot;Created ${participantPayloads.size()} part
     SampleResult.setResponseCode(&quot;500&quot;)
     SampleResult.setResponseMessage(&quot;Exception: ${e.message}&quot;)
 }</stringProp>
-                                        <stringProp name="scriptLanguage">groovy</stringProp>
-                                        <stringProp name="parameters"></stringProp>
-                                        <stringProp name="filename"></stringProp>
-                                        <stringProp name="cacheKey">true</stringProp>
-                                      </JSR223Sampler>
-                                      <hashTree/>
-                                      <WhileController guiclass="WhileControllerGui" testclass="WhileController" testname="◉ While (Participant Loop)" enabled="true">
-                                        <stringProp name="WhileController.condition">${__groovy(vars.get(&quot;participantLoopIdx&quot;)?.toInteger() &lt; vars.get(&quot;participantPayloadsCount&quot;)?.toInteger())}</stringProp>
-                                      </WhileController>
-                                      <hashTree>
-                                        <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Get Participant Payload" enabled="true">
-                                          <stringProp name="script">def idx = vars.get(&quot;participantLoopIdx&quot;)?.toInteger() ?: 0
+                                          <stringProp name="scriptLanguage">groovy</stringProp>
+                                          <stringProp name="parameters"></stringProp>
+                                          <stringProp name="filename"></stringProp>
+                                          <stringProp name="cacheKey">true</stringProp>
+                                        </JSR223Sampler>
+                                        <hashTree/>
+                                        <WhileController guiclass="WhileControllerGui" testclass="WhileController" testname="◉ While (Participant Loop)" enabled="true">
+                                          <stringProp name="WhileController.condition">${__groovy(vars.get(&quot;participantLoopIdx&quot;)?.toInteger() &lt; vars.get(&quot;participantPayloadsCount&quot;)?.toInteger())}</stringProp>
+                                        </WhileController>
+                                        <hashTree>
+                                          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Get Participant Payload" enabled="true">
+                                            <stringProp name="script">def idx = vars.get(&quot;participantLoopIdx&quot;)?.toInteger() ?: 0
 
 def payloadsStr = vars.get(&quot;participantPayloads&quot;) ?: &quot;[]&quot;
 def payloads = new groovy.json.JsonSlurper().parseText(payloadsStr)
@@ -18860,92 +18962,92 @@ if (idx &lt; total) {
     vars.put(&quot;currentParticipantPayload&quot;, &quot;{}&quot;)
     log.warn(&quot;Index ${idx} out of bounds (total: ${total})&quot;)
 }</stringProp>
-                                          <stringProp name="scriptLanguage">groovy</stringProp>
-                                          <stringProp name="parameters"></stringProp>
-                                          <stringProp name="filename"></stringProp>
-                                          <stringProp name="cacheKey">true</stringProp>
-                                        </JSR223PreProcessor>
-                                        <hashTree/>
-                                        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Add Participants" enabled="true">
-                                          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
-                                          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
-                                            <collectionProp name="Arguments.arguments">
-                                              <elementProp name="" elementType="HTTPArgument">
-                                                <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                                                <stringProp name="Argument.value">${currentParticipantPayload}</stringProp>
-                                                <stringProp name="Argument.metadata">=</stringProp>
-                                              </elementProp>
-                                            </collectionProp>
-                                          </elementProp>
-                                          <stringProp name="HTTPSampler.domain"></stringProp>
-                                          <stringProp name="HTTPSampler.port"></stringProp>
-                                          <stringProp name="HTTPSampler.protocol"></stringProp>
-                                          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
-                                          <stringProp name="HTTPSampler.path">/${contextname}/api/forms/${participantFormId}/data</stringProp>
-                                          <stringProp name="HTTPSampler.method">POST</stringProp>
-                                          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-                                          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
-                                          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-                                          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
-                                          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
-                                          <stringProp name="HTTPSampler.connect_timeout">30000</stringProp>
-                                          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
-                                        </HTTPSamplerProxy>
-                                        <hashTree>
-                                          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Add Participant Name" enabled="true">
-                                            <stringProp name="script">def idx = (vars.get(&quot;participantLoopIdx&quot;)?.toInteger() ?: 0) + 1
-def total = vars.get(&quot;participantPayloadsCount&quot;) ?: &quot;?&quot;
-sampler.setName(&quot;Add Participant (${idx}/${total})&quot;)
-</stringProp>
                                             <stringProp name="scriptLanguage">groovy</stringProp>
                                             <stringProp name="parameters"></stringProp>
                                             <stringProp name="filename"></stringProp>
                                             <stringProp name="cacheKey">true</stringProp>
                                           </JSR223PreProcessor>
                                           <hashTree/>
-                                          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
-                                            <collectionProp name="HeaderManager.headers">
-                                              <elementProp name="" elementType="Header">
-                                                <stringProp name="Header.name">x-cloud-customerid</stringProp>
-                                                <stringProp name="Header.value">${customerId}</stringProp>
-                                              </elementProp>
-                                              <elementProp name="" elementType="Header">
-                                                <stringProp name="Header.name">x-cloud-categorytypeid</stringProp>
-                                                <stringProp name="Header.value">${categoryTypeId}</stringProp>
-                                              </elementProp>
-                                              <elementProp name="" elementType="Header">
-                                                <stringProp name="Header.name">x-cloud-categoryid</stringProp>
-                                                <stringProp name="Header.value">${categoryId}</stringProp>
-                                              </elementProp>
-                                              <elementProp name="" elementType="Header">
-                                                <stringProp name="Header.name">X-Cloud-Requested-Timezone</stringProp>
-                                                <stringProp name="Header.value">${baseTimezone}</stringProp>
-                                              </elementProp>
-                                              <elementProp name="" elementType="Header">
-                                                <stringProp name="Header.name">X-Cloud-Client-Timezone</stringProp>
-                                                <stringProp name="Header.value">${clientTimeZone}</stringProp>
-                                              </elementProp>
-                                              <elementProp name="" elementType="Header">
-                                                <stringProp name="Header.name">X-Cloud-Context-Timezone</stringProp>
-                                                <stringProp name="Header.value">${baseTimezone}</stringProp>
-                                              </elementProp>
-                                              <elementProp name="" elementType="Header">
-                                                <stringProp name="Header.name">x-cloud-eventid</stringProp>
-                                                <stringProp name="Header.value">${requestId}</stringProp>
-                                              </elementProp>
-                                              <elementProp name="" elementType="Header">
-                                                <stringProp name="Header.name">x-cloud-activityid</stringProp>
-                                                <stringProp name="Header.value">${activityId}</stringProp>
-                                              </elementProp>
-                                              <elementProp name="" elementType="Header">
-                                                <stringProp name="Header.name">X_cloud_user</stringProp>
-                                                <stringProp name="Header.value">${currentUser}</stringProp>
-                                              </elementProp>
-                                            </collectionProp>
-                                          </HeaderManager>
-                                          <hashTree/>
-                                          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Participant Response Logger" enabled="true">
-                                            <stringProp name="script">def responseCode = prev.getResponseCode()
+                                          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Add Participants" enabled="true">
+                                            <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+                                            <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                                              <collectionProp name="Arguments.arguments">
+                                                <elementProp name="" elementType="HTTPArgument">
+                                                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                                                  <stringProp name="Argument.value">${currentParticipantPayload}</stringProp>
+                                                  <stringProp name="Argument.metadata">=</stringProp>
+                                                </elementProp>
+                                              </collectionProp>
+                                            </elementProp>
+                                            <stringProp name="HTTPSampler.domain"></stringProp>
+                                            <stringProp name="HTTPSampler.port"></stringProp>
+                                            <stringProp name="HTTPSampler.protocol"></stringProp>
+                                            <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+                                            <stringProp name="HTTPSampler.path">/${contextname}/api/forms/${participantFormId}/data</stringProp>
+                                            <stringProp name="HTTPSampler.method">POST</stringProp>
+                                            <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                                            <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                                            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                                            <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                                            <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+                                            <stringProp name="HTTPSampler.connect_timeout">30000</stringProp>
+                                            <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+                                          </HTTPSamplerProxy>
+                                          <hashTree>
+                                            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Add Participant Name" enabled="true">
+                                              <stringProp name="script">def idx = (vars.get(&quot;participantLoopIdx&quot;)?.toInteger() ?: 0) + 1
+def total = vars.get(&quot;participantPayloadsCount&quot;) ?: &quot;?&quot;
+sampler.setName(&quot;Add Participant (${idx}/${total})&quot;)
+</stringProp>
+                                              <stringProp name="scriptLanguage">groovy</stringProp>
+                                              <stringProp name="parameters"></stringProp>
+                                              <stringProp name="filename"></stringProp>
+                                              <stringProp name="cacheKey">true</stringProp>
+                                            </JSR223PreProcessor>
+                                            <hashTree/>
+                                            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+                                              <collectionProp name="HeaderManager.headers">
+                                                <elementProp name="" elementType="Header">
+                                                  <stringProp name="Header.name">x-cloud-customerid</stringProp>
+                                                  <stringProp name="Header.value">${customerId}</stringProp>
+                                                </elementProp>
+                                                <elementProp name="" elementType="Header">
+                                                  <stringProp name="Header.name">x-cloud-categorytypeid</stringProp>
+                                                  <stringProp name="Header.value">${categoryTypeId}</stringProp>
+                                                </elementProp>
+                                                <elementProp name="" elementType="Header">
+                                                  <stringProp name="Header.name">x-cloud-categoryid</stringProp>
+                                                  <stringProp name="Header.value">${categoryId}</stringProp>
+                                                </elementProp>
+                                                <elementProp name="" elementType="Header">
+                                                  <stringProp name="Header.name">X-Cloud-Requested-Timezone</stringProp>
+                                                  <stringProp name="Header.value">${baseTimezone}</stringProp>
+                                                </elementProp>
+                                                <elementProp name="" elementType="Header">
+                                                  <stringProp name="Header.name">X-Cloud-Client-Timezone</stringProp>
+                                                  <stringProp name="Header.value">${clientTimeZone}</stringProp>
+                                                </elementProp>
+                                                <elementProp name="" elementType="Header">
+                                                  <stringProp name="Header.name">X-Cloud-Context-Timezone</stringProp>
+                                                  <stringProp name="Header.value">${baseTimezone}</stringProp>
+                                                </elementProp>
+                                                <elementProp name="" elementType="Header">
+                                                  <stringProp name="Header.name">x-cloud-eventid</stringProp>
+                                                  <stringProp name="Header.value">${requestId}</stringProp>
+                                                </elementProp>
+                                                <elementProp name="" elementType="Header">
+                                                  <stringProp name="Header.name">x-cloud-activityid</stringProp>
+                                                  <stringProp name="Header.value">${activityId}</stringProp>
+                                                </elementProp>
+                                                <elementProp name="" elementType="Header">
+                                                  <stringProp name="Header.name">X_cloud_user</stringProp>
+                                                  <stringProp name="Header.value">${currentUser}</stringProp>
+                                                </elementProp>
+                                              </collectionProp>
+                                            </HeaderManager>
+                                            <hashTree/>
+                                            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Participant Response Logger" enabled="true">
+                                              <stringProp name="script">def responseCode = prev.getResponseCode()
 def idx = (vars.get(&quot;participantLoopIdx&quot;)?.toInteger() ?: 0) + 1
 def total = vars.get(&quot;participantPayloadsCount&quot;) ?: &quot;?&quot;
 
@@ -18957,14 +19059,15 @@ if (responseCode == &quot;200&quot;) {
 
 vars.put(&quot;participantLoopIdx&quot;, idx.toString())
 </stringProp>
-                                            <stringProp name="scriptLanguage">groovy</stringProp>
-                                            <stringProp name="parameters"></stringProp>
-                                            <stringProp name="filename"></stringProp>
-                                            <stringProp name="cacheKey">true</stringProp>
-                                          </JSR223PostProcessor>
-                                          <hashTree/>
-                                          <com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.gui.JSONFormatterGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter" testname="jp@gc - JSON Format Post Processor" enabled="true"/>
-                                          <hashTree/>
+                                              <stringProp name="scriptLanguage">groovy</stringProp>
+                                              <stringProp name="parameters"></stringProp>
+                                              <stringProp name="filename"></stringProp>
+                                              <stringProp name="cacheKey">true</stringProp>
+                                            </JSR223PostProcessor>
+                                            <hashTree/>
+                                            <com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter guiclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.gui.JSONFormatterGui" testclass="com.atlantbh.jmeter.plugins.jsonutils.jsonformatter.JSONFormatter" testname="jp@gc - JSON Format Post Processor" enabled="true"/>
+                                            <hashTree/>
+                                          </hashTree>
                                         </hashTree>
                                       </hashTree>
                                     </hashTree>
