@@ -1,0 +1,5 @@
+# Optional: private @suryabi/* packages on GitHub Packages (spartan-grid, spartan-editor).
+# Copy to .npmrc and put the token in your environment, never in this file or in git.
+#
+# @suryabi:registry=https://npm.pkg.github.com
+# //npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}

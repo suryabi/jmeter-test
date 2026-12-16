@@ -8,14 +8,14 @@ alwaysApply: false
 
 ## Stack
 
-Angular 21 standalone components, signals, PrimeNG 21, Tailwind 4. API base: `environment.runnerApiUrl` (default `http://localhost:5050`).
+Angular 22 standalone components, signals, OnPush, zoneless, Spartan (`ui/libs/ui`), Tailwind 4, ngx-translate. API base: relative `api/` (`API_BASE_URL`). Full rules: `ui/AGENTS.md`.
 
 ## Key surfaces
 
-- `start-run-form` — plan picker, parameter groups, **Show hidden fields** toggle
-- `plans-panel` / `plans-page` — upload, download, delete plans
-- `run-detail-page` — logs, samples, HTML report
-- `runner.service.ts` — all API calls
+- `features/create-run/start-run-form` — plan picker, parameter groups, **Show hidden fields** toggle
+- `features/plans` — upload, download, delete plans; insight rule editor
+- `features/run-detail` — logs, samples, HTML report, parameters
+- `core/runner/runner.service.ts` — all API calls
 
 ## Hidden fields
 
@@ -31,4 +31,4 @@ Use `param.label` from JMX `LABEL=` when present; else format `param.name` via `
 
 ## Style
 
-Match existing SCSS/Tailwind patterns in sibling components. Avoid drive-by refactors outside the requested UI area.
+Match existing Tailwind patterns in sibling components. Avoid drive-by refactors outside the requested UI area.

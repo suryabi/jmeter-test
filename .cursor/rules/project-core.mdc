@@ -13,7 +13,7 @@ Data-population runner (not load testing): Node API + Angular UI execute JMeter 
 - `BIQ.jmx` (repo root) — legacy; do not edit unless explicitly asked
 - `server.js` + `jmx-parameters.js` — API, parsing, field-options proxy
 - `scripts/validate.js`, `scripts/setup-jmeter-java.js` — prerequisites + JMeter-only Java config
-- `ui/` — Angular 21 SPA
+- `ui/` — Angular 22 SPA (Spartan + Tailwind v4)
 - `runs/` — gitignored run artifacts; analyze logs there when debugging runs
 - `.jdk/`, `.env` — gitignored local JDK + env overrides (see `.env.example`)
 

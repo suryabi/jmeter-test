@@ -176,7 +176,7 @@ chown biqrunner:biqrunner "$APP_DIR/ui/src/environments/environment.prod.ts"
 log "Building UI (production)"
 sudo -u biqrunner -H bash -c "cd '$APP_DIR/ui' && npm run build"
 
-UI_DIST="$APP_DIR/ui/dist/biq-runner-ui/browser"
+UI_DIST="$APP_DIR/ui/dist/biq-data-population-ui/browser"
 if [[ ! -d "$UI_DIST" ]]; then
   echo "ERROR: expected build output not found at $UI_DIST" >&2
   exit 1

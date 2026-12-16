@@ -266,7 +266,7 @@ function startScheduler({ schedulesDir, startRun, isBusy }) {
   }
 
   skipOverdueSchedules();
-  setInterval(tick, TICK_MS);
+  const timer = setInterval(tick, TICK_MS);
 
   return {
     listSchedules: store.listSchedules,
@@ -274,7 +274,8 @@ function startScheduler({ schedulesDir, startRun, isBusy }) {
     createSchedule: store.createSchedule,
     updateSchedule: store.updateSchedule,
     deleteSchedule: store.deleteSchedule,
-    runScheduleNow
+    runScheduleNow,
+    stop: () => clearInterval(timer)
   };
 }
 

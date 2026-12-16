@@ -7,7 +7,7 @@ This file guides AI assistants (Claude Code, Cursor, etc.) working in this repos
 A **BriefingIQ data-population runner**, not a load-testing harness:
 
 - **Backend**: Node.js (`server.js`, `jmx-parameters.js`) manages JMeter plans, parses JMX parameters, proxies BriefingIQ API dropdowns, runs JMeter non-GUI, serves logs/reports.
-- **Frontend**: Angular 21 UI (`ui/`) to pick a plan, configure parameters, start runs, monitor progress.
+- **Frontend**: Angular 22 UI (`ui/`, Spartan + Tailwind v4) to pick a plan, configure parameters, start runs, monitor progress.
 - **Plans**: JMeter `.jmx` files in `plans/` (primary: `plans/BIQ.jmx`).
 
 ## Prerequisites (for local runs)
@@ -106,10 +106,11 @@ Adding a simple text/boolean/date JMX parameter requires **no** backend change i
 
 ## Frontend conventions
 
-- Angular 21 standalone + signals + PrimeNG
+- Angular 22 standalone, signals, OnPush, zoneless, Spartan (`ui/libs/ui`) + Tailwind v4; full rules in `ui/AGENTS.md`
+- Every user-facing string goes through ngx-translate (`ui/public/i18n/en.json`)
 - **Show hidden fields** toggle: reveals `HIDE` params and HTTP headers
-- API dropdowns via `RunnerService.getFieldOptions()`
-- Production API URL: `ui/src/environments/environment.prod.ts`
+- API dropdowns via `RunnerService.getFieldOptions()` (`ui/src/app/core/runner/`)
+- API URLs are relative (`api/...`); no environment file to set
 
 ## Coding principles
 

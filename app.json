@@ -1,0 +1,5 @@
+{
+  "context": "biq-data-population",
+  "server": "server.js",
+  "static": "public"
+}

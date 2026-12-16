@@ -2,7 +2,7 @@
   "name": "jmeter-local-runner",
   "version": "1.0.0",
   "private": true,
-  "description": "Local JMeter runner for BIQ.jmx testing",
+  "description": "Local JMeter runner for BIQ.jmx testing (app-host app: biq-data-population)",
   "main": "server.js",
   "scripts": {
     "init": "node scripts/init.js",
@@ -13,12 +13,18 @@
     "start": "node server.js",
     "start:api": "node server.js",
     "start:ui": "npm start --prefix ui",
-    "dev": "concurrently -n api,ui -c blue,green \"npm run start:api\" \"npm run start:ui\""
+    "dev": "concurrently -n api,ui -c blue,green \"npm run start:api\" \"npm run start:ui\"",
+    "build": "npm --prefix ui run build",
+    "test": "npm --prefix ui test",
+    "package": "bash scripts/package.sh"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
   },
   "dependencies": {
     "cron-parser": "^5.8.1"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }

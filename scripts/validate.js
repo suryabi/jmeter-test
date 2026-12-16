@@ -8,6 +8,13 @@ const { loadEnvFile } = require("./load-env");
 loadEnvFile();
 
 const root = path.join(__dirname, "..");
+
+// Env used for JMeter/Java lookups. Defaults to process.env; the server passes its createApp env via setRuntimeEnv.
+let runtimeEnv = process.env;
+function setRuntimeEnv(env) {
+  // System variables (JAVA_HOME, PATH-style settings) stay visible; the app env wins.
+  runtimeEnv = env && env !== process.env ? { ...process.env, ...env } : process.env;
+}
 const uiDir = path.join(root, "ui");
 const plansDir = path.join(root, "plans");
 
@@ -114,7 +121,7 @@ function extractJmeterVersion(output) {
 }
 
 function resolveJmeterBin() {
-  return process.env.JMETER_BIN || "jmeter";
+  return runtimeEnv.JMETER_BIN || "jmeter";
 }
 
 function hasLibExt(home) {
@@ -122,8 +129,8 @@ function hasLibExt(home) {
 }
 
 function resolveJmeterHome(jmeterBin) {
-  if (process.env.JMETER_HOME && fs.existsSync(process.env.JMETER_HOME)) {
-    return process.env.JMETER_HOME;
+  if (runtimeEnv.JMETER_HOME && fs.existsSync(runtimeEnv.JMETER_HOME)) {
+    return runtimeEnv.JMETER_HOME;
   }
 
   let candidateBin = jmeterBin;
@@ -338,7 +345,7 @@ function discoverJmeterJavaHomes(options = {}) {
     considerJmeterJavaHome(javaHome, seen, homes, minMajor);
   }
 
-  if (process.env.JMETER_JAVA_HOME) addHome(process.env.JMETER_JAVA_HOME);
+  if (runtimeEnv.JMETER_JAVA_HOME) addHome(runtimeEnv.JMETER_JAVA_HOME);
 
   for (const major of JMETER_JAVA_PREFERRED_MAJORS) {
     const portableRoot = path.join(root, ".jdk", `temurin-${major}`);
@@ -372,7 +379,7 @@ function discoverJmeterJavaHomes(options = {}) {
     scanWindowsJavaInstallDirs(addHome);
   }
 
-  if (process.env.JAVA_HOME) addHome(process.env.JAVA_HOME);
+  if (runtimeEnv.JAVA_HOME) addHome(runtimeEnv.JAVA_HOME);
 
   homes.sort((a, b) => {
     const prefA = JMETER_JAVA_PREFERRED_MAJORS.indexOf(a.major);
@@ -448,10 +455,10 @@ function resolveJavaHomeForJmeter(jmeterBin, jmeterHome, options = {}) {
   const maxJavaMajor = options.maxJavaMajor ?? maxJavaMajorForJmeter(jmeterVersion);
   const pickOptions = { maxMajor: maxJavaMajor };
 
-  if (process.env.JMETER_JAVA_HOME && javaExecutableForHome(process.env.JMETER_JAVA_HOME)) {
-    const major = getJavaMajorFromHome(process.env.JMETER_JAVA_HOME);
+  if (runtimeEnv.JMETER_JAVA_HOME && javaExecutableForHome(runtimeEnv.JMETER_JAVA_HOME)) {
+    const major = getJavaMajorFromHome(runtimeEnv.JMETER_JAVA_HOME);
     if (major != null && major <= maxJavaMajor) {
-      return { javaHome: process.env.JMETER_JAVA_HOME, source: "JMETER_JAVA_HOME env" };
+      return { javaHome: runtimeEnv.JMETER_JAVA_HOME, source: "JMETER_JAVA_HOME env" };
     }
     if (major != null && major > maxJavaMajor && allowAutoDiscover) {
       const better = pickBestJmeterJavaHome(pickOptions);
@@ -462,14 +469,14 @@ function resolveJavaHomeForJmeter(jmeterBin, jmeterHome, options = {}) {
         };
       }
     }
-    if (process.env.JMETER_JAVA_HOME) {
-      return { javaHome: process.env.JMETER_JAVA_HOME, source: "JMETER_JAVA_HOME env" };
+    if (runtimeEnv.JMETER_JAVA_HOME) {
+      return { javaHome: runtimeEnv.JMETER_JAVA_HOME, source: "JMETER_JAVA_HOME env" };
     }
   }
 
   let resolved = resolveJavaHomeFromJmeterScripts(jmeterBin, jmeterHome);
-  if (!resolved && process.env.JAVA_HOME && javaExecutableForHome(process.env.JAVA_HOME)) {
-    resolved = { javaHome: process.env.JAVA_HOME, source: "JAVA_HOME env" };
+  if (!resolved && runtimeEnv.JAVA_HOME && javaExecutableForHome(runtimeEnv.JAVA_HOME)) {
+    resolved = { javaHome: runtimeEnv.JAVA_HOME, source: "JAVA_HOME env" };
   }
 
   if (resolved?.javaHome) {
@@ -610,8 +617,8 @@ function discoverJava(jmeterBin) {
     addCandidate(path.join(jmeterJavaHome, "bin", process.platform === "win32" ? "java.exe" : "java"));
   }
 
-  if (process.env.JAVA_HOME) {
-    addCandidate(path.join(process.env.JAVA_HOME, "bin", process.platform === "win32" ? "java.exe" : "java"));
+  if (runtimeEnv.JAVA_HOME) {
+    addCandidate(path.join(runtimeEnv.JAVA_HOME, "bin", process.platform === "win32" ? "java.exe" : "java"));
   }
 
   if (process.platform === "darwin") {
@@ -882,13 +889,13 @@ class Validator {
       );
     }
 
-    if (process.env.JAVA_HOME) {
-      const envExe = javaExecutableForHome(process.env.JAVA_HOME);
+    if (runtimeEnv.JAVA_HOME) {
+      const envExe = javaExecutableForHome(runtimeEnv.JAVA_HOME);
       const envJava = envExe ? javaVersionFromBin(envExe) : null;
       if (envJava) {
         const same =
           javaHome &&
-          path.resolve(process.env.JAVA_HOME) === path.resolve(javaHome);
+          path.resolve(runtimeEnv.JAVA_HOME) === path.resolve(javaHome);
         if (same) {
           this.pass("Java (JAVA_HOME env)", `same as JMeter — ${envJava.versionLine}`);
         } else {
@@ -896,7 +903,7 @@ class Validator {
           this.warn("Java (JAVA_HOME env)", `${envJava.versionLine} (${label})`);
         }
       } else {
-        this.warn("Java (JAVA_HOME env)", `not runnable (${process.env.JAVA_HOME})`);
+        this.warn("Java (JAVA_HOME env)", `not runnable (${runtimeEnv.JAVA_HOME})`);
       }
     }
 
@@ -909,11 +916,11 @@ class Validator {
       if (!sameAsJmeter) {
         this.pass("Java (PATH)", pathJava.versionLine);
       }
-    } else if (!process.env.JAVA_HOME) {
+    } else if (!runtimeEnv.JAVA_HOME) {
       this.warn("Java (PATH)", "system java not on PATH or not usable");
     }
 
-    if (!jmeterJavaOk && !pathJava && !process.env.JAVA_HOME) {
+    if (!jmeterJavaOk && !pathJava && !runtimeEnv.JAVA_HOME) {
       this.requestSetupHint("java");
       this.fail(
         "Java",
@@ -1139,6 +1146,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  setRuntimeEnv,
   runValidation,
   resolveJmeterBin,
   resolveJmeterHome,

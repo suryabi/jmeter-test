@@ -1,0 +1,148 @@
+/**
+ * State colours from src/styles/theme.css (--state-<name>-<slot>).
+ * Keep this list, theme.css and theme-tokens.json in sync (state-color.spec.ts checks it).
+ */
+export const STATE_COLORS = [
+  'orange',
+  'red',
+  'yellow',
+  'green',
+  'dark-green',
+  'beige',
+  'blue',
+  'pink',
+  'gray',
+  'purple',
+  'dark-gray',
+  'brown',
+  'teal',
+  'indigo',
+  'coral',
+  'slate',
+  'sage',
+  'navy',
+  'magenta',
+  'gold',
+  'plum',
+  'mint',
+  'rust',
+  'sky',
+] as const;
+export type StateColor = (typeof STATE_COLORS)[number];
+
+export const STATE_SLOTS = ['dot', 'badge-bg', 'badge-fg', 'surface', 'surface-strong', 'border'] as const;
+export type StateSlot = (typeof STATE_SLOTS)[number];
+
+/** `var(--state-<color>-<slot>)`, for inline styles and libraries that take colours (FullCalendar, Highcharts). */
+export const stateVar = (c: StateColor, slot: StateSlot) => `var(--state-${c}-${slot})`;
+
+/**
+ * Tailwind class strings per colour. Spelled out in full so Tailwind's scanner sees every class.
+ */
+export const STATE_BADGE_CLASS: Record<StateColor, string> = {
+  'orange': 'bg-state-orange-badge-bg text-state-orange-badge-fg border-state-orange-border',
+  'red': 'bg-state-red-badge-bg text-state-red-badge-fg border-state-red-border',
+  'yellow': 'bg-state-yellow-badge-bg text-state-yellow-badge-fg border-state-yellow-border',
+  'green': 'bg-state-green-badge-bg text-state-green-badge-fg border-state-green-border',
+  'dark-green': 'bg-state-dark-green-badge-bg text-state-dark-green-badge-fg border-state-dark-green-border',
+  'beige': 'bg-state-beige-badge-bg text-state-beige-badge-fg border-state-beige-border',
+  'blue': 'bg-state-blue-badge-bg text-state-blue-badge-fg border-state-blue-border',
+  'pink': 'bg-state-pink-badge-bg text-state-pink-badge-fg border-state-pink-border',
+  'gray': 'bg-state-gray-badge-bg text-state-gray-badge-fg border-state-gray-border',
+  'purple': 'bg-state-purple-badge-bg text-state-purple-badge-fg border-state-purple-border',
+  'dark-gray': 'bg-state-dark-gray-badge-bg text-state-dark-gray-badge-fg border-state-dark-gray-border',
+  'brown': 'bg-state-brown-badge-bg text-state-brown-badge-fg border-state-brown-border',
+  'teal': 'bg-state-teal-badge-bg text-state-teal-badge-fg border-state-teal-border',
+  'indigo': 'bg-state-indigo-badge-bg text-state-indigo-badge-fg border-state-indigo-border',
+  'coral': 'bg-state-coral-badge-bg text-state-coral-badge-fg border-state-coral-border',
+  'slate': 'bg-state-slate-badge-bg text-state-slate-badge-fg border-state-slate-border',
+  'sage': 'bg-state-sage-badge-bg text-state-sage-badge-fg border-state-sage-border',
+  'navy': 'bg-state-navy-badge-bg text-state-navy-badge-fg border-state-navy-border',
+  'magenta': 'bg-state-magenta-badge-bg text-state-magenta-badge-fg border-state-magenta-border',
+  'gold': 'bg-state-gold-badge-bg text-state-gold-badge-fg border-state-gold-border',
+  'plum': 'bg-state-plum-badge-bg text-state-plum-badge-fg border-state-plum-border',
+  'mint': 'bg-state-mint-badge-bg text-state-mint-badge-fg border-state-mint-border',
+  'rust': 'bg-state-rust-badge-bg text-state-rust-badge-fg border-state-rust-border',
+  'sky': 'bg-state-sky-badge-bg text-state-sky-badge-fg border-state-sky-border',
+};
+
+export const STATE_DOT_CLASS: Record<StateColor, string> = {
+  'orange': 'bg-state-orange-dot',
+  'red': 'bg-state-red-dot',
+  'yellow': 'bg-state-yellow-dot',
+  'green': 'bg-state-green-dot',
+  'dark-green': 'bg-state-dark-green-dot',
+  'beige': 'bg-state-beige-dot',
+  'blue': 'bg-state-blue-dot',
+  'pink': 'bg-state-pink-dot',
+  'gray': 'bg-state-gray-dot',
+  'purple': 'bg-state-purple-dot',
+  'dark-gray': 'bg-state-dark-gray-dot',
+  'brown': 'bg-state-brown-dot',
+  'teal': 'bg-state-teal-dot',
+  'indigo': 'bg-state-indigo-dot',
+  'coral': 'bg-state-coral-dot',
+  'slate': 'bg-state-slate-dot',
+  'sage': 'bg-state-sage-dot',
+  'navy': 'bg-state-navy-dot',
+  'magenta': 'bg-state-magenta-dot',
+  'gold': 'bg-state-gold-dot',
+  'plum': 'bg-state-plum-dot',
+  'mint': 'bg-state-mint-dot',
+  'rust': 'bg-state-rust-dot',
+  'sky': 'bg-state-sky-dot',
+};
+
+export const STATE_SURFACE_CLASS: Record<StateColor, string> = {
+  'orange': 'state-surface-orange',
+  'red': 'state-surface-red',
+  'yellow': 'state-surface-yellow',
+  'green': 'state-surface-green',
+  'dark-green': 'state-surface-dark-green',
+  'beige': 'state-surface-beige',
+  'blue': 'state-surface-blue',
+  'pink': 'state-surface-pink',
+  'gray': 'state-surface-gray',
+  'purple': 'state-surface-purple',
+  'dark-gray': 'state-surface-dark-gray',
+  'brown': 'state-surface-brown',
+  'teal': 'state-surface-teal',
+  'indigo': 'state-surface-indigo',
+  'coral': 'state-surface-coral',
+  'slate': 'state-surface-slate',
+  'sage': 'state-surface-sage',
+  'navy': 'state-surface-navy',
+  'magenta': 'state-surface-magenta',
+  'gold': 'state-surface-gold',
+  'plum': 'state-surface-plum',
+  'mint': 'state-surface-mint',
+  'rust': 'state-surface-rust',
+  'sky': 'state-surface-sky',
+};
+
+export const STATE_SURFACE_STRONG_CLASS: Record<StateColor, string> = {
+  'orange': 'state-surface-strong-orange',
+  'red': 'state-surface-strong-red',
+  'yellow': 'state-surface-strong-yellow',
+  'green': 'state-surface-strong-green',
+  'dark-green': 'state-surface-strong-dark-green',
+  'beige': 'state-surface-strong-beige',
+  'blue': 'state-surface-strong-blue',
+  'pink': 'state-surface-strong-pink',
+  'gray': 'state-surface-strong-gray',
+  'purple': 'state-surface-strong-purple',
+  'dark-gray': 'state-surface-strong-dark-gray',
+  'brown': 'state-surface-strong-brown',
+  'teal': 'state-surface-strong-teal',
+  'indigo': 'state-surface-strong-indigo',
+  'coral': 'state-surface-strong-coral',
+  'slate': 'state-surface-strong-slate',
+  'sage': 'state-surface-strong-sage',
+  'navy': 'state-surface-strong-navy',
+  'magenta': 'state-surface-strong-magenta',
+  'gold': 'state-surface-strong-gold',
+  'plum': 'state-surface-strong-plum',
+  'mint': 'state-surface-strong-mint',
+  'rust': 'state-surface-strong-rust',
+  'sky': 'state-surface-strong-sky',
+};

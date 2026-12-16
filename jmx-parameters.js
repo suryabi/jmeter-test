@@ -1,6 +1,12 @@
 const fs = require("fs");
 const path = require("path");
 
+// Env for BIQ_AUTHORIZATION / BIQ_DEBUG_API_FIELDS. Defaults to process.env; the server passes its createApp env.
+let runtimeEnv = process.env;
+function setRuntimeEnv(env) {
+  runtimeEnv = env || process.env;
+}
+
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -652,7 +658,7 @@ function buildRequestHeaders(xml, props) {
     }
   }
 
-  const envAuth = process.env.BIQ_AUTHORIZATION;
+  const envAuth = runtimeEnv.BIQ_AUTHORIZATION;
   if (envAuth && String(envAuth).trim()) {
     headers.Authorization = normalizeAuthorization(envAuth);
   }
@@ -700,7 +706,7 @@ function dependenciesSatisfied(apiConfig, props = {}) {
 }
 
 function isApiFieldDebugEnabled() {
-  return String(process.env.BIQ_DEBUG_API_FIELDS || "").toLowerCase() === "true";
+  return String(runtimeEnv.BIQ_DEBUG_API_FIELDS || "").toLowerCase() === "true";
 }
 
 function sanitizeHeadersForLog(headers) {
@@ -951,6 +957,7 @@ function applyParameterOverrides(planPath, overrides) {
 }
 
 module.exports = {
+  setRuntimeEnv,
   parseJmxParameters,
   applyParameterOverrides,
   patchPlanForSampleDetailsListener,

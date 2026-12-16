@@ -20,7 +20,7 @@ This tool is primarily used for **data population / workflow automation**, not c
 | `BIQ.jmx` | Legacy root copy; prefer `plans/BIQ.jmx` for new work |
 | `server.js` | HTTP API, run lifecycle, static report hosting |
 | `jmx-parameters.js` | JMX parsing, parameter patching, BriefingIQ API field-option proxy |
-| `ui/` | Angular 21 SPA (PrimeNG + Tailwind) |
+| `ui/` | Angular 22 SPA (Spartan + Tailwind v4, Vitest) |
 | `runs/` | Per-run artifacts (gitignored) |
 | `scripts/init.js` | First-time dependency install + prerequisite checks |
 | `scripts/setup-jmeter-java.js` | Detect or configure Java for JMeter only (`JMETER_JAVA_HOME`) |
@@ -45,7 +45,7 @@ Install and verify everything below **before** running `npm run init` or `npm ru
 
 | Requirement | Version / notes |
 |-------------|-----------------|
-| **Node.js** | **20.19+** or **22.12+** (required by Angular 21 CLI). Node 18 is not supported for the UI build. |
+| **Node.js** | **22.22.3+** or **24.15+** (required by the Angular 22 CLI). |
 | **npm** | **10+** (ships with Node 20/22) |
 | **Java (JRE/JDK)** | **8+** minimum; **11 or 17** recommended for JMeter 5.4.x. Use **`JMETER_JAVA_HOME`** in `.env` when system `JAVA_HOME` must stay on Java 8 for backend work. Run `npm run setup:jmeter-java` to auto-detect an installed JDK, or `npm run install:jmeter-java` to download portable Temurin 17 into `.jdk/` (no admin). |
 | **Apache JMeter** | **5.4+** (plans are saved for JMeter 5.4.1). Must be on `PATH` as `jmeter`, or set `JMETER_BIN`. |
@@ -185,14 +185,8 @@ npm run start:ui    # UI only  → http://localhost:4200
 
 ### UI API endpoint (dev)
 
-`ui/src/environments/environment.ts`:
-
-```ts
-export const environment = {
-  production: false,
-  runnerApiUrl: 'http://localhost:5050'
-};
-```
+The UI calls the relative URL `api/...`. `ng serve` forwards `api/*` to `http://localhost:5050` through
+`ui/proxy.conf.json`; change the target there if the API runs elsewhere.
 
 ---
 
@@ -316,21 +310,21 @@ Optional `source` tags who started the run (e.g. `"terraform"`); returned on lis
 
 ### Stack
 
-- **Angular 21** (standalone components, signals)
-- **PrimeNG 21** + **PrimeIcons**
-- **Tailwind CSS 4**
+- **Angular 22** (standalone components, signals, OnPush, zoneless)
+- **Spartan** UI components (`ui/libs/ui`) + **lucide** icons via ng-icons
+- **Tailwind CSS 4**, **ngx-translate** (`ui/public/i18n/en.json`), **Vitest**
 
 ### Key areas
 
 | Path | Purpose |
 |------|---------|
-| `ui/src/app/pages/runs-page/` | Home — create run + history |
-| `ui/src/app/pages/plans-page/` | Plan upload / download / delete |
-| `ui/src/app/pages/run-detail-page/` | Live run monitoring |
-| `ui/src/app/components/start-run-form/` | Plan picker, parameter form, hidden-field toggle |
-| `ui/src/app/components/run-parameters-panel/` | Reusable parameter editor with API option loading |
-| `ui/src/app/core/services/runner.service.ts` | API client |
-| `ui/src/app/core/models/runner.models.ts` | Shared types |
+| `ui/src/app/features/runs/` | Dashboard — KPIs, running now, run history |
+| `ui/src/app/features/create-run/` | New run: plan picker, parameter form, hidden-field toggle |
+| `ui/src/app/features/plans/` | Plan upload / download / delete, insight rule editor |
+| `ui/src/app/features/schedules/` | Schedules list and editor |
+| `ui/src/app/features/run-detail/` | Live run: insights, log stream, samples, report, parameters |
+| `ui/src/app/core/runner/runner.service.ts` | API client |
+| `ui/src/app/core/runner/runner.models.ts` | Shared types |
 
 ### Form behaviour
 
@@ -345,10 +339,11 @@ Optional `source` tags who started the run (e.g. `"terraform"`); returned on lis
 ```bash
 cd ui
 npm run build
-# Output: ui/dist/biq-runner-ui/browser/
+# Output: ui/dist/biq-data-population-ui/browser/
 ```
 
-Set `ui/src/environments/environment.prod.ts` → `runnerApiUrl` before building.
+No API URL needs setting: the build uses relative `api/` URLs and hash routing, so it works at `/` or under
+`/biq-data-population/`.
 
 ---
 
@@ -442,10 +437,20 @@ On Windows with Java 8 for backend, prefer a project `.env` file (see `.env.exam
 
 ## 10) Build & deploy
 
+### Deploy (app-host)
+
+The standard deployment is the **app-host** app `biq-data-population`, built and deployed by the Jenkins job
+`Build_Deploy_BIQ_Data_Population` (see `Jenkinsfile`). It serves the UI and the API from one Node process at
+`http://<server>:9001/biq-data-population/`. Build the artifact locally with `npm run package`
+(`build/biq-data-population.tar.gz`). Configuration, `tool-config` keys, `ec2-servers` setup and rollback are in
+[CONTEXT.md](CONTEXT.md#build-and-deploy).
+
+### Manual deployment (without app-host)
+
 Two deployable artifacts:
 
 - **API** — Node process (`server.js`) + `plans/` + JMeter on the same host
-- **UI** — static files from `ui/dist/biq-runner-ui/browser/`
+- **UI** — static files from `ui/dist/biq-data-population-ui/browser/`
 
 Both must be reachable; the UI calls the API over HTTP/SSE.
 
@@ -453,11 +458,8 @@ Both must be reachable; the UI calls the API over HTTP/SSE.
 
 Proxy `/api/` → `http://127.0.0.1:5050/` with `proxy_buffering off` for SSE.
 
-Set production UI:
-
-```ts
-runnerApiUrl: 'https://runner.yourcompany.com/api'
-```
+The production UI calls the relative URL `api/...`, and `server.js` accepts routes with or without the
+`api/` prefix. `node server.js` also serves the built UI itself, so one process at `/` is enough.
 
 ### API deployment checklist
 
@@ -584,7 +586,7 @@ curl -X DELETE http://localhost:5050/runs/<run-id>
 
 - Owns `ui/`
 - Local: `npm run dev`
-- Production: `npm run build` → deploy `ui/dist/biq-runner-ui/browser/`
+- Production: `npm run build` → deploy `ui/dist/biq-data-population-ui/browser/`
 - Edit `environment.prod.ts` for API URL
 
 ### JMeter developer
