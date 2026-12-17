@@ -75,6 +75,13 @@ Any other GET returns the UI's `index.html` with `<base href>` set to the mount 
 
 - **Jenkins job:** `Build_Deploy_BIQ_Data_Population` (this repo's `Jenkinsfile`). Repo `suryabi/biq-internal-tools`,
   branch `biq-data-population` (one branch per tool, named like the app context).
+- **Creating the job** (once): New Item → `Build_Deploy_BIQ_Data_Population` → Pipeline → Definition "Pipeline script
+  from SCM", SCM Git, repo `https://github.com/suryabi/biq-internal-tools.git`, credential `Git_PAT`, branch
+  `*/biq-data-population`, script path `Jenkinsfile`. Save, then run "Build Now" once: that run stops at Initialize (no ENVIRONMENT yet) and deploys nothing, but registers the
+  parameters from `properties([...])` (`BRANCH`, `ENVIRONMENT`, `HOST_HOME`, `APP_USER`, `RUN_TESTS`, `DEPLOY`,
+  `UPDATE_ENV`, `SKIP_BUILD`); from then on use "Build with Parameters". Needs the Active Choices and Config File
+  Provider plugins and in-process script approval for the two Groovy choice scripts (Manage Jenkins → In-process
+  Script Approval), as for the other tool jobs.
 - **Steps:** checkout → `npm ci` (root + `ui/`) → optional UI tests → `npm --prefix ui run build` →
   `scripts/package.sh` → `build/biq-data-population.tar.gz` → scp → `deploy-app.sh biq-data-population <tar>` →
   smoke test `/biq-data-population/` and `/biq-data-population/api/health`.
