@@ -1,0 +1,174 @@
+/* theme(static): emit every --color-*-NNN palette variable on :root, because the state tokens reference them. */
+@import 'tailwindcss' theme(static);
+@import '@spartan-ng/brain/hlm-tailwind-preset.css';
+@import 'tw-animate-css';
+@import 'highlight.js/styles/github-dark.css';
+@import './styles/theme.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Spartan Hlm components live outside src/, so scan them explicitly. */
+@source '../libs/ui';
+
+:root {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Highlighted rows, cards and callouts: .state-surface-<name> / .state-surface-strong-<name> */
+@layer components {
+  .state-surface-orange {
+    background-color: var(--state-orange-surface);
+  }
+  .state-surface-strong-orange {
+    background-color: var(--state-orange-surface-strong);
+  }
+  .state-surface-red {
+    background-color: var(--state-red-surface);
+  }
+  .state-surface-strong-red {
+    background-color: var(--state-red-surface-strong);
+  }
+  .state-surface-yellow {
+    background-color: var(--state-yellow-surface);
+  }
+  .state-surface-strong-yellow {
+    background-color: var(--state-yellow-surface-strong);
+  }
+  .state-surface-green {
+    background-color: var(--state-green-surface);
+  }
+  .state-surface-strong-green {
+    background-color: var(--state-green-surface-strong);
+  }
+  .state-surface-dark-green {
+    background-color: var(--state-dark-green-surface);
+  }
+  .state-surface-strong-dark-green {
+    background-color: var(--state-dark-green-surface-strong);
+  }
+  .state-surface-beige {
+    background-color: var(--state-beige-surface);
+  }
+  .state-surface-strong-beige {
+    background-color: var(--state-beige-surface-strong);
+  }
+  .state-surface-blue {
+    background-color: var(--state-blue-surface);
+  }
+  .state-surface-strong-blue {
+    background-color: var(--state-blue-surface-strong);
+  }
+  .state-surface-pink {
+    background-color: var(--state-pink-surface);
+  }
+  .state-surface-strong-pink {
+    background-color: var(--state-pink-surface-strong);
+  }
+  .state-surface-gray {
+    background-color: var(--state-gray-surface);
+  }
+  .state-surface-strong-gray {
+    background-color: var(--state-gray-surface-strong);
+  }
+  .state-surface-purple {
+    background-color: var(--state-purple-surface);
+  }
+  .state-surface-strong-purple {
+    background-color: var(--state-purple-surface-strong);
+  }
+  .state-surface-dark-gray {
+    background-color: var(--state-dark-gray-surface);
+  }
+  .state-surface-strong-dark-gray {
+    background-color: var(--state-dark-gray-surface-strong);
+  }
+  .state-surface-brown {
+    background-color: var(--state-brown-surface);
+  }
+  .state-surface-strong-brown {
+    background-color: var(--state-brown-surface-strong);
+  }
+  .state-surface-teal {
+    background-color: var(--state-teal-surface);
+  }
+  .state-surface-strong-teal {
+    background-color: var(--state-teal-surface-strong);
+  }
+  .state-surface-indigo {
+    background-color: var(--state-indigo-surface);
+  }
+  .state-surface-strong-indigo {
+    background-color: var(--state-indigo-surface-strong);
+  }
+  .state-surface-coral {
+    background-color: var(--state-coral-surface);
+  }
+  .state-surface-strong-coral {
+    background-color: var(--state-coral-surface-strong);
+  }
+  .state-surface-slate {
+    background-color: var(--state-slate-surface);
+  }
+  .state-surface-strong-slate {
+    background-color: var(--state-slate-surface-strong);
+  }
+  .state-surface-sage {
+    background-color: var(--state-sage-surface);
+  }
+  .state-surface-strong-sage {
+    background-color: var(--state-sage-surface-strong);
+  }
+  .state-surface-navy {
+    background-color: var(--state-navy-surface);
+  }
+  .state-surface-strong-navy {
+    background-color: var(--state-navy-surface-strong);
+  }
+  .state-surface-magenta {
+    background-color: var(--state-magenta-surface);
+  }
+  .state-surface-strong-magenta {
+    background-color: var(--state-magenta-surface-strong);
+  }
+  .state-surface-gold {
+    background-color: var(--state-gold-surface);
+  }
+  .state-surface-strong-gold {
+    background-color: var(--state-gold-surface-strong);
+  }
+  .state-surface-plum {
+    background-color: var(--state-plum-surface);
+  }
+  .state-surface-strong-plum {
+    background-color: var(--state-plum-surface-strong);
+  }
+  .state-surface-mint {
+    background-color: var(--state-mint-surface);
+  }
+  .state-surface-strong-mint {
+    background-color: var(--state-mint-surface-strong);
+  }
+  .state-surface-rust {
+    background-color: var(--state-rust-surface);
+  }
+  .state-surface-strong-rust {
+    background-color: var(--state-rust-surface-strong);
+  }
+  .state-surface-sky {
+    background-color: var(--state-sky-surface);
+  }
+  .state-surface-strong-sky {
+    background-color: var(--state-sky-surface-strong);
+  }
+}

@@ -1,0 +1,374 @@
+<form [formGroup]="form()" (ngSubmit)="onFormSubmit()" class="bg-card text-card-foreground grid gap-5 rounded-xl border p-4 md:p-6" novalidate>
+  <!-- Header -->
+  <header class="flex flex-wrap items-start justify-between gap-4">
+    <div class="flex items-start gap-3">
+      <div class="bg-primary/10 text-primary grid size-10 shrink-0 place-items-center rounded-lg">
+        <ng-icon name="lucideSlidersHorizontal" size="20" />
+      </div>
+      <div>
+        <h2 class="text-base font-semibold">{{ 'startRun.title' | translate }}</h2>
+        <p class="text-muted-foreground text-sm">{{ 'startRun.subtitle' | translate }}</p>
+        @if (!loading() && !loadError()) {
+          <p class="text-muted-foreground mt-1 flex items-center gap-1.5 text-xs">
+            <ng-icon name="lucideInfo" size="14" /> {{ 'startRun.hint' | translate }}
+          </p>
+        }
+      </div>
+    </div>
+    @if (!loading() && !loadError()) {
+      <div class="flex flex-wrap gap-2">
+        @if (visibleParameterGroups().length) {
+          <button hlmBtn type="button" variant="outline" (click)="resetToDefaults()">
+            <ng-icon name="lucideUndo2" /> {{ 'startRun.reset' | translate }}
+          </button>
+        }
+        <button
+          hlmBtn
+          type="submit"
+          [disabled]="formInvalid() || submitting() || recurrenceOnceInPast() || recurrenceCronMissing()"
+        >
+          @if (submitting()) {
+            <hlm-spinner class="size-4" />
+          } @else {
+            <ng-icon [name]="mode() === 'schedule' ? 'lucideClock' : 'lucidePlay'" />
+          }
+          {{
+            (mode() === 'schedule'
+              ? initialSchedule()
+                ? 'startRun.updateSchedule'
+                : 'startRun.saveSchedule'
+              : 'startRun.start'
+            ) | translate
+          }}
+        </button>
+      </div>
+    }
+  </header>
+
+  @if (loading()) {
+    <div class="text-muted-foreground flex items-center gap-2 py-6 text-sm">
+      <hlm-spinner class="size-5" /> {{ 'startRun.loadingParameters' | translate }}
+    </div>
+  } @else if (loadError()) {
+    <app-load-error [message]="loadError()" [retryable]="false" />
+  } @else {
+    <!-- Plan, label, prior run, recurrence -->
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      @if (plans().length > 0) {
+        <div class="grid gap-1.5">
+          <label hlmLabel for="planSelect" class="flex items-center gap-1.5">
+            <ng-icon name="lucideFileText" size="14" /> {{ 'startRun.plan' | translate }}
+          </label>
+          <hlm-select [value]="selectedPlan()?.file ?? null" (valueChange)="onPlanFileChange($event)">
+            <hlm-select-trigger buttonId="planSelect" class="w-full">
+              <hlm-select-value [placeholder]="'startRun.selectPlan' | translate" />
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              @for (plan of plans(); track plan.file) {
+                <hlm-select-item [value]="plan.file">{{ plan.name }}</hlm-select-item>
+              }
+            </hlm-select-content>
+          </hlm-select>
+        </div>
+      }
+
+      <div class="grid gap-1.5">
+        <label hlmLabel for="runLabel" class="flex items-center gap-1.5">
+          <ng-icon name="lucideTag" size="14" /> {{ 'startRun.label' | translate }}
+        </label>
+        <input
+          hlmInput
+          id="runLabel"
+          formControlName="label"
+          autocomplete="off"
+          [placeholder]="'startRun.labelPlaceholder' | translate"
+        />
+      </div>
+
+      @if (priorRuns().length > 0) {
+        <div class="grid gap-1.5">
+          <label hlmLabel for="priorRunSelect" class="flex items-center gap-1.5">
+            <ng-icon name="lucideHistory" size="14" /> {{ 'startRun.copyFrom' | translate }}
+          </label>
+          <hlm-select [value]="selectedPriorRunId() ?? ''" (valueChange)="onPriorRunSelected($event)">
+            <hlm-select-trigger buttonId="priorRunSelect" class="w-full">
+              <hlm-select-value [placeholder]="'startRun.usePlanDefaults' | translate" />
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="">{{ 'startRun.usePlanDefaults' | translate }}</hlm-select-item>
+              @for (opt of priorRunOptions(); track opt.value) {
+                <hlm-select-item [value]="opt.value">{{ opt.label }}</hlm-select-item>
+              }
+            </hlm-select-content>
+          </hlm-select>
+        </div>
+      }
+
+      @if (mode() === 'schedule') {
+        <fieldset class="grid gap-3 rounded-lg border p-3 md:col-span-3">
+          <legend class="flex items-center gap-1.5 px-1 text-sm font-medium">
+            <ng-icon name="lucideCalendarClock" size="14" /> {{ 'startRun.recurrence' | translate }}
+          </legend>
+          <div class="flex flex-wrap gap-4 text-sm" role="radiogroup">
+            @for (type of ['daily', 'once', 'cron']; track type) {
+              <label class="flex cursor-pointer items-center gap-2">
+                <input
+                  type="radio"
+                  name="recurrenceType"
+                  class="accent-primary size-4"
+                  [value]="type"
+                  [checked]="recurrenceType() === type"
+                  (change)="onRecurrenceTypeChange($any(type))"
+                />
+                {{ 'startRun.recurrenceType.' + type | translate }}
+              </label>
+            }
+          </div>
+
+          @switch (recurrenceType()) {
+            @case ('daily') {
+              <div class="grid gap-1.5">
+                <span hlmLabel>{{ 'startRun.selectTime' | translate }}</span>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <label class="grid gap-1">
+                    <input
+                      hlmInput
+                      type="time"
+                      [value]="recurrenceTime()"
+                      (change)="onRecurrenceTimeUtcChange($any($event.target).value)"
+                    />
+                    <small class="text-muted-foreground text-xs">{{ 'startRun.utc' | translate }}</small>
+                  </label>
+                  <label class="grid gap-1">
+                    <input
+                      hlmInput
+                      type="time"
+                      [value]="recurrenceTimeLocal()"
+                      (change)="onRecurrenceTimeLocalChange($any($event.target).value)"
+                    />
+                    <small class="text-muted-foreground text-xs">{{ 'startRun.localTime' | translate }}</small>
+                  </label>
+                </div>
+              </div>
+            }
+            @case ('once') {
+              <div class="grid gap-1.5">
+                <span hlmLabel>{{ 'startRun.selectDate' | translate }}</span>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <label class="grid gap-1">
+                    <input
+                      hlmInput
+                      type="datetime-local"
+                      [value]="recurrenceOnceUtcValue()"
+                      (change)="onRecurrenceOnceUtcChange($any($event.target).value)"
+                    />
+                    <small class="text-muted-foreground text-xs">{{ 'startRun.utc' | translate }}</small>
+                  </label>
+                  <label class="grid gap-1">
+                    <input
+                      hlmInput
+                      type="datetime-local"
+                      [value]="recurrenceOnceLocalValue()"
+                      (change)="onRecurrenceOnceLocalChange($any($event.target).value)"
+                    />
+                    <small class="text-muted-foreground text-xs">{{ 'startRun.localTime' | translate }}</small>
+                  </label>
+                </div>
+                @if (recurrenceOnceInPast()) {
+                  <small class="text-destructive text-xs">{{ 'startRun.pickFuture' | translate }}</small>
+                }
+              </div>
+            }
+            @case ('cron') {
+              <div class="grid gap-1.5">
+                <label hlmLabel for="recurrenceCron">{{ 'startRun.cronLabel' | translate }}</label>
+                <input
+                  hlmInput
+                  id="recurrenceCron"
+                  class="font-mono"
+                  placeholder="*/15 9-17 * * 1-5"
+                  [value]="recurrenceCronExpression()"
+                  (input)="onCronExpressionChange($any($event.target).value)"
+                  (blur)="recurrenceCronTouched.set(true)"
+                />
+                @if (recurrenceCronMissing() && recurrenceCronTouched()) {
+                  <small class="text-destructive text-xs">{{ 'startRun.cronMissing' | translate }}</small>
+                } @else if (cronPreviewLoading()) {
+                  <small class="text-muted-foreground flex items-center gap-1 text-xs">
+                    <hlm-spinner class="size-3" /> {{ 'startRun.cronChecking' | translate }}
+                  </small>
+                } @else if (cronPreviewError()) {
+                  <small class="text-destructive text-xs">{{ cronPreviewError() }}</small>
+                } @else if (cronPreview()) {
+                  <small class="text-state-green-badge-fg flex items-center gap-1 text-xs">
+                    <ng-icon name="lucideCircleCheck" size="12" />
+                    {{ 'startRun.cronNext' | translate: { at: (cronPreview() | date: 'medium') } }}
+                  </small>
+                } @else {
+                  <small class="text-muted-foreground text-xs">{{ 'startRun.cronHelp' | translate }}</small>
+                }
+              </div>
+            }
+          }
+        </fieldset>
+      }
+    </div>
+
+    @if (mode() === 'schedule') {
+      <p class="text-muted-foreground flex items-center gap-1.5 text-xs">
+        <ng-icon name="lucideInfo" size="14" /> {{ 'startRun.scheduleHint' | translate }}
+      </p>
+    }
+
+    @if (propsLoadNotice()) {
+      <div role="status" class="border-state-blue-border bg-state-blue-surface text-state-blue-badge-fg rounded-lg border p-3 text-sm">
+        {{ propsLoadNotice() }}
+      </div>
+    }
+
+    @if (visibleParameterGroups().length) {
+      @if (hasHiddenParameters()) {
+        <label class="flex cursor-pointer flex-wrap items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            class="accent-primary size-4"
+            [checked]="showHiddenFields()"
+            (change)="onShowHiddenFieldsChange($any($event.target).checked)"
+          />
+          {{ 'startRun.showHidden' | translate }}
+          @if (showHiddenFields()) {
+            <span class="text-muted-foreground text-xs">{{ 'startRun.showHiddenHint' | translate }}</span>
+          }
+        </label>
+      }
+
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-[14rem_1fr]">
+        <!-- Group nav -->
+        <nav class="grid content-start gap-1 rounded-lg border p-2" [attr.aria-label]="'startRun.groups' | translate">
+          <p class="text-muted-foreground px-2 pb-1 text-xs font-medium tracking-wide uppercase">
+            {{ 'startRun.groups' | translate }}
+          </p>
+          @for (group of visibleParameterGroups(); track group.id) {
+            <button
+              type="button"
+              class="hover:bg-accent flex items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm"
+              [class.bg-accent]="activeGroup()?.id === group.id"
+              [class.font-medium]="activeGroup()?.id === group.id"
+              (click)="activeGroupId.set(group.id)"
+            >
+              <ng-icon [name]="groupIcon(group)" size="16" class="text-muted-foreground" />
+              <span class="min-w-0 flex-1 truncate">{{ group.title }}</span>
+              <span class="bg-muted text-muted-foreground rounded px-1.5 text-xs">{{ visibleParameters(group).length }}</span>
+            </button>
+          }
+        </nav>
+
+        <!-- Active group fields -->
+        @if (activeGroup(); as currentGroup) {
+          <div class="rounded-lg border p-4" role="region" [attr.aria-label]="currentGroup.title">
+            <div class="mb-4 flex items-center gap-2">
+              <ng-icon [name]="groupIcon(currentGroup)" size="16" class="text-muted-foreground" />
+              <span class="font-medium">{{ currentGroup.title }}</span>
+              <span class="text-muted-foreground text-xs">
+                {{ 'startRun.paramCount' | translate: { count: visibleParameters(currentGroup).length } }}
+              </span>
+            </div>
+            <div class="grid grid-cols-12 gap-x-4 gap-y-4">
+              @for (param of visibleParameters(currentGroup); track param.name) {
+                <div
+                  class="grid content-start gap-1.5"
+                  [class]="fieldColumnClass(param)"
+                  [class.opacity-60]="!isParamEnabled(param)"
+                >
+                  <label [attr.for]="param.type === 'boolean' ? null : param.name" class="flex items-center gap-1.5 text-sm font-medium">
+                    {{ fieldLabel(param) }}
+                    @if (isUiHiddenParam(param)) {
+                      <span class="bg-muted text-muted-foreground rounded px-1 text-[10px] uppercase">
+                        {{ 'startRun.hidden' | translate }}
+                      </span>
+                    }
+                    @if (param.required) {
+                      <span class="text-destructive">*</span>
+                    }
+                  </label>
+
+                  @switch (param.type) {
+                    @case ('boolean') {
+                      <label class="flex h-9 cursor-pointer items-center gap-2 text-sm">
+                        <input type="checkbox" class="accent-primary size-4" [id]="param.name" [formControlName]="param.name" />
+                        {{ (boolValue(param.name) ? 'common.enabled' : 'common.disabled') | translate }}
+                      </label>
+                    }
+                    @case ('date') {
+                      @if (mode() === 'schedule') {
+                        <div class="flex flex-wrap items-center gap-2">
+                          <input hlmInput type="date" class="w-auto min-w-0 flex-1" [id]="param.name" [formControlName]="param.name" />
+                          <label class="flex items-center gap-1.5 text-xs whitespace-nowrap">
+                            <input
+                              type="checkbox"
+                              class="accent-primary size-4"
+                              [checked]="isDateRuleEnabled(param)"
+                              (change)="toggleDateRule(param, $any($event.target).checked)"
+                            />
+                            {{ 'startRun.todayPlus' | translate }}
+                          </label>
+                          @if (isDateRuleEnabled(param)) {
+                            <input
+                              hlmInput
+                              type="number"
+                              class="w-20"
+                              [attr.aria-label]="'startRun.days' | translate"
+                              [value]="dateRules()[param.name]"
+                              (input)="setDateRuleDays(param, $any($event.target).value)"
+                            />
+                            <span class="text-xs">{{ 'startRun.daysShort' | translate }}</span>
+                          }
+                        </div>
+                      } @else {
+                        <input hlmInput type="date" [id]="param.name" [formControlName]="param.name" />
+                      }
+                    }
+                    @case ('dropdown') {
+                      <app-option-picker
+                        [inputId]="param.name"
+                        [formControlName]="param.name"
+                        [options]="dropdownOptions(param)"
+                        [loading]="!!fieldOptionsLoading()[param.name]"
+                        [placeholder]="dropdownPlaceholder(param)"
+                        (changed)="onDropdownChange(param.name)"
+                      />
+                    }
+                    @case ('multiselect') {
+                      @if (!dependenciesReady(param)) {
+                        <input hlmInput disabled [placeholder]="dropdownPlaceholder(param)" />
+                      } @else {
+                        <app-option-picker
+                          multiple
+                          [inputId]="param.name"
+                          [formControlName]="param.name"
+                          [options]="dropdownOptions(param)"
+                          [loading]="!!fieldOptionsLoading()[param.name]"
+                          [placeholder]="dropdownPlaceholder(param)"
+                          (changed)="onDropdownChange(param.name)"
+                        />
+                      }
+                    }
+                    @default {
+                      <input hlmInput [id]="param.name" [formControlName]="param.name" autocomplete="off" />
+                    }
+                  }
+
+                  @if (fieldOptionsError()[param.name]; as optionsError) {
+                    <small class="text-destructive text-xs">{{ optionsError }}</small>
+                  } @else if (param.description) {
+                    <small class="text-muted-foreground text-xs">{{ param.description }}</small>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</form>

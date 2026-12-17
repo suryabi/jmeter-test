@@ -1,0 +1,337 @@
+<div class="grid gap-6">
+  <div>
+    <a hlmBtn variant="ghost" size="sm" routerLink="/">
+      <ng-icon name="lucideArrowLeft" /> {{ 'runDetail.back' | translate }}
+    </a>
+  </div>
+
+  @if (error()) {
+    <app-load-error [message]="error()" [retryable]="false" />
+  }
+
+  @if (run(); as run) {
+    <!-- Header -->
+    <section class="bg-card flex flex-wrap items-start justify-between gap-4 rounded-xl border p-4 md:p-6">
+      <div class="flex min-w-0 items-start gap-3">
+        <div class="bg-primary/10 text-primary grid size-12 shrink-0 place-items-center rounded-lg">
+          <ng-icon [name]="run.status === 'running' ? 'lucideLoader' : 'lucideZap'" size="22" [class.animate-spin]="run.status === 'running'" />
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <app-state-badge [color]="statusColor(run.status)" dot>{{ run.status }}</app-state-badge>
+            <app-state-badge color="slate">{{ source(run.source) }}</app-state-badge>
+            <span class="text-muted-foreground text-xs tabular-nums">{{ executionDuration(run) }}</span>
+          </div>
+          <h1 class="mt-1 truncate text-2xl font-semibold tracking-tight">{{ run.label || ('runDetail.untitled' | translate) }}</h1>
+          <p class="text-muted-foreground font-mono text-xs">{{ run.id }}</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        @if (run.status === 'running') {
+          <button hlmBtn variant="destructive" (click)="stopRun()"><ng-icon name="lucideCircleStop" /> {{ 'runDetail.stop' | translate }}</button>
+        }
+        <a hlmBtn variant="outline" [href]="runner.logDownloadUrl(run.id)" target="_blank" rel="noopener">
+          <ng-icon name="lucideDownload" /> {{ 'runDetail.downloadLog' | translate }}
+        </a>
+        @if (run.status !== 'running') {
+          <button hlmBtn variant="outline" (click)="reuseParameters()"><ng-icon name="lucideCopy" /> {{ 'runDetail.reuse' | translate }}</button>
+          <button hlmBtn variant="destructive" [disabled]="deleting()" (click)="deleteRun()">
+            <ng-icon name="lucideTrash2" /> {{ 'runDetail.delete' | translate }}
+          </button>
+        }
+      </div>
+    </section>
+
+    @if (run.status === 'failed' && run.failureHint) {
+      <section class="border-state-red-border bg-state-red-surface rounded-lg border p-4">
+        <div class="text-state-red-badge-fg mb-2 flex items-center gap-2 text-sm font-medium">
+          <ng-icon name="lucideCircleX" /> {{ 'runDetail.failed' | translate }}
+        </div>
+        <pre class="overflow-x-auto font-mono text-xs whitespace-pre-wrap">{{ run.failureHint }}</pre>
+      </section>
+    }
+
+    <!-- Metrics -->
+    @if (run.summary; as summary) {
+      <section class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="bg-card grid rounded-lg border p-4">
+          <span class="text-muted-foreground text-xs">{{ 'runDetail.metrics.samples' | translate }}</span>
+          <span class="text-2xl font-semibold tabular-nums">{{ summary.samples }}</span>
+        </div>
+        <button
+          type="button"
+          class="bg-state-green-surface border-state-green-border grid rounded-lg border p-4 text-start hover:shadow-sm"
+          [class.ring-2]="detailTab() === 'samples' && activeSampleStatus() === 'passed'"
+          (click)="openSamples('passed')"
+        >
+          <span class="text-state-green-badge-fg text-xs">{{ 'runDetail.metrics.passed' | translate }}</span>
+          <span class="text-2xl font-semibold tabular-nums">{{ summary.success }}</span>
+          <span class="text-muted-foreground flex items-center gap-1 text-xs">{{ 'runDetail.metrics.view' | translate }} <ng-icon name="lucideArrowRight" size="12" /></span>
+        </button>
+        <button
+          type="button"
+          class="bg-state-red-surface border-state-red-border grid rounded-lg border p-4 text-start hover:shadow-sm"
+          [class.ring-2]="detailTab() === 'samples' && activeSampleStatus() === 'failed'"
+          (click)="openSamples('failed')"
+        >
+          <span class="text-state-red-badge-fg text-xs">{{ 'runDetail.metrics.failed' | translate }}</span>
+          <span class="text-2xl font-semibold tabular-nums">{{ summary.failed }}</span>
+          <span class="text-muted-foreground flex items-center gap-1 text-xs">{{ 'runDetail.metrics.view' | translate }} <ng-icon name="lucideArrowRight" size="12" /></span>
+        </button>
+        <div class="bg-card grid rounded-lg border p-4">
+          <span class="text-muted-foreground text-xs">{{ 'runDetail.metrics.exitCode' | translate }}</span>
+          <span class="font-mono text-2xl font-semibold">{{ run.exitCode ?? '—' }}</span>
+        </div>
+      </section>
+    }
+
+    <!-- Tabs -->
+    <hlm-tabs [tab]="detailTab()" (tabActivated)="onTabChange($event)" class="w-full">
+      <hlm-tabs-list class="w-full justify-start overflow-x-auto" [attr.aria-label]="'runDetail.tabsLabel' | translate">
+        <button hlmTabsTrigger="overview"><ng-icon name="lucideCompass" /> {{ 'runDetail.tabs.overview' | translate }}</button>
+        <button hlmTabsTrigger="log"><ng-icon name="lucideCode" /> {{ 'runDetail.tabs.log' | translate }}</button>
+        <button hlmTabsTrigger="samples"><ng-icon name="lucideListChecks" /> {{ 'runDetail.tabs.samples' | translate }}</button>
+        @if (hasHtmlReport()) {
+          <button hlmTabsTrigger="report"><ng-icon name="lucideChartLine" /> {{ 'runDetail.tabs.report' | translate }}</button>
+        }
+        <button hlmTabsTrigger="params"><ng-icon name="lucideSlidersHorizontal" /> {{ 'runDetail.tabs.params' | translate }}</button>
+      </hlm-tabs-list>
+
+      <!-- OVERVIEW -->
+      <div hlmTabsContent="overview" class="grid gap-4 pt-2">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <section class="bg-card grid content-start gap-3 rounded-lg border p-4">
+            <header class="flex flex-wrap items-center justify-between gap-2">
+              <span class="flex items-center gap-2 font-medium"><ng-icon name="lucideChartBar" /> {{ 'runDetail.insights' | translate }}</span>
+              @if (run.insights.requests.length > 1) {
+                <hlm-select class="w-72 max-w-full" [value]="activeInsightRequestIndex()" (valueChange)="setInsightRequest($event)">
+                  <hlm-select-trigger class="w-full"><hlm-select-value /></hlm-select-trigger>
+                  <hlm-select-content *hlmSelectPortal>
+                    @for (opt of insightRequestOptions(); track opt.index) {
+                      <hlm-select-item [value]="opt.index">{{ opt.label }}</hlm-select-item>
+                    }
+                  </hlm-select-content>
+                </hlm-select>
+              } @else if (usesEntityInsights() && entityOptions().length) {
+                <hlm-select class="w-72 max-w-full" [value]="activeInsightEntityId()" (valueChange)="setInsightEntity($event)">
+                  <hlm-select-trigger class="w-full"><hlm-select-value /></hlm-select-trigger>
+                  <hlm-select-content *hlmSelectPortal>
+                    @for (opt of entityOptions(); track opt.id) {
+                      <hlm-select-item [value]="opt.id">{{ opt.label }}</hlm-select-item>
+                    }
+                  </hlm-select-content>
+                </hlm-select>
+              }
+            </header>
+
+            @if (run.insights.requests.length > 0) {
+              @let rs = run.insights.requestSummary;
+              <p class="text-muted-foreground text-sm">
+                {{ 'runDetail.summary.planned' | translate: { count: rs.planned } }} ·
+                <span class="text-state-green-badge-fg">{{ 'runDetail.summary.created' | translate: { count: rs.created } }}</span>
+                @if (rs.skipped) {
+                  · {{ 'runDetail.summary.skipped' | translate: { count: rs.skipped } }}
+                }
+                @if (rs.failed) {
+                  · <span class="text-state-red-badge-fg">{{ 'runDetail.summary.failed' | translate: { count: rs.failed } }}</span>
+                }
+              </p>
+              @if (selectedInsightRequest(); as request) {
+                <dl class="grid grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-sm">
+                  <dt class="text-muted-foreground">{{ 'runDetail.fields.customer' | translate }}</dt>
+                  <dd>{{ request.customerName || '—' }}</dd>
+                  <dt class="text-muted-foreground">{{ 'runDetail.fields.requestId' | translate }}</dt>
+                  <dd class="font-mono text-xs break-all">{{ request.requestId || '—' }}</dd>
+                  <dt class="text-muted-foreground">{{ 'runDetail.fields.eventDate' | translate }}</dt>
+                  <dd>{{ request.eventDate || '—' }}</dd>
+                  <dt class="text-muted-foreground">{{ 'runDetail.fields.time' | translate }}</dt>
+                  <dd>{{ requestTime(request) }}</dd>
+                  <dt class="text-muted-foreground">{{ 'runDetail.fields.duration' | translate }}</dt>
+                  <dd>{{ requestDuration(request.durationDays, request.durationMinutes) }}</dd>
+                  <dt class="text-muted-foreground">{{ 'runDetail.fields.stateActions' | translate }}</dt>
+                  <dd>{{ request.stateActions.length ? request.stateActions.join(', ') : '—' }}</dd>
+                </dl>
+              }
+              @if (run.insights.dateRange) {
+                <dl class="grid grid-cols-[9rem_1fr] gap-x-3 text-sm">
+                  <dt class="text-muted-foreground">{{ 'runDetail.fields.window' | translate }}</dt>
+                  <dd>{{ run.insights.dateRange }}</dd>
+                </dl>
+              }
+            } @else if (usesEntityInsights()) {
+              @if (runFields().length) {
+                <dl class="grid grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-sm">
+                  @for (field of runFields(); track field.label) {
+                    <dt class="text-muted-foreground">{{ field.label }}</dt>
+                    <dd>{{ field.value }}</dd>
+                  }
+                </dl>
+              }
+              @if (entitySummary(); as summary) {
+                <p class="text-muted-foreground text-sm">
+                  {{ 'runDetail.summary.planned' | translate: { count: summary.planned ?? listEntities().length } }}
+                  @if (summary.created) {
+                    · <span class="text-state-green-badge-fg">{{ 'runDetail.summary.created' | translate: { count: summary.created } }}</span>
+                  }
+                  @if (summary.failed) {
+                    · <span class="text-state-red-badge-fg">{{ 'runDetail.summary.failed' | translate: { count: summary.failed } }}</span>
+                  }
+                  @if (summary.started) {
+                    · {{ 'runDetail.summary.inProgress' | translate: { count: summary.started } }}
+                  }
+                </p>
+              }
+              @if (!listEntities().length) {
+                <p class="text-muted-foreground text-sm">{{ 'runDetail.noEntities' | translate }}</p>
+              }
+              @if (selectedEntity(); as entity) {
+                <dl class="grid grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-sm">
+                  @for (field of entityDetailFields(); track field.label) {
+                    <dt class="text-muted-foreground">{{ field.label }}</dt>
+                    <dd [class.font-mono]="field.label.toLowerCase().includes('id')">{{ field.value }}</dd>
+                  }
+                  <dt class="text-muted-foreground">{{ 'runDetail.fields.status' | translate }}</dt>
+                  <dd><app-state-badge [color]="insightColor(entity.status)">{{ entityStatusLabel(entity.status) }}</app-state-badge></dd>
+                </dl>
+              }
+            } @else {
+              <dl class="grid grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-sm">
+                <dt class="text-muted-foreground">{{ 'runDetail.fields.customer' | translate }}</dt>
+                <dd>{{ run.insights.customerName || '—' }}</dd>
+                <dt class="text-muted-foreground">{{ 'runDetail.fields.requestId' | translate }}</dt>
+                <dd class="font-mono text-xs break-all">{{ run.insights.requestId || '—' }}</dd>
+                <dt class="text-muted-foreground">{{ 'runDetail.fields.eventDate' | translate }}</dt>
+                <dd>{{ run.insights.eventDate || '—' }}</dd>
+                <dt class="text-muted-foreground">{{ 'runDetail.fields.time' | translate }}</dt>
+                <dd>{{ run.insights.startTime ? run.insights.startTime + ' – ' + (run.insights.endTime || '?') : '—' }}</dd>
+                <dt class="text-muted-foreground">{{ 'runDetail.fields.duration' | translate }}</dt>
+                <dd>{{ insightsDuration(run.insights) }}</dd>
+                <dt class="text-muted-foreground">{{ 'runDetail.fields.dateRange' | translate }}</dt>
+                <dd>{{ run.insights.dateRange || '—' }}</dd>
+                <dt class="text-muted-foreground">{{ 'runDetail.fields.stateActions' | translate }}</dt>
+                <dd>{{ run.insights.stateActions.length ? run.insights.stateActions.join(', ') : '—' }}</dd>
+              </dl>
+            }
+          </section>
+
+          <section class="bg-card grid content-start gap-3 rounded-lg border p-4">
+            <header class="flex items-center gap-2 font-medium"><ng-icon name="lucideClock" /> {{ 'runDetail.timing' | translate }}</header>
+            <dl class="grid grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-sm">
+              <dt class="text-muted-foreground">{{ 'runDetail.fields.plan' | translate }}</dt>
+              <dd class="font-mono text-xs">{{ run.planFile || '—' }}</dd>
+              <dt class="text-muted-foreground">{{ 'runDetail.fields.source' | translate }}</dt>
+              <dd>{{ source(run.source) }}</dd>
+              <dt class="text-muted-foreground">{{ 'runDetail.fields.started' | translate }}</dt>
+              <dd>{{ run.startedAt | date: 'medium' }}</dd>
+              <dt class="text-muted-foreground">{{ 'runDetail.fields.ended' | translate }}</dt>
+              <dd>{{ run.endedAt ? (run.endedAt | date: 'medium') : '—' }}</dd>
+              <dt class="text-muted-foreground">{{ 'runDetail.fields.executionDuration' | translate }}</dt>
+              <dd>{{ executionDuration(run) }}</dd>
+              <dt class="text-muted-foreground">{{ 'runDetail.fields.status' | translate }}</dt>
+              <dd><app-state-badge [color]="statusColor(run.status)" dot>{{ run.status }}</app-state-badge></dd>
+              <dt class="text-muted-foreground">{{ 'runDetail.metrics.exitCode' | translate }}</dt>
+              <dd class="font-mono">{{ run.exitCode ?? '—' }}</dd>
+            </dl>
+          </section>
+        </div>
+
+        <!-- Workflow steps -->
+        <section class="bg-card grid gap-3 rounded-lg border p-4">
+          <header class="flex flex-wrap items-center gap-2 font-medium">
+            <ng-icon name="lucideList" /> {{ 'runDetail.steps' | translate }}
+            @if (usesEntityInsights() && listEntities().length) {
+              <span class="text-muted-foreground text-xs font-normal">{{ entityScopeLabel() }}</span>
+            }
+            <span class="bg-muted text-muted-foreground rounded px-1.5 text-xs">{{ workflowSteps().length }}</span>
+          </header>
+          @if (!workflowSteps().length) {
+            <p class="text-muted-foreground text-sm">
+              {{ (run.status === 'running' ? 'runDetail.stepsPending' : 'runDetail.stepsNone') | translate }}
+            </p>
+          } @else {
+            <ol class="grid gap-0 border-s ps-4">
+              @for (step of workflowSteps(); track $index) {
+                <li class="relative py-1.5">
+                  <span class="absolute top-3 -left-[1.31rem] size-2.5 rounded-full border-2 border-background" [class]="stepDotClass(step.status)"></span>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+                    <span>{{ step.label }}</span>
+                    <span class="text-muted-foreground text-xs tabular-nums" [title]="step.at ? (step.at | date: 'medium') : ''">
+                      {{ stepDuration(workflowSteps(), $index) }}
+                    </span>
+                  </div>
+                </li>
+              }
+            </ol>
+          }
+        </section>
+      </div>
+
+      <!-- LIVE LOG -->
+      <div hlmTabsContent="log" class="grid gap-3 pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3 text-sm">
+            <app-state-badge [color]="streaming() ? 'green' : 'gray'" dot>
+              {{ (streaming() ? 'log.streaming' : 'log.ended') | translate }}
+            </app-state-badge>
+            <span class="text-muted-foreground text-xs">{{ 'log.lines' | translate: { count: logLines().length } }}</span>
+          </div>
+          <div class="flex gap-2">
+            <button hlmBtn variant="outline" size="sm" (click)="logLines.set([])"><ng-icon name="lucideTrash2" /> {{ 'log.clear' | translate }}</button>
+            <button hlmBtn variant="outline" size="sm" (click)="connectLogStream()"><ng-icon name="lucideRefreshCw" /> {{ 'log.reconnect' | translate }}</button>
+          </div>
+        </div>
+        <app-log-console [lines]="logLines()" [scrollKey]="runId" />
+      </div>
+
+      <!-- SAMPLES -->
+      <div hlmTabsContent="samples" class="grid gap-3 pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button hlmBtn size="sm" [variant]="activeSampleStatus() === 'passed' ? 'default' : 'outline'" (click)="setSampleStatus('passed')">
+              {{ 'samples.passed' | translate }}
+              @if (run.summary) {
+                <span class="tabular-nums opacity-70">{{ run.summary.success }}</span>
+              }
+            </button>
+            <button hlmBtn size="sm" [variant]="activeSampleStatus() === 'failed' ? 'default' : 'outline'" (click)="setSampleStatus('failed')">
+              {{ 'samples.failed' | translate }}
+              @if (run.summary) {
+                <span class="tabular-nums opacity-70">{{ run.summary.failed }}</span>
+              }
+            </button>
+          </div>
+          <span class="text-muted-foreground text-xs">{{ 'samples.total' | translate: { count: sampleRowsTotal() } }}</span>
+        </div>
+        <app-data-grid
+          [columns]="sampleColumns"
+          [rows]="sampleRows()"
+          [loading]="sampleRowsLoading()"
+          [pageSize]="50"
+          [actions]="sampleActions"
+          emptyText="samples.empty"
+          (rowAction)="openPayload($event.row)"
+        />
+      </div>
+
+      <!-- REPORT -->
+      @if (hasHtmlReport()) {
+        <div hlmTabsContent="report" class="grid gap-3 pt-2">
+          <div class="flex items-center justify-between">
+            <span class="font-medium">{{ 'runDetail.report' | translate }}</span>
+            <button hlmBtn variant="outline" size="sm" (click)="openReportInNewTab()">
+              {{ 'runDetail.openNewTab' | translate }} <ng-icon name="lucideExternalLink" />
+            </button>
+          </div>
+          @if (reportEmbedUrl(); as url) {
+            <iframe class="h-[75vh] w-full rounded-lg border bg-background" [src]="url" [title]="'runDetail.report' | translate" loading="lazy"></iframe>
+          }
+        </div>
+      }
+
+      <!-- PARAMETERS -->
+      <div hlmTabsContent="params" class="pt-2">
+        <app-run-parameters-panel [planFile]="run.planFile" [props]="run.props" />
+      </div>
+    </hlm-tabs>
+  }
+</div>

@@ -18,3 +18,9 @@ ui/.angular/
 
 # Portable Temurin JDK downloaded for JMeter (npm run setup:jmeter-java -- --install)
 .jdk/
+
+# app-host packaging output (scripts/package.sh)
+build/
+dist/
+.angular/
+Claude outputs/
