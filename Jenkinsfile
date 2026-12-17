@@ -267,6 +267,11 @@ def getEc2Config(String name) {
     if (!servers.containsKey(name)) {
         error("Unknown environment: ${name}. Known: ${servers.keySet()}")
     }
+    // The ENVIRONMENT drop-down may list every server; only the ones in ec2-servers "jobs" for this job are allowed.
+    def allowed = cfg.jobs ? cfg.jobs[env.JOB_NAME] : null
+    if (allowed && !allowed.contains(name)) {
+        error("Environment ${name} is not allowed for ${env.JOB_NAME}. Allowed (ec2-servers jobs): ${allowed}")
+    }
     return servers[name]
 }
 
