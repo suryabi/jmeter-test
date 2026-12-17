@@ -199,7 +199,7 @@ export class DataGrid<T extends object> {
   private readonly sorting = signal<SortingState>([]);
   private readonly pagination = signal<PaginationState>({ pageIndex: 0, pageSize: 20 });
 
-  private readonly columnDefs = computed<ColumnDef<typeof features, T, string>[]>(() =>
+  private readonly columnDefs = computed<ColumnDef<typeof features, T, unknown>[]>(() =>
     this.columns().map((col) => ({
       id: col.id,
       accessorFn: (row: T) => (col.sortValue ? col.sortValue(row) : this.text(col, row)),

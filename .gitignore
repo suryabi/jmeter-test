@@ -1,6 +1,6 @@
 # Runtime artifacts
-runs/
-schedules/
+/runs/
+/schedules/
 *.log
 
 # Dependencies
