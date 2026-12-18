@@ -44,7 +44,7 @@ function createApp(options = {}) {
   const PLANS_DIR = env.PLANS_DIR || path.join(__dirname, "plans");
   // Legacy single-plan fallback for JMETER_TEST_PLAN env var.
   const LEGACY_PLAN_PATH = env.JMETER_TEST_PLAN || null;
-  const RUNS_DIR = env.RUNS_DIR || path.join(__dirname, "runs");
+  const RUNS_DIR = path.resolve(__dirname, env.RUNS_DIR || "runs");
   const SCHEDULES_DIR = env.SCHEDULES_DIR || path.join(__dirname, "schedules");
   const ALLOW_CONCURRENT_RUNS = env.ALLOW_CONCURRENT_RUNS === "true";
   const DEFAULT_LOG_TAIL_LINES = Number(env.DEFAULT_LOG_TAIL_LINES || 100);
@@ -1259,12 +1259,14 @@ function createApp(options = {}) {
       `[launcher-start] javaHomeSource=${launch.javaHomeSource || ""}\n` +
       `[launcher-start] java=${launch.javaCommand || ""}\n` +
       `[launcher-start] jar=${launch.jarPath || ""}\n` +
-      `[launcher-start] cwd=${__dirname}\n` +
+      `[launcher-start] cwd=${runDir}\n` +
       `[launcher-start] args=${jmeterArgs.join(" ")}\n\n`;
     fs.writeFileSync(launcherLog, launchHeader, "utf-8");
 
     const child = spawn(launch.command, launch.args, {
-      cwd: __dirname,
+      // Run in the run folder: files the plan writes (generated_docs/) stay with the run and are not
+      // lost when a deploy replaces the app folder mid-run.
+      cwd: runDir,
       stdio: ["ignore", "pipe", "pipe"],
       shell: launch.shell,
       windowsHide: true,
