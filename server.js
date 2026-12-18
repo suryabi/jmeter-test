@@ -487,7 +487,7 @@ function createApp(options = {}) {
     if (!fs.existsSync(jtlFile)) return null;
     try {
       const raw = fs.readFileSync(jtlFile, "utf-8");
-      const lines = raw.trim().split(/\r?\n/).filter(Boolean);
+      const lines = splitCsvRecords(raw);
       if (lines.length < 2) return { samples: 0, success: 0, failed: 0 };
       const header = splitCsvLine(lines[0]);
       const successIdx = header.indexOf("success");
@@ -506,6 +506,25 @@ function createApp(options = {}) {
     } catch {
       return null;
     }
+  }
+
+  // Splits JTL text into CSV records. A quoted field (e.g. a failure message) may contain
+  // line breaks, so a plain split on newlines would turn its continuation into a bogus
+  // "failed" row with no label.
+  function splitCsvRecords(raw) {
+    const records = [];
+    let start = 0;
+    let inQuotes = false;
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      if (ch === '"') inQuotes = !inQuotes;
+      else if (ch === "\n" && !inQuotes) {
+        records.push(raw.slice(start, i).replace(/\r$/, ""));
+        start = i + 1;
+      }
+    }
+    records.push(raw.slice(start).replace(/\r$/, ""));
+    return records.filter((r) => r.trim() !== "");
   }
 
   // Minimal CSV parser for JTL lines, including quoted values.
@@ -555,7 +574,7 @@ function createApp(options = {}) {
 
     try {
       const raw = fs.readFileSync(jtlFile, "utf-8");
-      const lines = raw.trim().split(/\r?\n/).filter(Boolean);
+      const lines = splitCsvRecords(raw);
       if (lines.length < 2) {
         return { total: 0, offset: safeOffset, limit: safeLimit, rows: [] };
       }
@@ -642,7 +661,7 @@ function createApp(options = {}) {
     if (!fs.existsSync(run.jtlFile)) return null;
     try {
       const raw = fs.readFileSync(run.jtlFile, "utf-8");
-      const lines = raw.trim().split(/\r?\n/).filter(Boolean);
+      const lines = splitCsvRecords(raw);
       if (lines.length < 2) return null;
       const header = splitCsvLine(lines[0]);
       const idx = {
@@ -896,6 +915,14 @@ function createApp(options = {}) {
         status = exitCode === 0 ? "succeeded" : "failed";
       }
     }
+    // After an app-host reload the previous instance still owns the JMeter process and writes
+    // [launcher-exit] when it ends. Until then, a log that is still growing means the run is live.
+    if (status === "unknown") {
+      const lastWrite = Math.max(
+        ...[logFile, launcherLog, jtlFile].map((f) => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0))
+      );
+      if (Date.now() - lastWrite < 2 * 60 * 1000) status = "running";
+    }
 
     const runPlanPath = path.join(runDir, "BIQ-run.jmx");
 
@@ -908,7 +935,7 @@ function createApp(options = {}) {
       status,
       pid: null,
       startedAt: meta?.startedAt || fs.statSync(runDir).birthtime.toISOString(),
-      endedAt: status === "unknown" ? null : fs.statSync(logFile).mtime.toISOString(),
+      endedAt: status === "unknown" || status === "running" ? null : fs.statSync(logFile).mtime.toISOString(),
       exitCode,
       signal: null,
       planPath: fs.existsSync(runPlanPath) ? runPlanPath : null,
@@ -924,14 +951,22 @@ function createApp(options = {}) {
     return run;
   }
 
+  // A run read from disk (no child process in this instance) that was still live is re-read,
+  // so it moves to succeeded/failed once the owning instance writes [launcher-exit].
+  function isStaleDiskRun(run) {
+    return !run.process && (run.status === "running" || run.status === "unknown");
+  }
+
   function findRun(id) {
-    if (runs.has(id)) return runs.get(id);
-    return hydrateRunFromDisk(id);
+    const run = runs.get(id);
+    if (run && !isStaleDiskRun(run)) return run;
+    return hydrateRunFromDisk(id) || run || null;
   }
 
   function activeRunExists() {
-    for (const run of runs.values()) {
-      if (run.status === "running") return true;
+    for (const run of Array.from(runs.values())) {
+      const current = isStaleDiskRun(run) ? findRun(run.id) : run;
+      if (current?.status === "running") return true;
     }
     return false;
   }
@@ -1612,7 +1647,7 @@ function createApp(options = {}) {
 
       for (const dirName of diskDirs) {
         const { id } = parseRunDirName(dirName);
-        if (!runs.has(id)) {
+        if (!runs.has(id) || isStaleDiskRun(runs.get(id))) {
           hydrateRunFromDisk(id, path.join(RUNS_DIR, dirName));
         }
       }

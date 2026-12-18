@@ -12115,7 +12115,7 @@ def orderedFields = nonDependentFields + dependentFields
 log.info(&quot;PayloadBuilder: field order — ${nonDependentFields.size()} parent/standalone + ${dependentFields.size()} dependent&quot;)
 
 // Helper: Check if dependent field should be shown
-def shouldShowDependentField(String depFieldName, Map formDataSoFar) {
+def shouldShowDependentField = { String depFieldName, Map formDataSoFar -&gt;
     props.get(&quot;fn_shouldShowDependentField&quot;)(depFieldName, formDataSoFar, dependentControlsMap, vars)
 }
 
