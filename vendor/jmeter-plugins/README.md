@@ -46,7 +46,9 @@ Requires `JMETER_HOME` or a discoverable `jmeter` / `JMETER_BIN` on PATH (same a
 | `json-path-2.8.0.jar` | JsonPath dependency |
 | `json-smart-2.5.0.jar` | JsonPath transitive dependency |
 | `snakeyaml-1.21.jar` | YAML support dependency |
-| `commons-lang-2.6.jar` | Commons Lang 2 (Maven Central): needed by the JSON Format Post Processor; JMeter 5.6.x no longer ships it |
+| `commons-lang-2.6.jar` | json-lib dependency (Commons Lang 2); JMeter 5.6.x no longer ships it |
+| `ezmorph-1.0.6.jar` | json-lib dependency |
+| `commons-beanutils-1.9.4.jar` | json-lib dependency (JMeter 5.6.3 already ships commons-collections 3.2.2 and commons-logging) |
 
 ## License
 

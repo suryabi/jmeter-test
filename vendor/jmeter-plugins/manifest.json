@@ -16,6 +16,8 @@
     { "file": "lib/json-path-2.8.0.jar", "target": "lib", "minJavaMajor": 8 },
     { "file": "lib/json-smart-2.5.0.jar", "target": "lib", "minJavaMajor": 8 },
     { "file": "lib/snakeyaml-1.21.jar", "target": "lib", "minJavaMajor": 6 },
-    { "file": "lib/commons-lang-2.6.jar", "target": "lib", "minJavaMajor": 5 }
+    { "file": "lib/commons-lang-2.6.jar", "target": "lib", "minJavaMajor": 5 },
+    { "file": "lib/ezmorph-1.0.6.jar", "target": "lib", "minJavaMajor": 5 },
+    { "file": "lib/commons-beanutils-1.9.4.jar", "target": "lib", "minJavaMajor": 6 }
   ]
 }
