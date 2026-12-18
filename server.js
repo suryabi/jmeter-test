@@ -523,7 +523,8 @@ function createApp(options = {}) {
         start = i + 1;
       }
     }
-    records.push(raw.slice(start).replace(/\r$/, ""));
+    // JMeter ends every record with a newline, so text after the last one is a row still being
+    // written by a live run: leave it out until it is complete.
     return records.filter((r) => r.trim() !== "");
   }
 
