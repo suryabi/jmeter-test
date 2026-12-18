@@ -9784,7 +9784,12 @@ def dataJson = groovy.json.JsonOutput.toJson(dataMap)
 def dataArg = new HTTPArgument(&quot;data&quot;, dataJson)
 dataArg.setAlwaysEncoded(false)
 dataArg.setContentType(&quot;application/json&quot;)
-sampler.getArguments().addArgument(dataArg)</stringProp>
+sampler.getArguments().addArgument(dataArg)
+
+// BriefingIQ looks up the module from a separate &quot;moduleId&quot; multipart part (same as the web UI);
+// without it the upload fails with 404 &quot;Module not found&quot;.
+def uploadModuleId = vars.get(&quot;moduleId&quot;)
+if (uploadModuleId) sampler.getArguments().addArgument(new HTTPArgument(&quot;moduleId&quot;, uploadModuleId))</stringProp>
                               <stringProp name="scriptLanguage">groovy</stringProp>
                               <stringProp name="parameters"></stringProp>
                               <stringProp name="filename"></stringProp>
@@ -18381,7 +18386,12 @@ def dataJson = groovy.json.JsonOutput.toJson(dataMap)
 def dataArg = new HTTPArgument(&quot;data&quot;, dataJson)
 dataArg.setAlwaysEncoded(false)
 dataArg.setContentType(&quot;application/json&quot;)
-sampler.getArguments().addArgument(dataArg)</stringProp>
+sampler.getArguments().addArgument(dataArg)
+
+// BriefingIQ looks up the module from a separate &quot;moduleId&quot; multipart part (same as the web UI);
+// without it the upload fails with 404 &quot;Module not found&quot;.
+def uploadModuleId = vars.get(&quot;currentActivityModuleId&quot;)
+if (uploadModuleId) sampler.getArguments().addArgument(new HTTPArgument(&quot;moduleId&quot;, uploadModuleId))</stringProp>
                                               <stringProp name="scriptLanguage">groovy</stringProp>
                                               <stringProp name="parameters"></stringProp>
                                               <stringProp name="filename"></stringProp>
